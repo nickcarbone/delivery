@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14235e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Valvonestone">
 <title>Valvonestone Delivery Service</title>
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -204,6 +204,8 @@ body.driveMode main{padding:8px 8px 0}
 .windshield{position:relative;flex:1 1 auto;min-height:120px;border-radius:30px 30px 10px 10px;overflow:hidden;border:5px solid #0d0d12}
 .v-plane{border-radius:50% 50% 20px 20px/40% 40% 20px 20px}
 .v-boat{border-radius:16px 16px 10px 10px}
+.v-plane .hint{top:16%;left:50%;transform:translateX(-50%);max-width:78%;text-align:center}
+.v-plane .dmapWrap{top:16%;right:7%}
 .sky{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#5fbcff,#c4ebff)}
 .sun{position:absolute;right:12%;top:8%;font-size:24px}
 .ground{position:absolute;left:0;right:0;top:42%;bottom:0;background:linear-gradient(#86d264,#4c9a35)}
@@ -1271,7 +1273,7 @@ function renderDrive(dt){
   else if(S.fuel<=0)hint='⛽ Out of fuel! Tap Fill up';
   else if(driving&&S.gear!=='D'&&S.gear!=='R'&&Math.abs(S.speed)<1)hint=`Tap D, then hold ${v.gas} ➡️`;
   else if(driving&&((r.done||0)+1)-S.pos<.3&&S.speed>v.max*0.4)hint='🛑 Slow down! Stop coming up!';
-  else if(!r)hint=`${v.e} Free ${plane?'flight':v===VEH.boat?'sail':'drive'}! Pick a vehicle below`;
+  else if(!r)hint=`${v.e} Free ${plane?'flight':v===VEH.boat?'sail':'drive'}! Pick below`;
   setText($('#hint'),hint);
   $('#deliverWrap').classList.toggle('hidden',!(S.atStop&&driving));
   if(S.atStop&&st)setText($('#deliverBtn'),st.kind==='pretend'?'📦 DROP OFF':'📦 DELIVER!');
