@@ -272,6 +272,7 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .whoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .whoGrid button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 4px;font-size:19px;font-weight:700}
 .whoGrid button span{display:block;font-size:40px}
+.whoGrid button:last-child:nth-child(odd){grid-column:1/-1}
 .photo{background:#fff;padding:10px 10px 28px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:rotate(-3deg);margin:12px auto;width:200px;position:relative}
 .pic{height:120px;background:linear-gradient(#d9b48c 0 70%,#9c7752 70%);display:flex;align-items:flex-end;justify-content:center;gap:2px;font-size:34px;padding-bottom:6px}
 .pic .door{font-size:84px;line-height:.9}
@@ -512,8 +513,9 @@ function emojiFor(t){t=t.toLowerCase();for(const k in EMOJI_WORDS){if(t.includes
 function priceFor(name){const m=ALL.find(x=>x[1].toLowerCase()===name.toLowerCase());if(m)return m[2];let h=0;for(const c of name.toLowerCase())h=(h*31+c.charCodeAt(0))%997;return 2+h%8}
 const SPEEDS={regular:{label:'🐢 Regular',fee:2},fast:{label:'⚡ Super Fast',fee:5}};
 const BILLS=[1,5,10,20];
-const WHO=[['🧒','Julian'],['👨','Dad'],['👩','Nanny'],['✏️','Someone else']];
-const FACES={Julian:'🧒',Dad:'👨',Nanny:'👩'};
+const WHO=[['🧒','Julian'],['👨','Daddy'],['👩','Mommy'],['👱🏼‍♀️','Titi'],['✏️','Someone else']];
+const FACES={Julian:'🧒',Daddy:'👨',Mommy:'👩',Titi:'👱🏼‍♀️'};
+const RENAMED={Dad:'Daddy',Nanny:'Titi'};
 const REPLIES=['🚚 On my way!','🚦 At a red light!','🏠 Almost there!','📦 Picking out your stuff!'];
 const BADGES=[
   {id:'d1',e:'🥉',n:'First Delivery',need:'Deliver 1 order',t:s=>s.deliveries>=1},
@@ -537,6 +539,7 @@ const AS=(new URLSearchParams(location.search).get('as')||'').replace(/[^\w ]/g,
 const ME_KEY='vds-me'+(AS?'-'+AS:'');
 const ME=Object.assign({name:AS||'',role:'customer',family:'VALVO',device:'d'+Date.now().toString(36)+rand(100,999),lic:'V-'+rand(1000,9999),badges:[]},store.get(ME_KEY,{}));
 ME.stats=Object.assign({deliveries:0,runs:0,cash:0,tips:0,honks:0,night:0,fills:0,changes:0,bigrun:0},ME.stats||{});
+if(RENAMED[ME.name])ME.name=RENAMED[ME.name];
 const saveMe=()=>store.set(ME_KEY,ME);saveMe();
 
 /* =====================================================================
