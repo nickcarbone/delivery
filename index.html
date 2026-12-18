@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14235e;--yellow:#ffc928;--orange:#ff7a1a;--green:#1fae6b;--red:#e8443a;--paper:#fff7e6;--ink:#1b1b2f;--line:#eadfc8;--navH:64px}
+:root{--navy:#14235e;--yellow:#ffc928;--orange:#ff7a1a;--green:#1fae6b;--red:#e8443a;--paper:#fff7e6;--ink:#1b1b2f;--line:#eadfc8;--cash:#2f8f4e;--navH:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:'Fredoka',ui-rounded,-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;min-height:100dvh;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -22,96 +22,129 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 
 /* header */
 .top{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:5px solid var(--yellow);position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.badge{flex:none;width:40px;height:40px;border-radius:10px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:28px;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--orange)}
-.name{font-weight:700;font-size:20px;line-height:1}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.badge{flex:none;width:38px;height:38px;border-radius:10px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:26px;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--orange)}
+.name{font-weight:700;font-size:19px;line-height:1}
 .sub{font-size:11px;opacity:.85;white-space:nowrap}
 .topR{display:flex;gap:6px;align-items:center;flex:none}
-.coins{background:var(--yellow);color:var(--navy);font-weight:700;font-size:17px;padding:6px 10px;border-radius:999px}
-.coins.bump{animation:bump .4s}
-@keyframes bump{50%{transform:scale(1.3)}}
-.iconbtn{background:rgba(255,255,255,.15);color:#fff;font-size:20px;width:40px;height:40px;border-radius:50%}
+.roleBtn{background:#fff;color:var(--navy);font-weight:700;font-size:14px;padding:8px 11px;border-radius:999px;white-space:nowrap}
+.roleBtn.driver{background:var(--yellow)}
+.iconbtn{background:rgba(255,255,255,.15);color:#fff;font-size:19px;width:38px;height:38px;border-radius:50%}
 
 main{width:100%;max-width:760px;margin:0 auto;padding:12px 12px calc(var(--navH) + 24px + env(safe-area-inset-bottom))}
 .tab{display:none}.tab.active{display:block}
 
 /* bottom nav */
 nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav.bottom button{background:none;height:var(--navH);font-size:13px;font-weight:600;color:#8a8273;display:flex;flex-direction:column;align-items:center;justify-content:center}
+nav.bottom button{background:none;height:var(--navH);font-size:13px;font-weight:600;color:#8a8273;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 nav.bottom button span{font-size:27px;line-height:1.1}
 nav.bottom button.active{color:var(--navy);background:#fff3cf}
+nav.bottom .dot{position:absolute;top:6px;right:calc(50% - 26px);background:var(--red);color:#fff;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
 
-/* order */
+h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .q{font-size:26px;margin:2px 0 10px;color:var(--navy)}
 .q2{font-size:20px;margin:18px 0 8px;color:var(--navy)}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);margin-bottom:12px}
+.empty{text-align:center;font-size:21px;padding:36px 10px;color:var(--navy);font-weight:600}
+.empty .big{font-size:72px}
+.bigBtn{display:block;width:100%;font-size:24px;font-weight:700;color:var(--navy);background:var(--yellow);padding:14px;border-radius:20px;box-shadow:0 6px 0 var(--orange);margin-top:12px}
+.bigBtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--orange)}
+.bigBtn:disabled{opacity:.4}
+.bigBtn small{display:block;font-size:14px;font-weight:500}
+.plainBtn{background:#eee;color:#555;font-size:15px;padding:8px 14px;border-radius:12px;font-weight:600}
+
+/* order */
 .addRow{display:flex;gap:8px}
-.field{flex:1;min-width:0;width:100%;font-family:inherit;font-size:20px;padding:12px 14px;border-radius:16px;border:3px solid var(--navy);background:#fff;outline:none;color:var(--ink)}
-.addBtn{flex:none;background:var(--navy);color:#fff;font-size:20px;font-weight:700;padding:0 16px;border-radius:16px}
-.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.pick{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 2px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;transition:transform .1s}
-.pick span{font-size:34px;line-height:1.15}
+.field{flex:1;min-width:0;width:100%;font-family:inherit;font-size:20px;padding:11px 14px;border-radius:16px;border:3px solid var(--navy);background:#fff;outline:none;color:var(--ink)}
+.addBtn{flex:none;background:var(--navy);color:#fff;font-size:19px;font-weight:700;padding:0 14px;border-radius:16px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.cat{background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 4px;font-size:17px;font-weight:700;color:#8a8273}
+.cat.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.pick{background:#fff;border:3px solid var(--line);border-radius:16px;padding:5px 2px 4px;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;line-height:1.15;transition:transform .1s}
+.pick span{font-size:32px;line-height:1.15}
+.pick i{font-style:normal;color:var(--cash);font-weight:700;font-size:13px}
 .pick:active{transform:scale(.92)}
-.basket{background:#fff;border:3px dashed #cfd8f5;border-radius:18px;padding:10px;min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.basket .emptyB{color:#8a8273;font-size:16px;padding:6px}
-.chip{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:999px;padding:6px 6px 6px 12px;font-size:17px;font-weight:600;animation:pop .25s}
-.chip b{font-size:22px}
-.chip .x{background:rgba(255,255,255,.2);width:28px;height:28px;border-radius:50%;font-size:14px;color:#fff}
-@keyframes pop{from{transform:scale(.5)}}
+.basket{background:#fff;border:3px dashed #cfd8f5;border-radius:18px;padding:10px}
+.basket .emptyB{color:#8a8273;font-size:16px;padding:4px}
+.bl{display:flex;align-items:center;gap:8px;font-size:18px;padding:5px 0;border-bottom:2px dashed #f0ead9;animation:pop .25s}
+.bl .e{font-size:26px}
+.bl .p{margin-left:auto;font-weight:700;color:var(--cash)}
+.bl .x{background:#f1ece0;width:30px;height:30px;border-radius:50%;font-size:13px;flex:none}
+@keyframes pop{from{transform:scale(.7);opacity:.3}}
+.totals{font-size:17px;margin-top:6px}
+.totals div{display:flex;justify-content:space-between;padding:2px 0}
+.totals .grand{font-size:24px;font-weight:700;color:var(--navy);border-top:3px solid var(--navy);margin-top:4px;padding-top:6px}
+.totals .grand span:last-child{color:var(--cash)}
 .speeds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.speed{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 6px;font-size:20px;font-weight:700;display:flex;flex-direction:column;align-items:center}
+.speed{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 6px;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center}
 .speed small{font-size:13px;font-weight:500;color:#7a7266}
 .speed.sel{border-color:var(--green);background:#e9f9f1}
-.orderBtn{margin-top:20px;width:100%;font-size:28px;font-weight:700;color:var(--navy);background:var(--yellow);padding:16px;border-radius:22px;box-shadow:0 7px 0 var(--orange);transition:transform .08s}
-.orderBtn small{display:block;font-size:15px;font-weight:500}
-.orderBtn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--orange)}
-.orderBtn:disabled{opacity:.45}
-#orderNote{text-align:center;font-size:17px;color:var(--red);min-height:1.2em;font-weight:600}
+.codNote{text-align:center;font-size:15px;color:#6b6457;margin-top:8px}
 
 /* track */
-.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);margin-bottom:12px}
+.oTabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.oTab{flex:none;background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 10px;font-size:15px;font-weight:600}
+.oTab.on{border-color:var(--navy);background:#e9eeff}
 .orderCard{display:flex;align-items:center;gap:12px}
-.itemEmoji{font-size:44px;min-width:70px;height:70px;display:grid;place-items:center;background:#fff3cf;border-radius:18px}
-.tItem{font-size:22px;font-weight:700;color:var(--navy);line-height:1.1}
+.itemEmoji{font-size:40px;min-width:66px;height:66px;display:grid;place-items:center;background:#fff3cf;border-radius:18px}
+.tItem{font-size:21px;font-weight:700;color:var(--navy);line-height:1.1}
 .meta{font-size:13px;color:#6b6457;line-height:1.45;margin-top:3px}
 .meta b{color:var(--ink)}
 .bigStatus{text-align:center;background:var(--navy);color:#fff}
-.stopsAway{font-size:32px;font-weight:700;color:var(--yellow);line-height:1.1}
-.eta{font-size:18px;margin-top:4px}
-.eta b{font-variant-numeric:tabular-nums;font-size:24px}
-.whereBtn{display:block;width:100%;margin-top:12px;background:#fff;color:var(--navy);font-size:20px;font-weight:700;padding:12px;border-radius:14px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
-.step{background:#fff;border-radius:12px;padding:6px 1px;text-align:center;font-size:10.5px;font-weight:600;color:#a39b8c;border:3px solid var(--line)}
-.step b{display:block;font-size:22px;filter:grayscale(1);opacity:.45}
+.stopsAway{font-size:30px;font-weight:700;color:var(--yellow);line-height:1.15}
+.eta{font-size:17px;margin-top:4px}
+.whereBtn{display:block;width:100%;margin-top:12px;background:#fff;color:var(--navy);font-size:19px;font-weight:700;padding:11px;border-radius:14px}
+.dueBox{background:#e9f9f1;border:3px solid var(--cash);border-radius:16px;padding:12px;text-align:center;margin-bottom:12px}
+.dueBox b{font-size:30px;color:var(--cash);display:block}
+.dueBox button{margin-top:8px;background:var(--cash);color:#fff;font-size:17px;font-weight:700;padding:10px 16px;border-radius:12px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:12px}
+.step{background:#fff;border-radius:12px;padding:6px 1px;text-align:center;font-size:10px;font-weight:600;color:#a39b8c;border:3px solid var(--line)}
+.step b{display:block;font-size:20px;filter:grayscale(1);opacity:.45}
 .step.done{border-color:var(--green);color:var(--green)}
 .step.done b,.step.now b{filter:none;opacity:1}
 .step.now{border-color:var(--orange);color:var(--orange);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .itemsList{list-style:none;margin:0;padding:0}
-.itemsList li{display:flex;align-items:center;gap:10px;font-size:18px;padding:6px 0;border-bottom:2px dashed #f0ead9}
+.itemsList li{display:flex;align-items:center;gap:10px;font-size:17px;padding:6px 0;border-bottom:2px dashed #f0ead9}
 .itemsList li:last-child{border:none}
-.itemsList .e{font-size:28px}
-.itemsList .s{margin-left:auto;font-size:22px}
-.itemsList li.looking .s{animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.itemsList .e{font-size:26px}
+.itemsList .s{margin-left:auto;font-size:21px}
 .mapCard{padding:4px;background:#bfe6a8;overflow:hidden}
-#map{width:100%;height:auto;display:block;max-height:62vh}
+#map{width:100%;height:auto;display:block;max-height:58vh}
 #ping{transform-box:fill-box;transform-origin:center;opacity:0}
 #ping.go{animation:ping 1s ease-out 3}
 @keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
-.waiting{background:#ffe1de;border:3px solid var(--red);border-radius:16px;padding:12px;font-size:18px;font-weight:600;text-align:center;margin-bottom:12px;color:#7a1f1a}
-.waiting button{margin:8px 4px 0;font-size:17px;padding:10px 14px;border-radius:12px;background:var(--navy);color:#fff;font-weight:600}
-h3{margin:0 0 8px;color:var(--navy);font-size:19px}
-.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}
 .bub{max-width:88%;padding:9px 13px;border-radius:18px;font-size:17px}
 .bub.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
-.bub.crew{align-self:flex-start;background:#fff3cf;border-bottom-left-radius:4px}
+.bub.them{align-self:flex-start;background:#fff3cf;border-bottom-left-radius:4px}
 .bub small{display:block;font-size:11px;opacity:.75;margin-top:2px}
-.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
-.log li{padding:7px 0;border-bottom:2px dashed #eee;font-size:16px}
-.log li time{color:#a39b8c;font-size:12px;margin-right:6px}
-.empty{text-align:center;font-size:22px;padding:40px 10px;color:var(--navy);font-weight:600}
-.empty .big{font-size:76px}
-.empty button{display:block;margin:18px auto 0;font-size:22px;padding:12px 22px;border-radius:16px;background:var(--yellow);color:var(--navy);font-weight:700;box-shadow:0 5px 0 var(--orange)}
+
+/* queue */
+.qcard{display:flex;gap:10px;align-items:flex-start;border:3px solid transparent}
+.qcard.sel{border-color:var(--green);background:#f2fbf6}
+.qcheck{flex:none;width:38px;height:38px;border-radius:10px;border:3px solid var(--navy);display:grid;place-items:center;font-size:22px;background:#fff}
+.qcard.sel .qcheck{background:var(--green);border-color:var(--green);color:#fff}
+.qbody{flex:1;min-width:0}
+.qtop{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.qname{font-size:19px;font-weight:700;color:var(--navy)}
+.qtot{font-size:19px;font-weight:700;color:var(--cash)}
+.qitems{font-size:24px;margin-top:2px;word-break:break-all}
+.qmeta{font-size:13px;color:#6b6457}
+.fastTag{background:var(--orange);color:#fff;border-radius:8px;padding:1px 6px;font-size:12px;font-weight:700}
+.runBox{background:var(--navy);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}
+.runBox b{color:var(--yellow)}
+.runBox button{margin-top:10px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:18px;padding:10px 16px;border-radius:12px}
+
+/* picking */
+.pickPanel{background:#fff;border-radius:18px;padding:12px;margin-bottom:10px;border:4px solid var(--orange)}
+.pickPanel h3{margin-bottom:4px}
+.pickFor{font-size:15px;font-weight:700;color:#6b6457;margin:10px 0 4px}
+.pickGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pItem{background:#fff3cf;border:3px solid var(--line);border-radius:14px;padding:6px 2px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center}
+.pItem span{font-size:32px}
+.pItem.done{background:#e9f9f1;border-color:var(--green);color:var(--green)}
 
 /* drive */
 .cab{background:#23252f;border-radius:22px;padding:8px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -135,9 +168,12 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(20,35,94,.92);color:#fff;font-size:15px;font-weight:600;padding:6px 12px;border-radius:12px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:3}
 .hint:empty{display:none}
 .deliverWrap{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);z-index:4}
-#deliverBtn{font-size:26px;font-weight:700;background:var(--yellow);color:var(--navy);padding:12px 24px;border-radius:18px;box-shadow:0 6px 0 var(--orange);animation:pulse 1s infinite}
+#deliverBtn{font-size:24px;font-weight:700;background:var(--yellow);color:var(--navy);padding:12px 22px;border-radius:18px;box-shadow:0 6px 0 var(--orange);animation:pulse 1s infinite}
 .navStrip{background:#0b1724;color:#7fffd4;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.35;border-radius:10px;padding:7px 10px;margin-top:8px;border:2px solid #000;min-height:40px}
 .navStrip b{color:var(--yellow)}
+.askBanner{background:var(--yellow);color:var(--navy);border-radius:14px;padding:10px;margin-top:8px;font-weight:700;font-size:16px;text-align:center;animation:pop .3s}
+.askBanner .rep{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.askBanner .rep button{background:var(--navy);color:#fff;font-size:14px;padding:9px 4px;border-radius:10px;font-weight:600}
 .dash{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:8px 2px 2px}
 .gauges{display:flex;flex-direction:column;align-items:center;gap:6px}
 #speedo{width:100%;max-width:104px}
@@ -158,66 +194,97 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .gears{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#111218;padding:5px;border-radius:12px}
 .gears button{width:42px;height:42px;border-radius:9px;background:#343744;color:#aaa;font-size:20px;font-weight:700}
 .gears button.on{background:var(--yellow);color:var(--navy)}
-.gearLbl{color:#8e94a6;font-size:10px}
-.switches{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 0}
+.gearLbl{color:#8e94a6;font-size:10px;text-align:center}
+.switches{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 0}
 .switches button{background:#3b3f50;color:#fff;font-size:20px;padding:6px 0 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
-.switches button small{font-size:9.5px;font-weight:600;margin-top:2px;opacity:.9}
+.switches button small{font-size:10px;font-weight:600;margin-top:2px;opacity:.9}
 .switches button.on{background:var(--yellow);color:var(--navy)}
-#autoBtn.on{background:var(--green);color:#fff}
 .pedals{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:2px 4px 4px}
 .pedal{height:78px;border-radius:16px;font-size:24px;font-weight:700;color:#fff;border:4px solid #111;touch-action:none;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 7px,transparent 7px 14px);transition:transform .05s}
 .pedal.brake{background-color:#8a231d}
 .pedal.gas{background-color:#1d7445}
 .pedal.on{transform:scale(.95) translateY(3px);filter:brightness(1.35)}
 
+/* money */
+.payHead{font-size:15px;color:#6b6457}
+.moneyRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+.mBox{background:#f6f2e7;border-radius:12px;padding:6px;text-align:center;font-size:12px;font-weight:600;color:#6b6457}
+.mBox b{display:block;font-size:24px;color:var(--ink)}
+.mBox.due b{color:var(--navy)}
+.mBox.chg b{color:var(--cash)}
+.mBox.short b{color:var(--red)}
+.bills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bill{height:58px;border-radius:8px;background:linear-gradient(135deg,#a7d7a0,#6fb56a);border:3px solid #3f7a3b;color:#1f4a1d;font-size:24px;font-weight:700;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35);position:relative}
+.bill:after{content:'VDS';position:absolute;left:8px;top:4px;font-size:9px;opacity:.6}
+.bill:active{transform:scale(.95)}
+.payTools{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.keep{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;margin-top:10px}
+.keep input{width:24px;height:24px}
+.payMsg{text-align:center;font-size:20px;font-weight:700;margin-top:8px;min-height:1.3em}
+.payMsg.ok{color:var(--cash)}.payMsg.bad{color:var(--red)}
+.stamp{font-size:40px;font-weight:700;color:var(--cash);border:5px solid var(--cash);border-radius:14px;display:inline-block;padding:2px 16px;transform:rotate(-8deg);margin:8px 0;animation:pop .3s}
+.receipt{background:#fff;border:2px dashed #bbb;border-radius:6px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;text-align:left;margin:10px auto;max-width:300px}
+.receipt .rh{text-align:center;font-weight:700;font-size:14px}
+.receipt .rr{display:flex;justify-content:space-between}
+.receipt .rt{border-top:1px dashed #999;margin-top:4px;padding-top:4px;font-weight:700}
+
+/* calculator */
+.calc{background:#23252f;border-radius:22px;padding:12px;max-width:380px;margin:0 auto}
+.cDisp{background:#cfe8c4;border-radius:12px;padding:8px 12px;text-align:right;font-family:ui-monospace,Menlo,monospace;margin-bottom:10px}
+.cDisp small{display:block;font-size:15px;color:#4a5f44;min-height:1.2em}
+.cDisp b{display:block;font-size:42px;color:#1b2a17;overflow:hidden;text-overflow:ellipsis}
+.cKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cKeys button{height:62px;border-radius:14px;background:#454a5c;color:#fff;font-size:28px;font-weight:700}
+.cKeys button.op{background:var(--orange)}
+.cKeys button.eq{background:var(--green)}
+.cKeys button.cl{background:var(--red)}
+.cKeys button:active{transform:scale(.94)}
+
 /* me */
 .license{background:linear-gradient(135deg,#1f3a93,#14235e);color:#fff;border-radius:20px;padding:16px;position:relative;overflow:hidden;margin-bottom:12px}
 .license:after{content:'V';position:absolute;right:-10px;bottom:-40px;font-size:160px;font-weight:700;opacity:.08}
 .license .lt{font-size:12px;letter-spacing:2px;color:var(--yellow);font-weight:700}
 .license .row{display:flex;gap:14px;align-items:center;margin-top:8px}
-.license .face{font-size:54px;background:#fff3cf;border-radius:14px;width:76px;height:76px;display:grid;place-items:center}
-.license .ln{font-size:26px;font-weight:700}
-.license .ln button{background:none;font-size:16px;opacity:.7}
+.license .face{font-size:50px;background:#fff3cf;border-radius:14px;width:72px;height:72px;display:grid;place-items:center}
+.license .ln{font-size:25px;font-weight:700}
 .license .ls{font-size:14px;opacity:.9;line-height:1.5}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--yellow)}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:7px;text-align:center;font-size:13px}
+.stat b{display:block;font-size:24px;color:var(--yellow)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
 .bdg{background:#fff;border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;font-weight:600;border:3px solid var(--green)}
-.bdg b{display:block;font-size:34px}
+.bdg b{display:block;font-size:32px}
 .bdg.locked{border-color:var(--line);color:#a39b8c}
 .bdg.locked b{filter:grayscale(1);opacity:.3}
+.setRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dashed #f0ead9;font-size:16px}
+.setRow:last-child{border:none}
 .hist{display:flex;gap:12px;align-items:center}
-.hist .e{font-size:30px;min-width:54px;text-align:center;line-height:1.1}
-.hist .t{font-size:19px;font-weight:700;color:var(--navy)}
+.hist .e{font-size:28px;min-width:52px;text-align:center;line-height:1.1}
+.hist .t{font-size:18px;font-weight:700;color:var(--navy)}
 .hist .m{font-size:13px;color:#6b6457;line-height:1.4}
-.clear{display:block;margin:16px auto;background:#eee;color:#666;font-size:14px;padding:8px 14px;border-radius:10px}
 
-/* overlay */
+/* overlays */
 .overlay{position:fixed;inset:0;background:rgba(20,35,94,.88);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:max(16px,env(safe-area-inset-top)) 12px 16px;overflow:auto}
-.celeb{background:var(--paper);border-radius:24px;padding:16px;max-width:460px;width:100%;text-align:center;border:5px solid var(--yellow);margin:auto 0}
-.celeb .bigE{font-size:46px;line-height:1.1;word-break:break-all}
-.celeb h2{font-size:28px;color:var(--navy);margin:4px 0}
-.celeb p{font-size:16px;margin:4px 0}
-.photo{background:#fff;padding:10px 10px 28px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:rotate(-3deg);margin:12px auto;width:210px;position:relative}
-.pic{height:130px;background:linear-gradient(#d9b48c 0 70%,#9c7752 70%);display:flex;align-items:flex-end;justify-content:center;gap:2px;font-size:38px;padding-bottom:6px}
-.pic .door{font-size:92px;line-height:.9}
+.sheet{background:var(--paper);border-radius:24px;padding:16px;max-width:460px;width:100%;text-align:center;border:5px solid var(--yellow);margin:auto 0}
+.sheet h2{font-size:26px;color:var(--navy);margin:4px 0}
+.sheet p{font-size:16px;margin:4px 0}
+.sheet .bigE{font-size:42px;line-height:1.1;word-break:break-all}
+.whoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.whoGrid button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 4px;font-size:19px;font-weight:700}
+.whoGrid button span{display:block;font-size:40px}
+.photo{background:#fff;padding:10px 10px 28px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:rotate(-3deg);margin:12px auto;width:200px;position:relative}
+.pic{height:120px;background:linear-gradient(#d9b48c 0 70%,#9c7752 70%);display:flex;align-items:flex-end;justify-content:center;gap:2px;font-size:34px;padding-bottom:6px}
+.pic .door{font-size:84px;line-height:.9}
 .photo .cap{font-size:12px;position:absolute;bottom:7px;left:0;right:0;color:#555}
-.stars button{font-size:38px;background:none;filter:grayscale(1);opacity:.35;padding:0 2px}
+.stars button{font-size:36px;background:none;filter:grayscale(1);opacity:.35;padding:0 2px}
 .stars button.on{filter:none;opacity:1}
-.tips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
-.tips button{background:var(--yellow);color:var(--navy);font-weight:700;font-size:19px;padding:10px 14px;border-radius:14px;box-shadow:0 4px 0 var(--orange)}
-.tips button:disabled{opacity:.35}
-.sect{border-top:2px dashed #e6dcc4;margin-top:10px;padding-top:8px}
-.earned{background:#e9f9f1;border:3px solid var(--green);border-radius:14px;padding:10px;font-size:18px;font-weight:600;color:#0f6b40;margin:8px 0}
 .btns button{font-size:18px;padding:11px 16px;border-radius:14px;margin:5px;background:var(--navy);color:#fff;font-weight:600}
 .btns button.alt{background:#ddd;color:var(--ink)}
-#toast{position:fixed;left:50%;bottom:calc(var(--navH) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:17px;padding:10px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;width:max-content;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(var(--navH) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:17px;padding:10px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:70;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
-.confetti{position:fixed;top:-50px;font-size:26px;z-index:55;pointer-events:none;animation:fall linear forwards}
+.confetti{position:fixed;top:-50px;font-size:26px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
 
-/* bigger screens */
 @media(min-width:700px){
   .picks{grid-template-columns:repeat(6,1fr)}
   .windshield{height:clamp(180px,30vh,320px)}
@@ -225,9 +292,9 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
   #speedo{max-width:160px}.fuel{max-width:170px}
   .switches button{font-size:24px}.switches button small{font-size:12px}
   .pedal{height:90px}
-  .step{font-size:13px}.step b{font-size:28px}
-  .stopsAway{font-size:40px}
+  .step{font-size:12px}.step b{font-size:26px}
 }
+@media(max-width:360px){.sub{display:none}}
 </style>
 </head>
 <body>
@@ -235,22 +302,23 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 <header class="top">
   <div class="brand">
     <div class="badge">V</div>
-    <div><div class="name">Valvonestone</div><div class="sub">Delivery Service · We bring ANYTHING!</div></div>
+    <div><div class="name">Valvonestone</div><div class="sub">Delivery Service</div></div>
   </div>
   <div class="topR">
-    <button class="coins" id="coinChip">🪙 0</button>
+    <button class="roleBtn" id="roleBtn">🛒 Ordering</button>
     <button id="soundBtn" class="iconbtn" aria-label="Sound on or off">🔊</button>
   </div>
 </header>
 
 <main>
-  <!-- ORDER -->
-  <section id="tab-order" class="tab active">
+  <!-- ORDER (customer) -->
+  <section id="tab-order" class="tab">
     <h1 class="q">What do you want?</h1>
     <div class="addRow">
       <input id="itemInput" class="field" placeholder="Type anything!" maxlength="30" autocomplete="off" enterkeyhint="done">
       <button class="addBtn" id="addBtn">＋ Add</button>
     </div>
+    <div class="cats" id="cats"></div>
     <div class="picks" id="picks"></div>
 
     <h2 class="q2">Your order 🧺</h2>
@@ -258,21 +326,19 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 
     <h2 class="q2">How fast?</h2>
     <div class="speeds">
-      <button class="speed sel" data-speed="regular">🐢 Regular<small>1 min 45 sec</small></button>
-      <button class="speed" data-speed="fast">⚡ Super Fast<small>20 seconds</small></button>
+      <button class="speed sel" data-speed="regular">🐢 Regular<small>$2 delivery</small></button>
+      <button class="speed" data-speed="fast">⚡ Super Fast<small>$5 · front of the line</small></button>
     </div>
 
-    <button id="orderBtn" class="orderBtn">🚚 ORDER IT!<small id="orderSub">Add something first</small></button>
-    <p id="orderNote"></p>
+    <button id="orderBtn" class="bigBtn">🚚 ORDER IT!<small id="orderSub">Add something first</small></button>
+    <div class="codNote">💵 Cash on delivery · pay the driver when it comes</div>
   </section>
 
-  <!-- TRACK -->
+  <!-- TRACK (customer) -->
   <section id="tab-track" class="tab">
-    <div id="noOrder" class="empty">
-      <div class="big">📭</div>No delivery yet!
-      <button data-go="order">Order something 📦</button>
-    </div>
+    <div id="noOrder" class="empty"><div class="big">📭</div>No orders yet!<button class="bigBtn" data-go="order">Order something 📦</button></div>
     <div id="trackWrap" class="hidden">
+      <div class="oTabs" id="oTabs"></div>
       <div class="card orderCard">
         <div class="itemEmoji" id="tEmoji">📦</div>
         <div><div class="tItem" id="tItem"></div><div class="meta" id="tMeta"></div></div>
@@ -282,14 +348,11 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
         <div class="eta" id="eta"></div>
         <button class="whereBtn" id="whereBtn">📞 Where's my driver?</button>
       </div>
+      <div class="dueBox" id="dueBox"><span id="dueLbl">💵 Pay cash when it comes</span><b id="dueAmt">$0</b><button id="countBtn">💵 Count my money</button></div>
       <div class="steps" id="steps"></div>
-      <div id="waiting" class="waiting hidden">
-        🚚 The truck is waiting for its driver!<br>
-        <button id="waitDrive">🧑‍✈️ I'll drive</button><button id="waitAuto">🤖 Auto-drive</button>
-      </div>
-      <div class="card mapCard">
+      <div class="card mapCard" id="mapCard">
         <svg id="map" viewBox="0 0 400 520" aria-label="Delivery map">
-          <path id="routeBase" d="M 70 480 C 70 390 330 430 330 340 S 70 270 70 190 S 330 140 330 50" fill="none" stroke="#6b6f78" stroke-width="28" stroke-linecap="round"/>
+          <path d="M 70 480 C 70 390 330 430 330 340 S 70 270 70 190 S 330 140 330 50" fill="none" stroke="#6b6f78" stroke-width="28" stroke-linecap="round"/>
           <path id="routeDone" d="M 70 480 C 70 390 330 430 330 340 S 70 270 70 190 S 330 140 330 50" fill="none" stroke="#ffc928" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 9999"/>
           <path id="route" d="M 70 480 C 70 390 330 430 330 340 S 70 270 70 190 S 330 140 330 50" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 11"/>
           <g id="markers"></g>
@@ -308,13 +371,22 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
       </div>
       <div class="card"><h3>🧺 Your stuff</h3><ul class="itemsList" id="itemsList"></ul></div>
       <div class="card"><h3>💬 Messages</h3><div id="chat" class="chat"></div></div>
-      <div class="card"><h3>📋 Live updates</h3><ul id="log" class="log"></ul></div>
+      <button class="plainBtn" id="cancelBtn" style="display:block;margin:6px auto">Cancel this order</button>
     </div>
   </section>
 
-  <!-- DRIVE -->
+  <!-- QUEUE (driver) -->
+  <section id="tab-queue" class="tab">
+    <div id="runBox" class="runBox hidden"></div>
+    <h1 class="q">Orders waiting 📋</h1>
+    <div id="queueList"></div>
+    <button id="startRun" class="bigBtn hidden">🚚 Start run</button>
+  </section>
+
+  <!-- DRIVE (driver) -->
   <section id="tab-drive" class="tab">
-    <div class="cab">
+    <div id="pickPanel" class="pickPanel hidden"></div>
+    <div class="cab" id="cab">
       <div class="windshield" id="ws">
         <div class="sky"><div class="sun">☀️</div></div>
         <div class="ground"></div>
@@ -330,6 +402,7 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
         <div class="deliverWrap hidden" id="deliverWrap"><button id="deliverBtn">📦 DELIVER!</button></div>
       </div>
       <div class="navStrip" id="navScreen"></div>
+      <div id="askBanner" class="askBanner hidden"></div>
 
       <div class="dash">
         <div class="gauges">
@@ -358,7 +431,6 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
         <button id="lightsBtn">💡<small>Lights</small></button>
         <button id="wipersBtn">🌧️<small>Wipers</small></button>
         <button id="fillBtn">⛽<small>Fill up</small></button>
-        <button id="autoBtn" class="on">🤖<small id="autoLbl">Auto ON</small></button>
       </div>
 
       <div class="pedals">
@@ -368,561 +440,675 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
     </div>
   </section>
 
+  <!-- CALCULATOR -->
+  <section id="tab-calc" class="tab">
+    <h1 class="q">Calculator 🧮</h1>
+    <div class="calc">
+      <div class="cDisp"><small id="cExpr"></small><b id="cOut">0</b></div>
+      <div class="cKeys" id="cKeys"></div>
+    </div>
+  </section>
+
   <!-- ME -->
   <section id="tab-me" class="tab">
     <div class="license">
       <div class="lt">VALVONESTONE DRIVER LICENSE</div>
       <div class="row">
-        <div class="face">🧑‍✈️</div>
-        <div><div class="ln"><span id="meName"></span> <button id="editName" aria-label="Change name">✏️</button></div>
-          <div class="ls">Truck #1 · Licence <span id="meId"></span></div></div>
+        <div class="face" id="meFace">🧑‍✈️</div>
+        <div><div class="ln" id="meName"></div><div class="ls">Licence <span id="meId"></span></div></div>
       </div>
       <div class="stats">
-        <div class="stat"><b id="meDeliv">0</b>packages delivered</div>
-        <div class="stat"><b id="meCoins">0</b>coins 🪙</div>
+        <div class="stat"><b id="sDel">0</b>packages delivered</div>
+        <div class="stat"><b id="sRuns">0</b>runs driven</div>
+        <div class="stat"><b id="sCash">$0</b>cash collected</div>
+        <div class="stat"><b id="sTips">$0</b>tips earned</div>
       </div>
     </div>
     <div class="card"><h3>🏅 My badges</h3><div class="badges" id="badges"></div></div>
-    <div class="card" style="background:#fff3cf"><h3>🪙 How to earn coins</h3>
-      <div style="font-size:16px;line-height:1.5">Turn off 🤖 Auto and drive the truck yourself! You get <b>2 coins</b> for every stop and <b>5 coins</b> for delivering your own order. Some people tip extra!</div></div>
-    <h3 style="margin-top:16px">📜 My orders</h3>
-    <div id="histList"></div>
-    <button class="clear hidden" id="clearHist">Clear my orders</button>
+    <div class="card"><h3>🧾 Receipts</h3><div id="receipts"></div></div>
+    <div class="card"><h3>⚙️ Settings</h3>
+      <div class="setRow"><span>I am <b id="setName"></b></span><button class="plainBtn" id="changeWho">Change</button></div>
+      <div class="setRow"><span>Family code <b id="setFam"></b></span><button class="plainBtn" id="changeFam">Change</button></div>
+      <div class="setRow"><span id="syncMode">📱 This phone only</span></div>
+      <div class="setRow"><span>Clear finished orders</span><button class="plainBtn" id="clearOld">Clear</button></div>
+    </div>
   </section>
 </main>
 
-<nav class="bottom">
-  <button data-tab="order" class="active"><span>📦</span>Order</button>
-  <button data-tab="track"><span>📍</span>Track</button>
-  <button data-tab="drive"><span>🚚</span>Drive</button>
-  <button data-tab="me"><span>🧑‍✈️</span>Me</button>
-</nav>
-
+<nav class="bottom" id="nav"></nav>
 <div id="toast"></div>
-<div id="celebrate" class="overlay hidden"></div>
+<div id="overlay" class="overlay hidden"></div>
 
 <script>
 (function(){
 'use strict';
+/* =====================================================================
+   FIREBASE: paste the web-app config from the Firebase console here.
+   Leave as null to keep everything on this phone only.
+   ===================================================================== */
+const FIREBASE_CONFIG = null;
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const toZero=(v,amt)=>v>0?Math.max(0,v-amt):Math.min(0,v+amt);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clock=t=>new Date(t||Date.now()).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const money=n=>'$'+(Math.round(n*100)/100).toString();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const vals=o=>o?Object.values(o):[];
 
-/* ---------- content ---------- */
-const QUICK=[['🍕','Pizza'],['🦖','Dinosaur'],['🧸','Teddy bear'],['🚀','Rocket'],['🍦','Ice cream'],['🎮','Video game'],['🏰','Castle'],['🦄','Unicorn'],['🚂','Train set'],['🍪','Cookies'],['⚽','Ball'],['🤖','Robot']];
-const EMOJI_WORDS={pizza:'🍕',dino:'🦖',rex:'🦖',bear:'🧸',teddy:'🧸',rocket:'🚀','ice cream':'🍦',game:'🎮',castle:'🏰',unicorn:'🦄',train:'🚂',cookie:'🍪',ball:'⚽',robot:'🤖',dog:'🐶',puppy:'🐶',cat:'🐱',kitten:'🐱',car:'🚗',truck:'🚚',plane:'✈️',boat:'⛵',ship:'🚢',cake:'🎂',taco:'🌮',burger:'🍔',book:'📚',lego:'🧱',block:'🧱',bike:'🚲',dragon:'🐉',shark:'🦈',fish:'🐟',apple:'🍎',banana:'🍌',candy:'🍬',donut:'🍩',balloon:'🎈',present:'🎁',gift:'🎁',crown:'👑',helicopter:'🚁',bus:'🚌',fire:'🚒',police:'🚓',monkey:'🐵',lion:'🦁',tiger:'🐯',elephant:'🐘',penguin:'🐧',star:'⭐',moon:'🌙',rainbow:'🌈',guitar:'🎸',drum:'🥁',hat:'🎩',shoe:'👟',sock:'🧦',popcorn:'🍿',pasta:'🍝',sandwich:'🥪',strawberr:'🍓',watermelon:'🍉',house:'🏠',tractor:'🚜',digger:'🚜',excavator:'🏗️',crane:'🏗️',minecraft:'⛏️',sword:'🗡️',airport:'🛫'};
-const STREETS=['Maple St','Oak Ave','Rocket Rd','Pickle Ln','Sunny Ct','Dragon Dr','Cupcake Way','River Rd','Comet Blvd','Pine St','Jellybean Ln','Thunder Ave'];
-const PKGS=['a box of socks','a giant cookie','a bouncy ball','a new bike','a fish tank','a stack of books','a trampoline','a birthday cake','a robot kit','a tuba','a pogo stick','a bag of marbles'];
-const DRIVERS=['Driver Maya','Driver Leo','Driver Sam','Driver Rosa','Driver Ben','Driver Kiko','Driver Max','Driver Zoe'];
-const STEPS=[['📝','Ordered'],['🔎','Picking'],['📦','Packed'],['🚚','On the way'],['🏠','Here!']];
-// Timing: auto-drive deliveries take exactly these many seconds, start to finish.
-const SPEEDS={fast:{label:'⚡ Super Fast',before:2,total:20,prep:4,pause:1.2},regular:{label:'🐢 Regular',before:5,total:105,prep:12,pause:1.4}};
-const MAX_ITEMS=10;
+/* ---------- menu ---------- */
+const MENU={
+  food:{label:'🍔 Food',items:[['🍔','Hamburger',6],['🍗','Chicken',5],['🍕','Pizza',8],['🌭','Hot dog',4],['🍟','French fries',3],['🌮','Taco',3],['🍝','Spaghetti',6],['🧀','Mac & cheese',5],['🥪','Sandwich',4],['🥞','Pancakes',5],['🍣','Sushi',7],['🌽','Corn on the cob',2],['🍉','Watermelon',3],['🍎','Apple',1],['🥛','Milk',2],['🧃','Juice box',1]]},
+  treats:{label:'🍰 Treats',items:[['🎂','Cake',9],['🍫','Chocolate',3],['🍪','Cookies',2],['🍦','Ice cream',3],['🧁','Cupcake',3],['🍩','Donut',2],['🍭','Lollipop',1],['🍬','Candy',1],['🥧','Pie',7],['🍿','Popcorn',2],['🍡','Marshmallows',2],['🥤','Milkshake',4]]},
+  toys:{label:'🧸 Toys',items:[['🦖','Dinosaur',9],['🧸','Teddy bear',6],['🚀','Rocket',9],['🎮','Video game',9],['🏰','Castle',9],['🦄','Unicorn',7],['🚂','Train set',8],['⚽','Ball',4],['🤖','Robot',7],['🧱','Lego set',8],['🚒','Fire truck',6],['🪁','Kite',5]]}
+};
+const ALL=[].concat(...Object.values(MENU).map(c=>c.items));
+const EMOJI_WORDS={burger:'🍔',chicken:'🍗',nugget:'🍗',pizza:'🍕','hot dog':'🌭',fries:'🍟',taco:'🌮',pasta:'🍝',spaghetti:'🍝',cheese:'🧀',sandwich:'🥪',pancake:'🥞',waffle:'🧇',sushi:'🍣',egg:'🍳',bacon:'🥓',corn:'🌽',apple:'🍎',banana:'🍌',grape:'🍇',strawberr:'🍓',watermelon:'🍉',carrot:'🥕',broccoli:'🥦',milk:'🥛',juice:'🧃',water:'💧',cake:'🎂',chocolate:'🍫',cookie:'🍪','ice cream':'🍦',cupcake:'🧁',donut:'🍩',lollipop:'🍭',candy:'🍬',pie:'🥧',popcorn:'🍿',shake:'🥤',dino:'🦖',bear:'🧸',rocket:'🚀',game:'🎮',castle:'🏰',unicorn:'🦄',train:'🚂',ball:'⚽',robot:'🤖',lego:'🧱',truck:'🚚',car:'🚗',plane:'✈️',boat:'⛵',dog:'🐶',puppy:'🐶',cat:'🐱',book:'📚',bike:'🚲',dragon:'🐉',shark:'🦈',balloon:'🎈',gift:'🎁',crown:'👑',tractor:'🚜',kite:'🪁'};
+function emojiFor(t){t=t.toLowerCase();for(const k in EMOJI_WORDS){if(t.includes(k))return EMOJI_WORDS[k]}return '📦'}
+function priceFor(name){const m=ALL.find(x=>x[1].toLowerCase()===name.toLowerCase());if(m)return m[2];let h=0;for(const c of name.toLowerCase())h=(h*31+c.charCodeAt(0))%997;return 2+h%8}
+const SPEEDS={regular:{label:'🐢 Regular',fee:2},fast:{label:'⚡ Super Fast',fee:5}};
+const BILLS=[1,5,10,20];
+const WHO=[['🧒','Julian'],['👨','Dad'],['👩','Nanny'],['✏️','Someone else']];
+const FACES={Julian:'🧒',Dad:'👨',Nanny:'👩'};
+const REPLIES=['🚚 On my way!','🚦 At a red light!','🏠 Almost there!','📦 Picking out your stuff!'];
 const BADGES=[
-  {id:'d1',e:'🥉',n:'First Delivery',need:'Deliver 1 package',t:p=>p.deliveries>=1},
-  {id:'d5',e:'📦',n:'5 Packages',need:'Deliver 5 packages',t:p=>p.deliveries>=5},
-  {id:'d10',e:'🚚',n:'10 Packages',need:'Deliver 10 packages',t:p=>p.deliveries>=10},
-  {id:'d25',e:'🏆',n:'25 Packages',need:'Deliver 25 packages',t:p=>p.deliveries>=25},
-  {id:'d50',e:'👑',n:'50 Packages',need:'Deliver 50 packages',t:p=>p.deliveries>=50},
-  {id:'d100',e:'🌟',n:'100 Packages',need:'Deliver 100 packages',t:p=>p.deliveries>=100},
-  {id:'own',e:'🏠',n:'My Own Order',need:'Drive your own order home',t:p=>p.own>=1},
-  {id:'honk',e:'📯',n:'Honk Master',need:'Honk 25 times',t:p=>p.honks>=25},
-  {id:'night',e:'🌙',n:'Night Driver',need:'Deliver with lights on',t:p=>p.night>=1},
-  {id:'fuel',e:'⛽',n:'Gas Station',need:'Fill up the tank',t:p=>p.fills>=1},
-  {id:'tip',e:'💛',n:'Kind Tipper',need:'Tip a driver',t:p=>p.tips>=1},
-  {id:'rich',e:'💰',n:'Coin Saver',need:'Have 50 coins',t:p=>p.coins>=50}
+  {id:'d1',e:'🥉',n:'First Delivery',need:'Deliver 1 order',t:s=>s.deliveries>=1},
+  {id:'d5',e:'📦',n:'5 Deliveries',need:'Deliver 5 orders',t:s=>s.deliveries>=5},
+  {id:'d10',e:'🚚',n:'10 Deliveries',need:'Deliver 10 orders',t:s=>s.deliveries>=10},
+  {id:'d25',e:'🏆',n:'25 Deliveries',need:'Deliver 25 orders',t:s=>s.deliveries>=25},
+  {id:'d50',e:'👑',n:'50 Deliveries',need:'Deliver 50 orders',t:s=>s.deliveries>=50},
+  {id:'d100',e:'🌟',n:'100 Deliveries',need:'Deliver 100 orders',t:s=>s.deliveries>=100},
+  {id:'big',e:'🛣️',n:'Big Run',need:'3 stops in one run',t:s=>s.bigrun>=1},
+  {id:'chg',e:'🪙',n:'Change Maker',need:'Give change 5 times',t:s=>s.changes>=5},
+  {id:'tip',e:'💛',n:'Tip Jar',need:'Get a tip',t:s=>s.tips>0},
+  {id:'cash',e:'💰',n:'$100 Collected',need:'Collect $100',t:s=>s.cash>=100},
+  {id:'honk',e:'📯',n:'Honk Master',need:'Honk 25 times',t:s=>s.honks>=25},
+  {id:'night',e:'🌙',n:'Night Driver',need:'Deliver with lights on',t:s=>s.night>=1},
+  {id:'fuel',e:'⛽',n:'Gas Station',need:'Fill up the tank',t:s=>s.fills>=1}
 ];
 
-function emojiFor(t){t=t.toLowerCase();for(const k in EMOJI_WORDS){if(t.includes(k))return EMOJI_WORDS[k]}return '📦'}
+/* ---------- this phone ---------- */
+// ?as=Name lets two tabs on one computer act as two different people (handy for testing)
+const AS=(new URLSearchParams(location.search).get('as')||'').replace(/[^\w ]/g,'').slice(0,16);
+const ME_KEY='vds-me'+(AS?'-'+AS:'');
+const ME=Object.assign({name:AS||'',role:'customer',family:'VALVO',device:'d'+Date.now().toString(36)+rand(100,999),lic:'V-'+rand(1000,9999),badges:[]},store.get(ME_KEY,{}));
+ME.stats=Object.assign({deliveries:0,runs:0,cash:0,tips:0,honks:0,night:0,fills:0,changes:0,bigrun:0},ME.stats||{});
+const saveMe=()=>store.set(ME_KEY,ME);saveMe();
 
-/* ---------- state ---------- */
-const S={order:null,pos:0,speed:0,gear:'P',gas:false,brake:false,auto:true,fuel:100,filling:false,
-  lights:false,wipers:false,sigL:false,sigR:false,haz:false,steer:0,steering:false,vis:0,blinkT:0,blinkOn:false,
-  atStop:false,atStopT:0,sound:store.get('vds-sound',true),tab:'order',noGasToast:0};
-let history=store.get('vds-history',[]);
-const P=Object.assign({name:'Julian',coins:10,deliveries:0,own:0,honks:0,night:0,fills:0,tips:0,badges:[],lic:'V-'+rand(1000,9999)},store.get('vds-profile',{}));
-const saveP=()=>store.set('vds-profile',P);saveP();
-let basket=[];let speedSel='regular';
+/* =====================================================================
+   SHARED DATA — one tree per family: { orders:{}, runs:{} }
+   Local mode: stored on this phone (and shared between tabs).
+   Firebase mode: same tree at families/<code> in Realtime Database.
+   ===================================================================== */
+const Sync={
+  state:{orders:{},runs:{}},mode:'local',fb:null,subs:[],
+  key(){return 'vds-shared-'+ME.family},
+  norm(){if(!this.state||typeof this.state!=='object')this.state={};this.state.orders=this.state.orders||{};this.state.runs=this.state.runs||{}},
+  emit(){this.subs.forEach(f=>{try{f()}catch(e){console.error(e)}})},
+  on(f){this.subs.push(f)},
+  async init(){
+    if(FIREBASE_CONFIG){
+      try{
+        const A=await import(FIREBASE_SDK+'firebase-app.js');const D=await import(FIREBASE_SDK+'firebase-database.js');
+        const app=A.initializeApp(FIREBASE_CONFIG);const db=D.getDatabase(app);
+        const root=D.ref(db,'families/'+ME.family);
+        this.fb={D,root,db};this.mode='firebase';
+        D.onValue(root,s=>{this.state=s.val()||{};this.norm();this.emit()});
+        D.onValue(D.ref(db,'.info/connected'),s=>{this.online=!!s.val();dirty.me=true});
+        return;
+      }catch(e){console.error(e);toast('Could not connect. Using this phone only.')}
+    }
+    this.mode='local';this.state=store.get(this.key(),{});this.norm();
+    window.addEventListener('storage',e=>{if(e.key===this.key()){this.state=store.get(this.key(),{});this.norm();this.emit()}});
+    this.emit();
+  },
+  set(upd){ // { 'orders/abc/status': 'paid', ... }  null deletes
+    for(const p in upd)setPath(this.state,p,upd[p]);
+    if(this.mode==='firebase'){this.fb.D.update(this.fb.root,upd).catch(e=>{console.error(e);toast('⚠️ Could not save. Check the internet.')})}
+    else store.set(this.key(),this.state);
+    this.emit();
+  }
+};
+function setPath(o,path,v){const ks=path.split('/');for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}const k=ks[ks.length-1];if(v===null)delete o[k];else o[k]=v}
+const orders=()=>vals(Sync.state.orders);
+const order=id=>Sync.state.orders[id];
+const run=id=>id&&Sync.state.runs[id];
+const myRun=()=>vals(Sync.state.runs).find(r=>r.device===ME.device&&r.phase!=='done');
+const queued=()=>orders().filter(o=>o.status==='queued').sort((a,b)=>((b.speed==='fast')-(a.speed==='fast'))||a.created-b.created);
+const itemsOf=o=>vals(o.items);
+const msgsOf=o=>vals(o.msgs).sort((a,b)=>a.t-b.t);
+const emojisOf=(o,max)=>{let a=[];itemsOf(o).forEach(it=>{for(let i=0;i<it.qty;i++)a.push(it.emoji)});return a.length>max?a.slice(0,max).join('')+'…':a.join('')};
+const titleOf=o=>{const it=itemsOf(o);const n=it.reduce((a,b)=>a+b.qty,0);if(it.length===1)return it[0].qty>1?`${it[0].qty} × ${it[0].name}`:it[0].name;return `${it[0].name} + ${n-it[0].qty} more`};
+const allPicked=o=>itemsOf(o).every((_,i)=>o.picked&&o.picked[i]);
 
 /* ---------- sound ---------- */
 let AC=null,hornNodes=null,eng=null;
-// iPhone: play sounds even when the ring/silent switch is on (Safari 16.4+)
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
   if(AC&&AC.state!=='running'){try{const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}return AC}
-// iPhone only lets a page start sound from a finished tap (touchend/click), not a finger-down,
-// so unlock audio and speech there, and wake audio again after the phone was locked or the app switched.
 let speechUnlocked=false;
-function unlockAudio(){
-  const a=ac();if(!a)return;
-  if(!unlockAudio.done||a.state!=='running'){unlockAudio.done=true;
-    try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
-  if(!speechUnlocked&&'speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechUnlocked=true}catch(e){}}
-}
+function unlockAudio(){const a=ac();if(!a)return;
+  if(!unlockAudio.done||a.state!=='running'){unlockAudio.done=true;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
+  if(!speechUnlocked&&'speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechUnlocked=true}catch(e){}}}
 ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)ac()});
-function tone(f,d,type,v,t0){const a=ac();if(!a||!S.sound)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
-const sfx={
-  ding(){tone(880,.35,'sine',.2);tone(1320,.5,'sine',.14,.12)},
-  tick(){tone(1700,.03,'square',.035)},
-  fanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,.4,'triangle',.18,i*.14))},
-  pop(){tone(600,.1,'sine',.15)},
-  coin(){tone(988,.08,'square',.08);tone(1319,.3,'square',.08,.08)}
-};
-function hornOn(){const a=ac();if(!a||!S.sound||hornNodes)return;const g=a.createGain();g.gain.setValueAtTime(0.0001,a.currentTime);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;const o1=a.createOscillator(),o2=a.createOscillator();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=277;o2.frequency.value=349;o1.connect(lp);o2.connect(lp);lp.connect(g);g.connect(a.destination);g.gain.exponentialRampToValueAtTime(.17,a.currentTime+.03);o1.start();o2.start();hornNodes={o1,o2,g}}
+let soundOn=store.get('vds-sound',true);
+function tone(f,d,type,v,t0){const a=ac();if(!a||!soundOn)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sfx={ding(){tone(880,.35,'sine',.2);tone(1320,.5,'sine',.14,.12)},tick(){tone(1700,.03,'square',.035)},
+  fanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,.4,'triangle',.18,i*.14))},pop(){tone(600,.1,'sine',.15)},
+  cash(){tone(1568,.08,'square',.07);tone(2093,.35,'square',.07,.09)},bell(){tone(1046,.5,'triangle',.2);tone(1568,.4,'sine',.1)}};
+function hornOn(){const a=ac();if(!a||!soundOn||hornNodes)return;const g=a.createGain();g.gain.setValueAtTime(0.0001,a.currentTime);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;const o1=a.createOscillator(),o2=a.createOscillator();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=277;o2.frequency.value=349;o1.connect(lp);o2.connect(lp);lp.connect(g);g.connect(a.destination);g.gain.exponentialRampToValueAtTime(.17,a.currentTime+.03);o1.start();o2.start();hornNodes={o1,o2,g}}
 function hornOff(){if(!hornNodes||!AC)return;const {o1,o2,g}=hornNodes;const t=AC.currentTime;g.gain.setTargetAtTime(0.0001,t,.03);o1.stop(t+.2);o2.stop(t+.2);hornNodes=null}
-function engineUpdate(){if(!AC)return;if(!eng){const o=AC.createOscillator();o.type='sawtooth';const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const g=AC.createGain();g.gain.value=0;o.connect(lp);lp.connect(g);g.connect(AC.destination);o.start();eng={o,g}}
-  const onDrive=S.tab==='drive'&&S.sound;const want=!onDrive?0:(Math.abs(S.speed)>.5||S.gas?.07:.03);
-  eng.g.gain.setTargetAtTime(want,AC.currentTime,.12);
-  eng.o.frequency.setTargetAtTime(34+Math.abs(S.speed)*1.6+(S.gas?10:0),AC.currentTime,.12)}
-function say(text){if(!S.sound||!('speechSynthesis' in window))return;try{const clean=text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
-
+function say(text){if(!soundOn||!('speechSynthesis' in window))return;try{const clean=text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- ui helpers ---------- */
 let toastT;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300)}
-function chat(who,text,label,speak){const c=$('#chat');const b=document.createElement('div');b.className='bub '+who;b.textContent=text;const sm=document.createElement('small');sm.textContent=label||'';b.appendChild(sm);c.appendChild(b);c.scrollTop=c.scrollHeight;if(speak)say(text);return sm}
-function log(text){const l=$('#log');const li=document.createElement('li');const t=document.createElement('time');t.textContent=clock();li.appendChild(t);li.appendChild(document.createTextNode(text));l.prepend(li)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 function setText(el,v){if(el._v!==v){el._v=v;el.textContent=v}}
 function setHTML(el,v){if(el._v!==v){el._v=v;el.innerHTML=v}}
-function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function updateCoins(bump){$('#coinChip').textContent='🪙 '+P.coins;if(bump){const c=$('#coinChip');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
-function addCoins(n,why){P.coins+=n;saveP();updateCoins(true);sfx.coin();if(why)toast(why);checkBadges()}
-function checkBadges(){BADGES.forEach(b=>{if(!P.badges.includes(b.id)&&b.t(P)){P.badges.push(b.id);saveP();setTimeout(()=>{toast(`🏅 New badge: ${b.e} ${b.n}!`);sfx.fanfare();say(`New badge! ${b.n}`)},900)}})}
+const dirty={nav:true,order:true,track:true,queue:true,pick:true,me:true,ask:true};
+function markAll(){for(const k in dirty)dirty[k]=true}
+function confetti(es){const set=['🎉','⭐','💵','🎊',...es];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(set);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2.5)+'s';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
+const OV=$('#overlay');
+function openSheet(html){OV.innerHTML=`<div class="sheet">${html}</div>`;OV.classList.remove('hidden');return OV.firstElementChild}
+function closeSheet(){OV.classList.add('hidden');OV.innerHTML=''}
 
-/* ---------- order screen ---------- */
-function totalQty(){return basket.reduce((a,b)=>a+b.qty,0)}
-function addItem(name,emoji){
+/* ---------- roles & tabs ---------- */
+const NAVS={customer:[['order','📦','Order'],['track','📍','Track'],['calc','🧮','Calculator'],['me','🧑','Me']],
+            driver:[['queue','📋','Orders'],['drive','🚚','Drive'],['calc','🧮','Calculator'],['me','🧑‍✈️','Me']]};
+let tab='order';
+function renderNav(){
+  $('#nav').innerHTML=NAVS[ME.role].map(([t,e,l])=>`<button data-tab="${t}" class="${t===tab?'active':''}"><span>${e}</span>${l}${t==='queue'?'<i class="dot hidden" id="qDot"></i>':''}</button>`).join('');
+  $$('#nav button').forEach(b=>b.onclick=()=>{sfx.pop();showTab(b.dataset.tab)});
+  const rb=$('#roleBtn');rb.textContent=ME.role==='driver'?'🚚 Driving':'🛒 Ordering';rb.classList.toggle('driver',ME.role==='driver');
+}
+function showTab(t){
+  tab=t;S.gas=false;S.brake=false;hornOff();$$('.pedal').forEach(p=>p.classList.remove('on'));
+  $$('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+t));
+  $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  markAll();window.scrollTo(0,0);
+}
+function setRole(r){ME.role=r;saveMe();tab=r==='driver'?(myRun()?'drive':'queue'):'order';renderNav();showTab(tab);seedNotices();
+  toast(r==='driver'?`🚚 ${ME.name} is the driver!`:`🛒 ${ME.name} is ordering!`)}
+$('#roleBtn').onclick=()=>{
+  if(ME.role==='driver'&&myRun()){toast('Finish your run first! 🚚');return}
+  setRole(ME.role==='driver'?'customer':'driver')};
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;store.set('vds-sound',soundOn);$('#soundBtn').textContent=soundOn?'🔊':'🔇';if(!soundOn){hornOff();try{speechSynthesis.cancel()}catch(e){}}else ac()};
+$('#soundBtn').textContent=soundOn?'🔊':'🔇';
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)showTab(g.dataset.go)});
+
+function askWho(first){
+  const s=openSheet(`<div class="bigE">👋</div><h2>Who are you?</h2><div class="whoGrid">${WHO.map(([e,n])=>`<button data-n="${n}"><span>${e}</span>${n}</button>`).join('')}</div>`);
+  s.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{let n=b.dataset.n;if(n==='Someone else'){n=(prompt('What is your name?')||'').trim().slice(0,16);if(!n)return}
+    ME.name=n;saveMe();if(first)askRole();else{closeSheet();markAll()}});
+}
+function askRole(){
+  const s=openSheet(`<div class="bigE">${FACES[ME.name]||'🙂'}</div><h2>Hi ${esc(ME.name)}! What do you want to do?</h2><div class="whoGrid"><button data-r="customer"><span>🛒</span>Order something</button><button data-r="driver"><span>🚚</span>Be the driver</button></div>`);
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{closeSheet();setRole(b.dataset.r)});
+}
+
+/* ---------- ORDER (customer) ---------- */
+let basket=[],speedSel='regular',cat='food';
+const MAX_ITEMS=12;
+const totalQty=()=>basket.reduce((a,b)=>a+b.qty,0);
+function addItem(name,emoji,price){
   name=name.trim().replace(/^(a|an|the|some|my)\s+/i,'');if(!name)return false;
   if(totalQty()>=MAX_ITEMS){toast(`The truck is full! ${MAX_ITEMS} things max 🚚`);return false}
   const ex=basket.find(b=>b.name.toLowerCase()===name.toLowerCase());
-  if(ex)ex.qty++;else basket.push({name:name.charAt(0).toUpperCase()+name.slice(1),emoji:emoji||emojiFor(name),qty:1});
+  if(ex)ex.qty++;else basket.push({name:name.charAt(0).toUpperCase()+name.slice(1),emoji:emoji||emojiFor(name),price:price||priceFor(name),qty:1});
   sfx.pop();renderBasket();return true;
 }
-function renderBasket(){
-  const B=$('#basket');B.innerHTML='';
-  if(!basket.length){B.innerHTML='<span class="emptyB">Tap things above to add them! 👆</span>'}
-  basket.forEach((it,i)=>{const c=document.createElement('div');c.className='chip';c.innerHTML=`<b>${esc(it.emoji)}</b>${esc(it.name)}${it.qty>1?' ×'+it.qty:''}`;
-    const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','Remove');
-    x.onclick=()=>{if(it.qty>1)it.qty--;else basket.splice(i,1);renderBasket()};c.appendChild(x);B.appendChild(c)});
-  const n=totalQty();
-  setText($('#orderSub'),n?`${n} thing${n===1?'':'s'} · ${SPEEDS[speedSel].label}`:'Add something first');
+function renderCats(){
+  $('#cats').innerHTML=Object.entries(MENU).map(([k,c])=>`<button class="cat ${k===cat?'on':''}" data-c="${k}">${c.label}</button>`).join('');
+  $$('#cats .cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sfx.pop();renderCats()});
+  $('#picks').innerHTML='';
+  MENU[cat].items.forEach(([e,l,p])=>{const b=document.createElement('button');b.className='pick';b.innerHTML=`<span>${e}</span>${esc(l)}<i>$${p}</i>`;b.onclick=()=>{ac();addItem(l,e,p)};$('#picks').appendChild(b)});
 }
-QUICK.forEach(([e,l])=>{const b=document.createElement('button');b.className='pick';b.innerHTML=`<span>${e}</span>${esc(l)}`;b.onclick=()=>{ac();addItem(l,e);$('#orderNote').textContent=''};$('#picks').appendChild(b)});
-function addTyped(){const v=$('#itemInput').value;if(addItem(v)){$('#itemInput').value='';$('#orderNote').textContent=''}}
+function basketSub(){return basket.reduce((a,b)=>a+b.qty*b.price,0)}
+function renderBasket(){
+  const B=$('#basket');
+  if(!basket.length){B.innerHTML='<div class="emptyB">Tap things above to add them! 👆</div>'}
+  else{
+    const sub=basketSub(),fee=SPEEDS[speedSel].fee;
+    B.innerHTML=basket.map((it,i)=>`<div class="bl"><span class="e">${esc(it.emoji)}</span>${esc(it.name)}${it.qty>1?' ×'+it.qty:''}<span class="p">${money(it.qty*it.price)}</span><button class="x" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')+
+      `<div class="totals"><div><span>Stuff</span><span>${money(sub)}</span></div><div><span>Delivery (${SPEEDS[speedSel].label})</span><span>${money(fee)}</span></div><div class="grand"><span>Total</span><span>${money(sub+fee)}</span></div></div>`;
+    B.querySelectorAll('.x').forEach(x=>x.onclick=()=>{const it=basket[+x.dataset.i];if(it.qty>1)it.qty--;else basket.splice(+x.dataset.i,1);renderBasket()});
+  }
+  const n=totalQty();
+  setText($('#orderSub'),n?`${n} thing${n===1?'':'s'} · ${money(basketSub()+SPEEDS[speedSel].fee)} cash`:'Add something first');
+  $('#orderBtn').disabled=!n;
+}
+function addTyped(){if(addItem($('#itemInput').value))$('#itemInput').value=''}
 $('#addBtn').onclick=addTyped;
 $('#itemInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTyped();$('#itemInput').blur()}});
 $$('.speed').forEach(b=>b.onclick=()=>{sfx.pop();speedSel=b.dataset.speed;$$('.speed').forEach(x=>x.classList.toggle('sel',x===b));renderBasket()});
-$('#orderBtn').onclick=placeOrder;
-
-function busy(){return S.order&&S.order.phase!=='delivered'}
-function refreshOrderBtn(){const b=busy();$('#orderBtn').disabled=b;$('#orderNote').textContent=b?'🚚 Your truck is out on a delivery! Wait for it to come.':''}
-function titleOf(items){const n=items.reduce((a,b)=>a+b.qty,0);if(items.length===1)return items[0].qty>1?`${items[0].qty} × ${items[0].name}`:items[0].name;return `${items[0].name} + ${n-items[0].qty} more`}
-function emojisOf(items,max){let s='';items.forEach(it=>{for(let i=0;i<it.qty;i++)s+=it.emoji});return [...s].length>max?[...s].slice(0,max).join('')+'…':s}
-
-function placeOrder(){
-  ac();
-  if(busy()){refreshOrderBtn();return}
+$('#orderBtn').onclick=()=>{
   if($('#itemInput').value.trim())addTyped();
-  if(!basket.length){$('#orderNote').textContent='Tap something to add it first! 👆';return}
-  const cfg=SPEEDS[speedSel];
-  const streets=shuffle(STREETS),pk=shuffle(PKGS);
-  const stops=[];
-  for(let i=0;i<cfg.before;i++)stops.push({name:`${rand(10,99)} ${streets[i]}`,pkg:pk[i],you:false,done:false});
-  stops.push({name:'Your house',you:true,done:false});
-  const n=stops.length;
-  const segSec=(cfg.total-cfg.prep-n*cfg.pause)/n;
-  const items=basket.map(b=>Object.assign({state:'wait'},b));
-  const drv=pick(DRIVERS);
-  const o={id:'VDS-'+rand(10000,99999),items,title:titleOf(items),emoji:items[0].emoji,speed:speedSel,stops,done:0,driver:drv,origDriver:drv,truck:rand(2,99),
-    placed:Date.now(),phase:'prep',prepT:0,prepTotal:cfg.prep,pause:cfg.pause,segSec,K:1/(30*segSec),seg:null,ev:[],nextSaid:false,kidDrove:false};
-  // the crew starts picking things out the second you order
-  const ev=[];const m=items.length;
-  items.forEach((it,i)=>{const at=0.05+0.65*(i+1)/m;ev.push({at:at-0.6/m,fn:()=>{it.state='looking';itemsDirty=true}});
-    ev.push({at,fn:()=>{it.state='picked';itemsDirty=true;sfx.pop();log(`✅ Picked out ${it.qty>1?it.qty+' × ':'the '}${it.name} ${it.emoji}`)}})});
-  ev.push({at:.76,fn:()=>log('🫧 Wrapping everything up nice and safe…')});
-  ev.push({at:.88,fn:()=>log(`📦 Loading it onto Truck #${o.truck}`)});
-  o.ev=ev.sort((a,b)=>a.at-b.at);
-  S.order=o;S.pos=0;S.speed=0;S.atStop=false;S.atStopT=0;if(S.auto)S.gear='P';
-  $('#chat').innerHTML='';$('#log').innerHTML='';
-  const tick=chat('me',`I want: ${items.map(i=>(i.qty>1?i.qty+' × ':'')+i.name).join(', ')}`,'✓ Sent');
-  setTimeout(()=>{if(S.order===o){tick.textContent='✓✓ Seen by the crew';chat('crew',`Got it! We're picking out your ${m>1?'stuff':items[0].name} right now! 🔎`,o.driver,true)}},500);
-  log(`📝 Order placed! Tracking number ${o.id}`);
-  $('#tEmoji').textContent=o.emoji;$('#tItem').textContent=o.title;
-  $('#tMeta').innerHTML=`Tracking <b>${o.id}</b><br><span id="tDriver">${esc(o.driver)}</span> · Truck #${o.truck} · ${SPEEDS[o.speed].label}`;
-  basket=[];renderBasket();itemsDirty=true;
-  buildMap();renderSteps(true);sfx.ding();
-  showTab('track');toast('📨 The crew got your order!');
-}
+  if(!basket.length)return;
+  const id='o'+Date.now().toString(36)+rand(10,99);
+  const num=Math.max(100,...orders().map(o=>o.num||0))+1;
+  const sub=basketSub(),fee=SPEEDS[speedSel].fee;
+  const items={};basket.forEach((b,i)=>items[i]={name:b.name,emoji:b.emoji,price:b.price,qty:b.qty});
+  Sync.set({['orders/'+id]:{id,num,customer:ME.name,device:ME.device,items,speed:speedSel,sub,fee,total:sub+fee,status:'queued',created:Date.now()}});
+  basket=[];renderBasket();viewId=id;sfx.ding();
+  const pos=queued().findIndex(o=>o.id===id)+1;
+  toast(`📨 Order #${num} sent! You're #${pos} in line.`);say(`Order sent! You are number ${pos} in line.`);
+  showTab('track');
+};
 
-/* ---------- map ---------- */
+/* ---------- TRACK (customer) ---------- */
+let viewId=null,builtFor='',dispPos=0;
+const STEPS=[['📝','Ordered'],['⏳','In line'],['🔎','Picking'],['🚚','On way'],['🚪','At door'],['💵','Paid']];
+const STEP_OF={queued:1,picking:2,enroute:3,atdoor:4,paid:6,cancelled:0};
+function myOrders(){return orders().filter(o=>o.customer===ME.name&&o.status!=='cancelled').sort((a,b)=>b.created-a.created)}
+function renderTrack(){
+  const mine=myOrders();const active=mine.filter(o=>o.status!=='paid');
+  const shown=[...active,...mine.filter(o=>o.status==='paid').slice(0,2)];
+  if(!viewId||!order(viewId)||order(viewId).status==='cancelled')viewId=(active[0]||shown[0]||{}).id;
+  const o=order(viewId);
+  $('#noOrder').classList.toggle('hidden',!!o);$('#trackWrap').classList.toggle('hidden',!o);
+  if(!o)return;
+  setHTML($('#oTabs'),shown.length>1?shown.map(x=>`<button class="oTab ${x.id===viewId?'on':''}" data-id="${x.id}">#${x.num} ${esc(emojisOf(x,3))}${x.status==='paid'?' ✅':''}</button>`).join(''):'');
+  $$('#oTabs .oTab').forEach(b=>b.onclick=()=>{viewId=b.dataset.id;markAll()});
+  $('#tEmoji').textContent=itemsOf(o)[0].emoji;setText($('#tItem'),titleOf(o));
+  setHTML($('#tMeta'),`Order <b>#${o.num}</b> · ${SPEEDS[o.speed].label}<br>${o.driver?'Driver: <b>'+esc(o.driver)+'</b>':'No driver yet'}`);
+  const r=run(o.runId);
+  let big='',eta='';
+  if(o.status==='queued'){const p=queued().findIndex(x=>x.id===o.id)+1;big=`#${p} in line`;eta='Waiting for a driver 🚚'}
+  else if(o.status==='picking'){big='Picking out your stuff! 🔎';eta=`${esc(o.driver)} is getting it ready`}
+  else if(o.status==='enroute'&&r){const away=(o.stop||0)-(r.done||0);const mi=Math.max(0,((o.stop||0)+1-(r.pos||0))*0.8).toFixed(1);
+    big=away>0?`${away} stop${away===1?'':'s'} away`:'You\'re NEXT! 🎉';eta=`${mi} miles away`}
+  else if(o.status==='atdoor'){big='Driver is at your door! 🚪';eta='Go get your stuff!'}
+  else if(o.status==='paid'){big='Delivered & paid ✅';eta=`at ${clock(o.pay&&o.pay.paidAt)}`}
+  setText($('#stopsAway'),big);setHTML($('#eta'),eta);
+  $('#whereBtn').classList.toggle('hidden',o.status==='paid');
+  // money due
+  const due=$('#dueBox');
+  if(o.status==='paid'){setText($('#dueLbl'),'💵 Paid');setText($('#dueAmt'),money(o.total));$('#countBtn').textContent='🧾 See receipt'}
+  else{setText($('#dueLbl'),o.status==='atdoor'?'💵 Pay the driver now!':'💵 Have this much cash ready:');setText($('#dueAmt'),money(o.total));$('#countBtn').textContent='💵 Count my money'}
+  due.style.borderColor=o.status==='atdoor'?'var(--orange)':'';
+  // steps
+  const si=STEP_OF[o.status];
+  setHTML($('#steps'),STEPS.map(([e,l],k)=>`<div class="step ${k<si?'done':k===si?'now':''}"><b>${e}</b>${l}</div>`).join(''));
+  // items
+  setHTML($('#itemsList'),itemsOf(o).map((it,i)=>{const p=o.picked&&o.picked[i];const s=o.status==='paid'?'🏠':p?'✅':o.status==='picking'?'🔎':'⏳';
+    return `<li><span class="e">${esc(it.emoji)}</span>${esc(it.name)}${it.qty>1?' ×'+it.qty:''} <span style="color:var(--cash);font-weight:700">${money(it.qty*it.price)}</span><span class="s">${s}</span></li>`}).join(''));
+  // map
+  const mc=$('#mapCard');
+  if(r&&(o.status==='enroute'||o.status==='atdoor'||o.status==='picking')){mc.classList.remove('hidden');
+    const sig=r.id+':'+vals(r.orders).join(',')+':'+o.id;if(sig!==builtFor){builtFor=sig;buildMap(r,o.id)}
+  }else{mc.classList.add('hidden');builtFor=''}
+  // chat
+  const ms=msgsOf(o);
+  setHTML($('#chat'),ms.length?ms.map(m=>`<div class="bub ${m.from===ME.name?'me':'them'}">${esc(m.text)}<small>${esc(m.from)} · ${clock(m.t)}</small></div>`).join(''):'<div style="color:#8a8273">No messages yet.</div>');
+  $('#cancelBtn').classList.toggle('hidden',o.status!=='queued');
+}
+function renderTruck(dt){
+  if(tab!=='track'||!builtFor)return;const o=order(viewId);const r=o&&run(o.runId);if(!r)return;
+  const n=vals(r.orders).length;const target=r.phase==='driving'?(r.pos||0):0;
+  dispPos+=(target-dispPos)*Math.min(1,dt*4);if(Math.abs(target-dispPos)>1.5)dispPos=target;
+  const rt=$('#route');const L=routeLen*clamp(dispPos/n,0,1);const p=rt.getPointAtLength(L);
+  const q=rt.getPointAtLength(Math.min(routeLen,L+4)),b=rt.getPointAtLength(Math.max(0,L-4));
+  $('#truck').setAttribute('transform',`translate(${p.x} ${p.y-12})`);
+  $('#truckInner').setAttribute('transform',(q.x-b.x)>=0?'scale(1 1)':'scale(-1 1)');
+  $('#routeDone').setAttribute('stroke-dasharray',`${L} 9999`);
+  vals(r.orders).forEach((id,i)=>{const m=markerEls[i];if(m&&i<(r.done||0)){m.c.setAttribute('fill','#1fae6b');m.t.textContent='✓';m.t.setAttribute('fill','#fff')}});
+}
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 function txt(parent,x,y,s,size,attrs){const t=el('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-family':'Fredoka,sans-serif'},attrs||{}),parent);t.textContent=s;return t}
-let routeLen=0;
-function buildMap(){
-  const g=$('#markers');g.innerHTML='';const r=$('#route');routeLen=r.getTotalLength();const o=S.order;const n=o.stops.length;
-  const p0=r.getPointAtLength(0);
+let routeLen=0,markerEls=[];
+function buildMap(r,mineId){
+  const g=$('#markers');g.innerHTML='';markerEls=[];const rt=$('#route');routeLen=rt.getTotalLength();const ids=vals(r.orders);const n=ids.length;
+  const p0=rt.getPointAtLength(0);
   txt(g,p0.x+58,p0.y-6,'🏭',34);txt(g,p0.x+58,p0.y+22,'Warehouse',14,{'font-weight':700,fill:'#14235e'});
-  o.stops.forEach((st,i)=>{
-    const p=r.getPointAtLength((i+1)/n*routeLen);const grp=el('g',{},g);
-    const rightSide=p.x<200;
-    if(st.you){
-      txt(grp,p.x-48,p.y,'🏠',40);
-      st.circ=el('circle',{cx:p.x,cy:p.y,r:20,fill:'#ffc928',stroke:'#14235e','stroke-width':4},grp);
-      st.num=txt(grp,p.x,p.y+1,'⭐',20);
-      txt(grp,p.x-48,p.y+30,'YOU!',17,{'font-weight':700,fill:'#14235e'});
-    }else{
-      st.circ=el('circle',{cx:p.x,cy:p.y,r:15,fill:'#fff',stroke:'#14235e','stroke-width':4},grp);
-      st.num=txt(grp,p.x,p.y+1,String(i+1),16,{'font-weight':700,fill:'#14235e'});
-      txt(grp,p.x+(rightSide?24:-24),p.y,st.name.replace(/^\d+ /,''),14,{fill:'#14235e','font-weight':600,'text-anchor':rightSide?'start':'end'});
+  ids.forEach((id,i)=>{const oo=order(id)||{};const p=rt.getPointAtLength((i+1)/n*routeLen);const mine=id===mineId;const right=p.x<200;
+    if(mine)txt(g,p.x+(right?40:-40),p.y-24,'🏠',30);
+    const c=el('circle',{cx:p.x,cy:p.y,r:mine?20:15,fill:mine?'#ffc928':'#fff',stroke:'#14235e','stroke-width':4},g);
+    const t=txt(g,p.x,p.y+1,mine?'⭐':String(i+1),mine?20:16,{'font-weight':700,fill:'#14235e'});
+    txt(g,p.x+(right?26:-26),p.y+(mine?8:0),mine?'YOU!':(oo.customer||''),mine?17:14,{fill:'#14235e','font-weight':700,'text-anchor':right?'start':'end'});
+    markerEls.push({c,t});
+  });
+  dispPos=r.phase==='driving'?(r.pos||0):0;
+}
+$('#whereBtn').onclick=()=>{const o=order(viewId);if(!o)return;sfx.pop();
+  if(o.status==='queued'){const p=queued().findIndex(x=>x.id===o.id)+1;toast(`No driver yet. You're #${p} in line! ⏳`);say(`No driver yet. You are number ${p} in line.`);return}
+  const k='m'+Date.now().toString(36)+rand(10,99);
+  Sync.set({[`orders/${o.id}/msgs/${k}`]:{from:ME.name,text:'📞 Where are you?',kind:'ask',t:Date.now()}});
+  const pg=$('#ping');pg.classList.remove('go');void pg.getBoundingClientRect();pg.classList.add('go');toast(`📞 Asked ${o.driver}!`)};
+$('#cancelBtn').onclick=()=>{const o=order(viewId);if(!o||o.status!=='queued')return;if(confirm(`Cancel order #${o.num}?`)){Sync.set({[`orders/${o.id}/status`]:'cancelled'});viewId=null;toast('Order cancelled')}};
+$('#countBtn').onclick=()=>{const o=order(viewId);if(!o)return;if(o.status==='paid')showReceipt(o);else moneyCounter(o,'customer')};
+
+/* ---------- QUEUE (driver) ---------- */
+let selQ=new Set();
+function renderQueue(){
+  const r=myRun();const rb=$('#runBox');
+  if(r){const ids=vals(r.orders);rb.classList.remove('hidden');
+    setHTML(rb,`🚚 <b>Your run:</b> ${ids.length} stop${ids.length===1?'':'s'} · ${r.done||0} done<br>${ids.map(id=>esc((order(id)||{}).customer)).join(' → ')}<br><button data-go="drive">Go drive ➡️</button>`)}
+  else rb.classList.add('hidden');
+  const q=queued();selQ.forEach(id=>{if(!q.find(o=>o.id===id))selQ.delete(id)});
+  const L=$('#queueList');
+  if(!q.length){setHTML(L,'<div class="empty"><div class="big">😴</div>No orders right now.<br><span style="font-size:16px;font-weight:500">Switch to 🛒 Ordering to make one!</span></div>')}
+  else setHTML(L,q.map(o=>`<div class="card qcard ${selQ.has(o.id)?'sel':''}" data-id="${o.id}"><div class="qcheck">${selQ.has(o.id)?'✓':''}</div><div class="qbody">
+    <div class="qtop"><span class="qname">${FACES[o.customer]||'🏠'} ${esc(o.customer)}</span><span class="qtot">${money(o.total)}</span></div>
+    <div class="qitems">${esc(emojisOf(o,10))}</div>
+    <div class="qmeta">#${o.num} · ${clock(o.created)} ${o.speed==='fast'?'<span class="fastTag">⚡ SUPER FAST</span>':''}</div></div></div>`).join(''));
+  $$('#queueList .qcard').forEach(c=>c.onclick=()=>{if(myRun()){toast('Finish your run first! 🚚');return}const id=c.dataset.id;
+    if(selQ.has(id))selQ.delete(id);else{if(selQ.size>=5){toast('5 stops max on one run!');return}selQ.add(id)}sfx.pop();dirty.queue=true});
+  const sb=$('#startRun');sb.classList.toggle('hidden',!selQ.size||!!r);
+  sb.textContent=`🚚 Start run · ${selQ.size} stop${selQ.size===1?'':'s'}`;
+}
+$('#startRun').onclick=()=>{
+  if(!selQ.size||myRun())return;
+  const ids=queued().filter(o=>selQ.has(o.id)).map(o=>o.id);
+  const rid='r'+Date.now().toString(36)+rand(10,99);
+  const ro={};ids.forEach((id,i)=>ro[i]=id);
+  const upd={['runs/'+rid]:{id:rid,driver:ME.name,device:ME.device,orders:ro,phase:'picking',done:0,pos:0,at:false,started:Date.now()}};
+  ids.forEach((id,i)=>{upd[`orders/${id}/status`]='picking';upd[`orders/${id}/runId`]=rid;upd[`orders/${id}/stop`]=i;upd[`orders/${id}/driver`]=ME.name});
+  Sync.set(upd);selQ.clear();S.pos=0;S.atStop=false;S.runId=rid;sfx.ding();
+  say('Time to pick out the stuff!');showTab('drive');
+};
+
+/* ---------- PICKING (driver) ---------- */
+function renderPick(){
+  const r=myRun();const P=$('#pickPanel');
+  if(!r||r.phase!=='picking'){P.classList.add('hidden');return}
+  P.classList.remove('hidden');
+  const ids=vals(r.orders);let all=true;
+  let h=`<h3>🔎 Pick out the stuff!</h3><div style="font-size:14px;color:#6b6457">Tap each thing to put it in the truck.</div>`;
+  ids.forEach(id=>{const o=order(id);if(!o)return;h+=`<div class="pickFor">Stop ${(o.stop||0)+1}: ${esc(o.customer)} · #${o.num}</div><div class="pickGrid">`;
+    itemsOf(o).forEach((it,i)=>{const d=o.picked&&o.picked[i];if(!d)all=false;h+=`<button class="pItem ${d?'done':''}" data-o="${id}" data-i="${i}"><span>${esc(it.emoji)}</span>${esc(it.name)}${it.qty>1?' ×'+it.qty:''}${d?' ✅':''}</button>`});h+='</div>'});
+  h+=`<button class="bigBtn" id="loadGo" ${all?'':'disabled'}>📦 Load the truck & go!</button>`;
+  setHTML(P,h);
+  P.querySelectorAll('.pItem').forEach(b=>b.onclick=()=>{const o=order(b.dataset.o);const i=b.dataset.i;const now=!(o.picked&&o.picked[i]);
+    Sync.set({[`orders/${o.id}/picked/${i}`]:now});if(now){sfx.pop();const it=itemsOf(o)[i];say(it.name)}});
+  const lg=$('#loadGo');if(lg)lg.onclick=()=>{const upd={[`runs/${r.id}/phase`]:'driving',[`runs/${r.id}/pos`]:0};ids.forEach(id=>upd[`orders/${id}/status`]='enroute');
+    Sync.set(upd);S.pos=0;S.gear='P';sfx.fanfare();toast('🚚 Truck loaded! Tap D, then hold GAS');say('Truck loaded! Let\'s go!')};
+}
+
+/* ---------- PAYMENT ---------- */
+function moneyCounter(o,mode){
+  let given=[],keep=false,paid=false;
+  const total=o.total;
+  const s=openSheet(`<h2>${mode==='driver'?'💵 Collect the cash':'💵 Count your money'}</h2>
+    <div class="payHead">${mode==='driver'?`${FACES[o.customer]||'🏠'} ${esc(o.customer)} · order #${o.num}`:`Order #${o.num}`}</div>
+    <div class="receipt" style="margin:8px auto">${itemsOf(o).map(it=>`<div class="rr"><span>${esc(it.emoji)} ${esc(it.name)}${it.qty>1?' ×'+it.qty:''}</span><span>${money(it.qty*it.price)}</span></div>`).join('')}
+      <div class="rr"><span>🚚 Delivery</span><span>${money(o.fee)}</span></div><div class="rr rt"><span>TOTAL</span><span>${money(total)}</span></div></div>
+    <div class="moneyRow"><div class="mBox due">Total<b>${money(total)}</b></div><div class="mBox" id="mGiven">Cash<b>$0</b></div><div class="mBox chg" id="mChg">Change<b>$0</b></div></div>
+    <div style="font-size:15px;font-weight:600;margin-bottom:6px">${mode==='driver'?'Tap the money they give you:':'Tap the money you will give:'}</div>
+    <div class="bills">${BILLS.map(b=>`<button class="bill" data-b="${b}">$${b}</button>`).join('')}</div>
+    <div class="payTools"><button class="plainBtn" id="mUndo">↩️ Undo</button><button class="plainBtn" id="mClear">Start over</button><button class="plainBtn" id="mCalc">🧮 Calculator</button></div>
+    ${mode==='driver'?'<label class="keep hidden" id="mKeepRow"><input type="checkbox" id="mKeep"> Keep the change as a tip 💛</label>':''}
+    <div class="payMsg" id="mMsg"></div>
+    <div id="mDone"></div>
+    <div class="btns">${mode==='driver'?'<button id="mOk" style="background:var(--cash)">✅ Got the money!</button>':''}<button class="alt" id="mClose">${mode==='driver'?'Not yet':'Close'}</button></div>`);
+  const sum=()=>given.reduce((a,b)=>a+b,0);
+  function upd(){
+    const g=sum(),chg=g-total;
+    s.querySelector('#mGiven b').textContent=money(g);
+    const cb=s.querySelector('#mChg');cb.classList.toggle('short',chg<0);cb.firstChild.textContent=chg<0?'Need':'Change';
+    cb.querySelector('b').textContent=money(Math.abs(chg)<0.001?0:Math.abs(chg));
+    const kr=s.querySelector('#mKeepRow');if(kr)kr.classList.toggle('hidden',!(chg>0));
+    const m=s.querySelector('#mMsg');
+    if(!g){m.textContent='';m.className='payMsg'}
+    else if(chg<0){m.textContent=`Not enough! Need ${money(-chg)} more`;m.className='payMsg bad'}
+    else if(chg===0){m.textContent='Exactly right! No change 👍';m.className='payMsg ok'}
+    else{m.textContent=keep?`${money(chg)} tip! Thank you! 💛`:(mode==='driver'?`Give back ${money(chg)} change`:`You get ${money(chg)} change back`);m.className='payMsg ok'}
+    const ok=s.querySelector('#mOk');if(ok)ok.disabled=g<total||paid;if(ok)ok.style.opacity=g<total?.4:1;
+  }
+  s.querySelectorAll('.bill').forEach(b=>b.onclick=()=>{if(paid)return;given.push(+b.dataset.b);sfx.cash();upd();
+    const g=sum();if(g>=total&&g-+b.dataset.b<total)say(g===total?'Exactly right!':`Change is ${g-total} dollars`)});
+  s.querySelector('#mUndo').onclick=()=>{if(!paid){given.pop();upd()}};
+  s.querySelector('#mClear').onclick=()=>{if(!paid){given=[];upd()}};
+  s.querySelector('#mCalc').onclick=()=>{closeSheet();showTab('calc');toast('Tap the money button again when you are done!')};
+  const kp=s.querySelector('#mKeep');if(kp)kp.onchange=()=>{keep=kp.checked;upd()};
+  s.querySelector('#mClose').onclick=closeSheet;
+  const ok=s.querySelector('#mOk');
+  if(ok)ok.onclick=()=>{
+    const g=sum();if(g<total||paid)return;paid=true;
+    const chg=g-total;const pay={given:g,total,change:keep?0:chg,tip:keep?chg:0,paidAt:Date.now(),receipt:'R'+rand(1000,9999),driver:ME.name};
+    completeStop(o,pay);
+    s.querySelector('#mDone').innerHTML=`<div class="stamp">PAID ✅</div><p>${pay.change?`Give back <b>${money(pay.change)}</b> change`:'No change needed'}${pay.tip?` · <b>${money(pay.tip)}</b> tip 💛`:''}</p>`;
+    ok.remove();const r=myRun();const left=r?vals(r.orders).length-(r.done||0):0;
+    s.querySelector('#mClose').textContent=left>0?'🚚 Next stop':'🏁 Finish run';
+    s.querySelector('#mClose').onclick=()=>{closeSheet();if(!myRun())runSummary()};
+    say(pay.change?`Paid! Give back ${pay.change} dollars change.`:'Paid! Thank you!');
+  };
+  upd();
+}
+let lastRunSummary=null;
+function completeStop(o,pay){
+  const r=run(o.runId);const done=(r.done||0)+1;const n=vals(r.orders).length;
+  const upd={[`orders/${o.id}/status`]:'paid',[`orders/${o.id}/pay`]:pay,[`runs/${r.id}/done`]:done,[`runs/${r.id}/at`]:false};
+  const st=ME.stats;st.deliveries++;st.cash+=pay.total;st.tips+=pay.tip;if(pay.change>0)st.changes++;if(lightsOn())st.night++;
+  if(done>=n){upd[`runs/${r.id}/phase`]='done';upd[`runs/${r.id}/ended`]=Date.now();st.runs++;if(n>=3)st.bigrun++;
+    lastRunSummary={n,cash:vals(r.orders).reduce((a,id)=>a+((id===o.id?pay:(order(id)||{}).pay)||{total:0}).total,0),tips:vals(r.orders).reduce((a,id)=>a+((id===o.id?pay:(order(id)||{}).pay)||{tip:0}).tip,0)}}
+  saveMe();Sync.set(upd);S.atStop=false;sfx.cash();setTimeout(sfx.fanfare,300);checkBadges();
+}
+function runSummary(){
+  const x=lastRunSummary;if(!x)return;lastRunSummary=null;confetti(['🚚','💵']);
+  const s=openSheet(`<div class="bigE">🏁</div><h2>Run complete!</h2><p>Great driving, ${esc(ME.name)}!</p>
+    <div class="moneyRow"><div class="mBox">Stops<b>${x.n}</b></div><div class="mBox chg">Cash<b>${money(x.cash)}</b></div><div class="mBox">Tips<b>${money(x.tips)}</b></div></div>
+    <p>Drive back to the warehouse and pick your next run!</p><div class="btns"><button data-go="queue" id="rsOk">📋 See orders</button></div>`);
+  s.querySelector('#rsOk').onclick=()=>{closeSheet();showTab('queue')};say(`Run complete! You collected ${x.cash} dollars.`);
+}
+function showReceipt(o){
+  const p=o.pay||{};
+  const s=openSheet(`<div class="stamp">PAID ✅</div>
+   <div class="receipt"><div class="rh">VALVONESTONE DELIVERY<br>Receipt ${esc(p.receipt||'')}</div><br>
+   ${itemsOf(o).map(it=>`<div class="rr"><span>${esc(it.emoji)} ${esc(it.name)}${it.qty>1?' ×'+it.qty:''}</span><span>${money(it.qty*it.price)}</span></div>`).join('')}
+   <div class="rr"><span>Delivery</span><span>${money(o.fee)}</span></div>
+   <div class="rr rt"><span>TOTAL</span><span>${money(o.total)}</span></div>
+   <div class="rr"><span>Cash given</span><span>${money(p.given||0)}</span></div>
+   <div class="rr"><span>Change</span><span>${money(p.change||0)}</span></div>
+   ${p.tip?`<div class="rr"><span>Tip 💛</span><span>${money(p.tip)}</span></div>`:''}
+   <br><div class="rr"><span>Order #${o.num}</span><span>${clock(p.paidAt)}</span></div><div class="rr"><span>For ${esc(o.customer)}</span><span>Driver ${esc(p.driver||o.driver)}</span></div></div>
+   <div class="btns"><button id="rcOk">OK</button></div>`);
+  s.querySelector('#rcOk').onclick=closeSheet;
+}
+function celebrate(o){
+  const p=o.pay||{};confetti(itemsOf(o).map(i=>i.emoji));sfx.fanfare();
+  const s=openSheet(`<div class="bigE">${esc(emojisOf(o,8))}</div><h2>Your order is here!</h2><p>${esc(o.driver)} delivered order #${o.num}.</p>
+   <div class="photo"><div class="pic"><span class="door">🚪</span><span>📦</span><span>${esc(itemsOf(o)[0].emoji)}</span></div><div class="cap">📸 Proof of delivery · ${clock(p.paidAt)}</div></div>
+   <div class="stamp" style="font-size:28px">PAID ${money(o.total)} ✅</div>
+   <p>Cash ${money(p.given||0)} · Change ${money(p.change||0)}${p.tip?` · Tip ${money(p.tip)} 💛`:''}</p>
+   <p style="margin-top:8px"><b>Give ${esc(o.driver)} stars:</b></p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}">⭐</button>`).join('')}</div>
+   <div class="btns"><button id="cRc" class="alt">🧾 Receipt</button><button id="cOk">Yay!</button></div>`);
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));Sync.set({[`orders/${o.id}/stars`]:r});sfx.pop()});
+  s.querySelector('#cRc').onclick=()=>showReceipt(o);s.querySelector('#cOk').onclick=closeSheet;
+  say(`Your order is here! Thank you for paying ${o.total} dollars.`);
+}
+
+/* ---------- CALCULATOR ---------- */
+const C={a:null,op:null,cur:'0',fresh:false};
+const KEYS=['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'];
+$('#cKeys').innerHTML=KEYS.map(k=>`<button class="${'÷×−+'.includes(k)?'op':k==='='?'eq':k==='C'?'cl':''}" data-k="${k}">${k}</button>`).join('');
+function calcCompute(a,b,op){if(op==='+')return a+b;if(op==='−')return a-b;if(op==='×')return a*b;if(op==='÷')return b===0?NaN:a/b;return b}
+const fmt=n=>isNaN(n)||!isFinite(n)?'Oops!':String(Math.round(n*100)/100);
+function calcShow(){$('#cOut').textContent=C.cur;$('#cExpr').textContent=C.a!==null&&C.op?`${fmt(C.a)} ${C.op}`:''}
+$$('#cKeys button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;tone(500+KEYS.indexOf(k)*30,.06,'sine',.1);
+  if(/\d/.test(k)){if(C.fresh||C.cur==='0'||C.cur==='Oops!')C.cur=k;else if(C.cur.length<9)C.cur+=k;C.fresh=false}
+  else if(k==='C'){C.a=null;C.op=null;C.cur='0';C.fresh=false}
+  else if(k==='='){if(C.op&&C.a!==null){const r=fmt(calcCompute(C.a,parseFloat(C.cur),C.op));$('#cExpr').textContent=`${fmt(C.a)} ${C.op} ${C.cur} =`;C.cur=r;C.a=null;C.op=null;C.fresh=true;$('#cOut').textContent=C.cur;say(r==='Oops!'?'Oops':r);return}}
+  else{const v=parseFloat(C.cur);if(C.a!==null&&C.op&&!C.fresh)C.a=calcCompute(C.a,v,C.op);else if(C.a===null||!C.fresh)C.a=isNaN(v)?0:v;C.op=k;C.fresh=true;C.cur=fmt(C.a)}
+  calcShow()});
+
+/* ---------- ME ---------- */
+function checkBadges(){BADGES.forEach(b=>{if(!ME.badges.includes(b.id)&&b.t(ME.stats)){ME.badges.push(b.id);saveMe();setTimeout(()=>{toast(`🏅 New badge: ${b.e} ${b.n}!`);sfx.fanfare();say(`New badge! ${b.n}`)},1200)}})}
+function renderMe(){
+  setText($('#meName'),ME.name);$('#meFace').textContent=FACES[ME.name]||'🧑‍✈️';setText($('#meId'),ME.lic);
+  const st=ME.stats;setText($('#sDel'),String(st.deliveries));setText($('#sRuns'),String(st.runs));setText($('#sCash'),money(st.cash));setText($('#sTips'),money(st.tips));
+  setHTML($('#badges'),BADGES.map(b=>{const got=ME.badges.includes(b.id);return `<div class="bdg ${got?'':'locked'}"><b>${b.e}</b>${got?b.n:b.need}</div>`}).join(''));
+  const rc=orders().filter(o=>o.status==='paid'&&(o.customer===ME.name||(o.pay&&o.pay.driver===ME.name))).sort((a,b)=>b.pay.paidAt-a.pay.paidAt).slice(0,20);
+  setHTML($('#receipts'),rc.length?rc.map(o=>`<div class="hist" data-id="${o.id}" style="padding:6px 0;border-bottom:2px dashed #f0ead9;cursor:pointer"><div class="e">${esc(emojisOf(o,3))}</div><div><div class="t">#${o.num} · ${money(o.total)}</div>
+    <div class="m">${o.customer===ME.name?'You ordered · driver '+esc(o.pay.driver):'You delivered to '+esc(o.customer)} · ${clock(o.pay.paidAt)}${o.stars?' · '+'⭐'.repeat(o.stars):''}</div></div></div>`).join(''):'<div style="color:#8a8273">No receipts yet.</div>');
+  $$('#receipts .hist').forEach(h=>h.onclick=()=>showReceipt(order(h.dataset.id)));
+  setText($('#setName'),ME.name);setText($('#setFam'),ME.family);
+  setText($('#syncMode'),Sync.mode==='firebase'?(Sync.online===false?'☁️ Family sync (offline right now)':'☁️ Family sync is on'):'📱 This phone only (family sync not set up yet)');
+}
+$('#changeWho').onclick=()=>{if(myRun()){toast('Finish your run first! 🚚');return}askWho(false)};
+$('#changeFam').onclick=()=>{const c=(prompt('Family code (use the same one on every phone):',ME.family)||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(c&&c!==ME.family){ME.family=c;saveMe();location.reload()}};
+$('#clearOld').onclick=()=>{const old=orders().filter(o=>o.status==='paid'||o.status==='cancelled');const runs=vals(Sync.state.runs).filter(r=>r.phase==='done');
+  if(!old.length&&!runs.length){toast('Nothing to clear!');return}
+  if(confirm(`Clear ${old.length} finished order(s) for the whole family? Receipts will go away.`)){const u={};old.forEach(o=>u['orders/'+o.id]=null);runs.forEach(r=>u['runs/'+r.id]=null);Sync.set(u);toast('Cleared!')}};
+
+/* ---------- notices (what changed since last look) ---------- */
+let seenQ=new Set(),seenStatus={},seenMsgs=new Set(),celebrated=new Set(store.get('vds-celebrated',[]));
+function seedNotices(){seenQ=new Set(queued().map(o=>o.id));orders().forEach(o=>{seenStatus[o.id]=o.status;msgsOf(o).forEach(m=>seenMsgs.add(o.id+m.t))})}
+function notices(){
+  if(ME.role==='driver'){
+    queued().forEach(o=>{if(!seenQ.has(o.id)){seenQ.add(o.id);sfx.bell();toast(`🔔 New order #${o.num} from ${o.customer}!`);say(`New order from ${o.customer}!`)}});
+  }
+  orders().forEach(o=>{
+    const prev=seenStatus[o.id];
+    if(o.customer===ME.name&&prev&&prev!==o.status&&ME.role==='customer'){
+      const t={picking:`🔎 ${o.driver} is picking out your stuff!`,enroute:`🚚 Your order is on the way!`,atdoor:`🚪 ${o.driver} is at your door! Have ${money(o.total)} ready!`}[o.status];
+      if(t){toast(t);sfx.ding();say(t)}
     }
+    seenStatus[o.id]=o.status;
+    if(o.customer===ME.name&&o.status==='paid'&&ME.role==='customer'&&!celebrated.has(o.id)&&o.pay&&o.pay.paidAt>Date.now()-10*60e3){celebrated.add(o.id);store.set('vds-celebrated',[...celebrated].slice(-100));viewId=o.id;celebrate(o)}
+    msgsOf(o).forEach(m=>{const k=o.id+m.t;if(seenMsgs.has(k))return;seenMsgs.add(k);
+      if(m.from!==ME.name&&o.customer===ME.name&&m.kind==='reply'&&ME.role==='customer'){toast(`${m.from}: ${m.text}`);say(m.text)}});
   });
 }
-function markStop(i){const st=S.order.stops[i];if(!st.circ)return;st.circ.setAttribute('fill','#1fae6b');st.num.textContent='✓';st.num.setAttribute('fill','#fff')}
 
-/* ---------- steps & items ---------- */
-function stepIndex(o){if(!o)return -1;if(o.phase==='prep')return o.prepT/o.prepTotal<0.72?1:2;if(o.phase==='route')return 3;return 5}
-let lastStep=-2,itemsDirty=true;
-function renderSteps(force){
-  const i=stepIndex(S.order);if(i===lastStep&&!force)return;lastStep=i;
-  $('#steps').innerHTML=STEPS.map(([e,l],k)=>`<div class="step ${k<i?'done':k===i?'now':''}"><b>${e}</b>${l}</div>`).join('');
-}
-function renderItems(){
-  if(!itemsDirty||!S.order)return;itemsDirty=false;
-  const icon={wait:'⏳',looking:'🔎',picked:'✅'};
-  $('#itemsList').innerHTML=S.order.items.map(it=>`<li class="${it.state}"><span class="e">${esc(it.emoji)}</span>${esc(it.name)}${it.qty>1?' ×'+it.qty:''}<span class="s">${S.order.phase==='delivered'?'🏠':icon[it.state]}</span></li>`).join('');
-}
-
-/* ---------- route events ---------- */
-function prepTick(dt){
-  const o=S.order;o.prepT+=dt;const f=o.prepT/o.prepTotal;
-  while(o.ev.length&&f>=o.ev[0].at){o.ev.shift().fn()}
-  renderSteps();
-  if(f>=1){while(o.ev.length)o.ev.shift().fn();o.phase='route';log(`🚚 ${o.driver} is driving out of the warehouse!`);chat('crew','All packed! We are on our way! 🚚💨',o.driver,true);
-    if(S.auto)S.gear='D';renderSteps()}
-}
-function arrive(){
-  const o=S.order;S.atStop=true;S.atStopT=0;S.speed=0;o.seg=null;const st=o.stops[o.done];
-  if(st.you){log('🏠 The truck is at your house!');chat('crew','I\'m outside your house right now! 🚚',o.driver,true)}
-}
-function deliver(){
-  const o=S.order;if(!o||!S.atStop)return;
-  const byKid=!S.auto;
-  const st=o.stops[o.done];st.done=true;o.done++;S.atStop=false;S.atStopT=0;markStop(o.done-1);
-  if(byKid){
-    P.deliveries++;if(S.lights)P.night++;
-    if(st.you){P.own++;o.kidDrove=true;saveP();addCoins(5)}
-    else{let tip=Math.random()<.35?rand(1,3):0;saveP();addCoins(2+tip,tip?`🪙 +2 coins, and they tipped you ${tip} more!`:'🪙 +2 coins for that delivery!')}
-  }
-  if(st.you)finish();
-  else{log(`✅ Stop ${o.done}: ${byKid?'You':o.driver.replace('Driver ','')} delivered ${st.pkg} to ${st.name}`);sfx.ding()}
-}
-function finish(){
-  const o=S.order;o.phase='delivered';o.doneAt=Date.now();renderSteps();itemsDirty=true;
-  log(`🎉 Delivered your ${o.title}!`);
-  chat('crew',o.kidDrove?`Great driving, ${P.name}! You delivered it yourself! 🏆`:`Delivered! Enjoy your ${o.items.length>1?'stuff':o.items[0].name}! 💛`,o.driver);
-  sfx.fanfare();setTimeout(()=>say(o.kidDrove?`You did it, Driver ${P.name}! Your order is home!`:`Your ${o.items.length>1?'order':o.items[0].name} is here!`),400);
-  history.unshift({id:o.id,title:o.title,emojis:emojisOf(o.items,6),driver:o.driver,truck:o.truck,speed:o.speed,when:o.doneAt,rating:0,tip:0,kid:o.kidDrove});
-  history=history.slice(0,50);store.set('vds-history',history);
-  confetti(o.items.map(i=>i.emoji));showCelebrate(o);refreshOrderBtn();
-}
-function confetti(es){const set=['🎉','⭐','📦','🎊',...es,...es];for(let i=0;i<45;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(set);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2.5)+'s';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
-function coinRain(){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='confetti';s.textContent='🪙';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.4+Math.random())+'s';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
-
-function showCelebrate(o){
-  const c=$('#celebrate');
-  const h=()=>history.find(x=>x.id===o.id);
-  const tipPart=o.kidDrove
-    ?`<div class="earned">🏆 You drove it home yourself, Driver ${esc(P.name)}!<br>+5 coins 🪙</div>`
-    :`<div class="sect"><p><b>Tip ${esc(o.driver)}?</b> You have <span id="cCoins">${P.coins}</span> 🪙</p>
-      <div class="tips" id="tips">${[1,3,5].map(n=>`<button data-tip="${n}" ${P.coins<n?'disabled':''}>${n} 🪙</button>`).join('')}</div>
-      <p id="tipMsg" style="font-size:14px;color:#6b6457">${P.coins<1?'Drive deliveries to earn coins!':''}</p></div>
-      <div class="sect"><p><b>Give your driver stars:</b></p>
-      <div class="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}" aria-label="${n} stars">⭐</button>`).join('')}</div></div>`;
-  c.innerHTML=`<div class="celeb"><div class="bigE">${esc(emojisOf(o.items,8))}</div><h2>${o.kidDrove?'Delivered!':'Your order is here!'}</h2>
-  <p>${esc(o.title)}</p>
-  <div class="photo"><div class="pic"><span class="door">🚪</span><span>📦</span><span>${esc(o.emoji)}</span></div><div class="cap">📸 Proof of delivery · ${clock(o.doneAt)}</div></div>
-  ${tipPart}
-  <div class="btns"><button data-act="again">📦 Order more</button><button data-act="close" class="alt">Close</button></div></div>`;
-  c.classList.remove('hidden');
-  c.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;c.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));const e=h();if(e){e.rating=r;store.set('vds-history',history)}sfx.pop();toast(r>=4?'Your driver is so happy! 😄':'Thanks for the stars! ⭐')});
-  c.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{
-    const n=+b.dataset.tip;if(P.coins<n)return;P.coins-=n;P.tips++;saveP();updateCoins(true);sfx.coin();coinRain();
-    const e=h();if(e){e.tip=(e.tip||0)+n;store.set('vds-history',history)}
-    const thanks=pick([`Wow, thank you so much! 💛`,`Yay! I'm buying a snack with that! 🍪`,`You're the best! Thank you! 🙌`,`Thank you! That made my day! ☀️`]);
-    $('#tipMsg').textContent=`${o.driver}: “${thanks}”`;say(thanks);chat('crew',thanks+` (you tipped ${n} 🪙)`,o.driver);
-    $('#cCoins').textContent=P.coins;c.querySelectorAll('[data-tip]').forEach(x=>x.disabled=P.coins<+x.dataset.tip);checkBadges()});
-  c.querySelector('[data-act=again]').onclick=()=>{c.classList.add('hidden');showTab('order')};
-  c.querySelector('[data-act=close]').onclick=()=>c.classList.add('hidden');
-}
-
-/* ---------- where's my driver ---------- */
-function whereReply(){
-  const o=S.order;if(!o)return null;const n=o.stops.length;
-  if(o.phase==='delivered')return 'I already delivered it! Look by your door! 🚪';
-  if(o.phase==='prep'){const left=o.items.filter(i=>i.state!=='picked').length;
-    return left?`I'm at the warehouse! The crew is still picking out ${left} thing${left===1?'':'s'}. 🔎`:'I\'m at the warehouse loading the truck! Almost ready! 📦'}
-  if(!S.auto)return S.tab==='drive'?`Wait… YOU are the driver, ${P.name}! 😄`:'The truck is parked and waiting for a driver! 🅿️';
-  const st=o.stops[o.done];const others=(n-1)-o.done;
-  if(S.atStop)return st.you?'I\'m right outside your house! 👀':`I'm dropping off ${st.pkg} at ${st.name}! 📦`;
-  if(others===0)return pick(['I\'m almost there! You\'re next! Look out the window! 👀','I can see your street! Get ready! 🏠']);
-  return pick([`I'm driving to ${st.name}. Then ${others===1?'1 more stop':others+' more stops'} before you! 🚚`,
-    `I'm stopped at a red light 🚦 … green! Here I come!`,
-    `I'm singing in the truck! 🎵 ${others} stop${others===1?'':'s'} until your house.`,
-    `I just waved at a dog! 🐶 I'm ${others} stop${others===1?'':'s'} away.`]);
-}
-$('#whereBtn').onclick=()=>{const r=whereReply();if(!r)return;sfx.pop();chat('me','Where are you, driver? 📞','✓✓ Seen');
-  setTimeout(()=>{chat('crew',r,S.order.driver,true)},500);const p=$('#ping');p.classList.remove('go');void p.getBoundingClientRect();p.classList.add('go');
-  $('#map').scrollIntoView({behavior:'smooth',block:'center'})};
-
-/* ---------- tabs ---------- */
-function showTab(t){
-  S.tab=t;S.gas=false;S.brake=false;hornOff();$$('.pedal').forEach(p=>p.classList.remove('on'));
-  $$('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+t));
-  $$('nav.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
-  if(t==='order')refreshOrderBtn();
-  if(t==='me')renderMe();
-  if(t==='track')itemsDirty=true;
-  window.scrollTo(0,0);
-}
-$$('nav.bottom button').forEach(b=>b.onclick=()=>{sfx.pop();showTab(b.dataset.tab)});
-$$('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go));
-$('#coinChip').onclick=()=>showTab('me');
-$('#waitDrive').onclick=()=>showTab('drive');
-$('#waitAuto').onclick=()=>setAuto(true);
-
-function renderMe(){
-  $('#meName').textContent='Driver '+P.name;$('#meId').textContent=P.lic;
-  $('#meDeliv').textContent=P.deliveries;$('#meCoins').textContent=P.coins;
-  $('#badges').innerHTML=BADGES.map(b=>{const got=P.badges.includes(b.id);return `<div class="bdg ${got?'':'locked'}"><b>${b.e}</b>${got?b.n:b.need}</div>`}).join('');
-  const L=$('#histList');
-  if(!history.length){L.innerHTML='<div class="card" style="text-align:center;color:#8a8273">No orders yet!</div>';$('#clearHist').classList.add('hidden');return}
-  L.innerHTML=history.map(h=>`<div class="card hist"><div class="e">${esc(h.emojis||h.emoji||'📦')}</div><div><div class="t">${esc(h.title||h.item||'Order')}</div>
-  <div class="m">${new Date(h.when).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})} at ${clock(h.when)} · ${esc(h.id)}<br>
-  ${h.kid?'🧑‍✈️ You drove it!':esc(h.driver)+(h.tip?` · tipped ${h.tip} 🪙`:'')}${h.rating?' · '+'⭐'.repeat(h.rating):''}</div></div></div>`).join('');
-  $('#clearHist').classList.remove('hidden');
-}
-$('#clearHist').onclick=()=>{if(confirm('Clear your order list? (Coins and badges stay.)')){history=[];store.set('vds-history',history);renderMe()}};
-$('#editName').onclick=()=>{const n=prompt('Driver name?',P.name);if(n&&n.trim()){P.name=n.trim().slice(0,16);saveP();renderMe()}};
-
-/* ---------- truck controls ---------- */
-function setAuto(on){
-  const was=S.auto;S.auto=on;const b=$('#autoBtn');b.classList.toggle('on',on);$('#autoLbl').textContent=on?'Auto ON':'Auto OFF';
-  const o=S.order;if(!o||o.phase==='delivered'||was===on)return;
-  o.seg=null;
-  if(on){o.driver=o.origDriver;if(o.phase==='route')S.gear='D';chat('crew',`${o.driver} is driving again! 🤖`,'Valvonestone HQ')}
-  else{o.driver='Driver '+P.name;chat('crew',`${P.name} is driving the truck now! 🧑‍✈️`,'Valvonestone HQ',false)}
-  const d=$('#tDriver');if(d)d.textContent=o.driver;
-}
-function takeControl(){if(S.auto){setAuto(false);toast(`🧑‍✈️ You're the driver, ${P.name}!`)}}
+/* ---------- truck ---------- */
+const K=1/(35*7);   // at 35 mph one stop takes about 7 seconds
+const S={pos:0,speed:0,gear:'P',gas:false,brake:false,fuel:100,filling:false,lights:false,wipers:false,sigL:false,sigR:false,haz:false,steer:0,steering:false,vis:0,blinkT:0,blinkOn:false,atStop:false,runId:null,lastW:0,lastWPos:-1,noGas:0};
+const lightsOn=()=>S.lights;
 function hold(elm,on,off){
   elm.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ac();try{elm.setPointerCapture(e.pointerId)}catch(_){}elm.classList.add('on');on()});
   ['pointerup','pointercancel','lostpointercapture'].forEach(t=>elm.addEventListener(t,()=>{elm.classList.remove('on');off()}));
   elm.addEventListener('contextmenu',e=>e.preventDefault());
 }
-hold($('#gas'),()=>{takeControl();S.gas=true},()=>{S.gas=false});
-hold($('#brake'),()=>{takeControl();S.brake=true},()=>{S.brake=false});
-hold($('#horn'),()=>{hornOn();P.honks++;saveP();checkBadges()},hornOff);
-
-$$('#gears button').forEach(b=>b.onclick=()=>{
-  const g=b.dataset.g;
+hold($('#gas'),()=>{S.gas=true},()=>{S.gas=false});
+hold($('#brake'),()=>{S.brake=true},()=>{S.brake=false});
+hold($('#horn'),()=>{hornOn();ME.stats.honks++;saveMe();checkBadges()},hornOff);
+$$('#gears button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;
   if(g==='P'&&Math.abs(S.speed)>3){toast('🛑 Slow down before Park!');return}
   if(g==='R'&&S.speed>3){toast('🛑 Stop first, then Reverse!');return}
   if(g==='D'&&S.speed<-3){toast('🛑 Stop first, then Drive!');return}
-  takeControl();S.gear=g;tone(220,.06,'square',.06);
-});
-$('#autoBtn').onclick=()=>{setAuto(!S.auto);toast(S.auto?'🤖 Robot driver is driving!':`🧑‍✈️ You're the driver, ${P.name}!`)};
+  S.gear=g;tone(220,.06,'square',.06)});
 $('#sigL').onclick=()=>{S.sigL=!S.sigL;if(S.sigL)S.sigR=false;S.blinkT=0};
 $('#sigR').onclick=()=>{S.sigR=!S.sigR;if(S.sigR)S.sigL=false;S.blinkT=0};
 $('#hazBtn').onclick=()=>{S.haz=!S.haz;S.blinkT=0};
 $('#lightsBtn').onclick=()=>{S.lights=!S.lights;sfx.tick()};
 $('#wipersBtn').onclick=()=>{S.wipers=!S.wipers;sfx.tick()};
-$('#fillBtn').onclick=()=>{if(Math.abs(S.speed)>1){toast('🛑 Stop the truck to fill up!');return}if(S.fuel>=99){toast('⛽ The tank is already full!');return}S.filling=true;P.fills++;saveP();checkBadges();toast('⛽ Filling up…')};
-$('#deliverBtn').onclick=()=>deliver();
-
-/* steering wheel */
+$('#fillBtn').onclick=()=>{if(Math.abs(S.speed)>1){toast('🛑 Stop the truck to fill up!');return}if(S.fuel>=99){toast('⛽ The tank is already full!');return}S.filling=true;ME.stats.fills++;saveMe();checkBadges();toast('⛽ Filling up…')};
+$('#deliverBtn').onclick=()=>{const r=myRun();if(!r||!S.atStop)return;const o=order(vals(r.orders)[r.done||0]);if(o)moneyCounter(o,'driver')};
 const wheel=$('#wheel');let wStart=0,wBase=0,wC=[0,0];
 wheel.addEventListener('pointerdown',e=>{const r=wheel.getBoundingClientRect();wC=[r.left+r.width/2,r.top+r.height/2];wStart=Math.atan2(e.clientY-wC[1],e.clientX-wC[0]);wBase=S.steer;S.steering=true;try{wheel.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 wheel.addEventListener('pointermove',e=>{if(!S.steering)return;let d=(Math.atan2(e.clientY-wC[1],e.clientX-wC[0])-wStart)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;S.steer=clamp(wBase+d,-135,135)});
 ['pointerup','pointercancel'].forEach(t=>wheel.addEventListener(t,()=>{S.steering=false}));
-
-/* keyboard (laptop) */
 const keys={};
-document.addEventListener('keydown',e=>{
-  if(S.tab!=='drive'||e.repeat)return;
-  if(e.key==='ArrowUp'){takeControl();S.gas=true;e.preventDefault()}
-  else if(e.key==='ArrowDown'){takeControl();S.brake=true;e.preventDefault()}
-  else if(e.key===' '){hornOn();e.preventDefault()}
-  else if(e.key==='ArrowLeft'){keys.l=true;e.preventDefault()}
-  else if(e.key==='ArrowRight'){keys.r=true;e.preventDefault()}
-  else if(e.key==='Enter'&&S.atStop&&!S.auto){deliver()}
-});
-document.addEventListener('keyup',e=>{
-  if(e.key==='ArrowUp')S.gas=false;else if(e.key==='ArrowDown')S.brake=false;else if(e.key===' ')hornOff();
-  else if(e.key==='ArrowLeft')keys.l=false;else if(e.key==='ArrowRight')keys.r=false;
-});
-
-$('#soundBtn').onclick=()=>{S.sound=!S.sound;store.set('vds-sound',S.sound);$('#soundBtn').textContent=S.sound?'🔊':'🔇';if(!S.sound){hornOff();try{speechSynthesis.cancel()}catch(e){}}else ac()};
-$('#soundBtn').textContent=S.sound?'🔊':'🔇';
-
-/* speedometer */
+document.addEventListener('keydown',e=>{if(tab!=='drive'||e.repeat||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowUp'){S.gas=true;e.preventDefault()}else if(e.key==='ArrowDown'){S.brake=true;e.preventDefault()}
+  else if(e.key===' '){hornOn();e.preventDefault()}else if(e.key==='ArrowLeft'){keys.l=true;e.preventDefault()}else if(e.key==='ArrowRight'){keys.r=true;e.preventDefault()}});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowUp')S.gas=false;else if(e.key==='ArrowDown')S.brake=false;else if(e.key===' ')hornOff();else if(e.key==='ArrowLeft')keys.l=false;else if(e.key==='ArrowRight')keys.r=false});
 (function(){const s=$('#speedo');const cx=100,cy=100;
   el('circle',{cx,cy,r:94,fill:'#0b0c10',stroke:'#3a3d4a','stroke-width':4},s);
   for(let v=0;v<=60;v+=5){const a=(-120+v/60*240-90)*Math.PI/180;const r1=84,r2=v%10?77:70;
     el('line',{x1:cx+r1*Math.cos(a),y1:cy+r1*Math.sin(a),x2:cx+r2*Math.cos(a),y2:cy+r2*Math.sin(a),stroke:v>=50?'#e8443a':'#fff','stroke-width':v%10?2:4,'stroke-linecap':'round'},s);
     if(v%10===0)txt(s,cx+56*Math.cos(a),cy+56*Math.sin(a),String(v),17,{fill:'#fff','font-weight':600});}
   const n=el('g',{id:'needle'},s);el('line',{x1:cx,y1:cy+10,x2:cx,y2:28,stroke:'#ff7a1a','stroke-width':6,'stroke-linecap':'round'},n);
-  el('circle',{cx,cy,r:10,fill:'#ff7a1a'},s);
-  txt(s,cx,150,'0',34,{fill:'#ffc928','font-weight':700,id:'mph'});txt(s,cx,177,'MPH',13,{fill:'#9aa'});
+  el('circle',{cx,cy,r:10,fill:'#ff7a1a'},s);txt(s,cx,150,'0',34,{fill:'#ffc928','font-weight':700,id:'mph'});txt(s,cx,177,'MPH',13,{fill:'#9aa'});
 })();
+function engineUpdate(){if(!AC)return;if(!eng){const o=AC.createOscillator();o.type='sawtooth';const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const g=AC.createGain();g.gain.value=0;o.connect(lp);lp.connect(g);g.connect(AC.destination);o.start();eng={o,g}}
+  const onDrive=tab==='drive'&&soundOn;const want=!onDrive?0:(Math.abs(S.speed)>.5||S.gas?.07:.03);
+  eng.g.gain.setTargetAtTime(want,AC.currentTime,.12);eng.o.frequency.setTargetAtTime(34+Math.abs(S.speed)*1.6+(S.gas?10:0),AC.currentTime,.12)}
 
-/* ---------- simulation ---------- */
-function autoDrive(dt){
-  const o=S.order;
-  if(!o.seg){const to=o.done+1;o.seg={from:S.pos,to,T:Math.max(.3,(to-S.pos)*o.segSec),t:0}}
-  const sg=o.seg;sg.t+=dt;const u=Math.min(1,sg.t/sg.T);
-  S.pos=sg.from+(sg.to-sg.from)*(u-Math.sin(2*Math.PI*u)/(2*Math.PI));   // smooth start and stop
-  S.speed=19*(1-Math.cos(2*Math.PI*u));S.gear='D';
-  if(u>=1){S.pos=sg.to;arrive()}
-}
-function manualDrive(dt){
-  const canGo=S.fuel>0;
-  if(S.gas&&!canGo&&performance.now()-S.noGasToast>3000){S.noGasToast=performance.now();toast('⛽ Out of gas! Stop and tap Fill up.')}
-  if(S.gear==='D'){
-    if(S.gas&&canGo&&!S.brake)S.speed=Math.min(60,S.speed+13*dt);
-    else if(S.brake)S.speed=Math.max(0,S.speed-32*dt);
-    else S.speed=Math.max(0,S.speed-3*dt);
-  }else if(S.gear==='R'){
-    if(S.gas&&canGo&&!S.brake)S.speed=Math.max(-10,S.speed-8*dt);
-    else S.speed=toZero(S.speed,(S.brake?32:4)*dt);
-  }else S.speed=toZero(S.speed,(S.brake?32:(S.gear==='P'?20:2))*dt);
-}
-function step(dt){
-  const o=S.order;const onRoute=!!(o&&o.phase==='route');const prep=!!(o&&o.phase==='prep');
-  if(prep)prepTick(dt);
+function step(dt,now){
+  const r=myRun();const driving=!!(r&&r.phase==='driving');
+  if(r&&S.runId!==r.id){S.runId=r.id;S.pos=r.pos||r.done||0;S.atStop=!!r.at}
+  if(!r)S.runId=null;
   if(S.filling){S.fuel=Math.min(100,S.fuel+45*dt);if(S.fuel>=100){S.filling=false;toast('⛽ Full tank!')}}
-
-  if(prep||S.atStop){S.speed=0}
-  else if(S.filling){S.speed=toZero(S.speed,40*dt)}
-  else if(S.auto&&onRoute){if(S.fuel<=0){S.fuel=100;log('⛽ The robot driver filled up the gas tank')}autoDrive(dt)}
-  else if(S.auto){S.speed=toZero(S.speed,25*dt)}
-  else manualDrive(dt);
-
+  if(S.atStop||(r&&r.phase==='picking')||S.filling)S.speed=toZero(S.speed,60*dt);
+  else{const canGo=S.fuel>0;
+    if(S.gas&&!canGo&&now-S.noGas>3000){S.noGas=now;toast('⛽ Out of gas! Stop and tap Fill up.')}
+    if(S.gear==='D'){if(S.gas&&canGo&&!S.brake)S.speed=Math.min(60,S.speed+13*dt);else if(S.brake)S.speed=Math.max(0,S.speed-32*dt);else S.speed=Math.max(0,S.speed-3*dt)}
+    else if(S.gear==='R'){if(S.gas&&canGo&&!S.brake)S.speed=Math.max(-10,S.speed-8*dt);else S.speed=toZero(S.speed,(S.brake?32:4)*dt)}
+    else S.speed=toZero(S.speed,(S.brake?32:(S.gear==='P'?20:2))*dt)}
   S.fuel=Math.max(0,S.fuel-Math.abs(S.speed)*dt*0.012);
   S.vis+=S.speed*dt*0.0057;
-  if(onRoute&&!S.auto&&!S.atStop){
-    S.pos+=S.speed*dt*o.K;
-    if(S.pos<o.done){S.pos=o.done;S.speed=0}
-    if(S.pos>=o.done+1){S.pos=o.done+1;arrive()}
+  if(driving&&!S.atStop){
+    const done=r.done||0;S.pos+=S.speed*dt*K;
+    if(S.pos<done){S.pos=done;S.speed=0}
+    if(S.pos>=done+1){S.pos=done+1;S.speed=0;S.atStop=true;const o=order(vals(r.orders)[done]);
+      Sync.set({[`runs/${r.id}/pos`]:S.pos,[`runs/${r.id}/at`]:true,...(o?{[`orders/${o.id}/status`]:'atdoor'}:{})});S.lastWPos=S.pos;
+      sfx.ding();if(o)say(`You're at ${o.customer}'s house! Tap deliver.`)}
+    if(now-S.lastW>400&&Math.abs(S.pos-S.lastWPos)>0.005){S.lastW=now;S.lastWPos=S.pos;Sync.set({[`runs/${r.id}/pos`]:Math.round(S.pos*1000)/1000})}
   }
-  if(onRoute&&!o.nextSaid&&o.done===o.stops.length-1){o.nextSaid=true;chat('crew','You are our NEXT stop! Get ready! 🎉',o.driver,S.auto);log('⭐ You are the next stop!')}
-  if(S.atStop){S.atStopT+=dt;if(S.auto&&S.atStopT>=o.pause)deliver()}
-
-  if(keys.l)S.steer=Math.max(-135,S.steer-200*dt);
-  else if(keys.r)S.steer=Math.min(135,S.steer+200*dt);
-  else if(!S.steering)S.steer*=Math.max(0,1-4*dt);
-
-  if(S.sigL||S.sigR||S.haz){S.blinkT+=dt;const on=Math.floor(S.blinkT*2.6)%2===0;if(on!==S.blinkOn){S.blinkOn=on;if(S.tab==='drive')sfx.tick()}}else S.blinkOn=false;
+  if(keys.l)S.steer=Math.max(-135,S.steer-200*dt);else if(keys.r)S.steer=Math.min(135,S.steer+200*dt);else if(!S.steering)S.steer*=Math.max(0,1-4*dt);
+  if(S.sigL||S.sigR||S.haz){S.blinkT+=dt;const on=Math.floor(S.blinkT*2.6)%2===0;if(on!==S.blinkOn){S.blinkOn=on;if(tab==='drive')sfx.tick()}}else S.blinkOn=false;
   engineUpdate();
 }
-function remainingSec(o){
-  const n=o.stops.length,leg=o.segSec+o.pause;
-  if(o.phase==='prep')return (o.prepTotal-o.prepT)+n*leg;
-  if(o.phase!=='route')return 0;
-  const after=(n-o.done-1)*leg;
-  if(S.atStop)return Math.max(0,o.pause-S.atStopT)+after;
-  const cur=o.seg?(o.seg.T-o.seg.t):((o.done+1)-S.pos)*o.segSec;
-  return cur+o.pause+after;
-}
-
 function renderDrive(){
-  const o=S.order;const onRoute=!!(o&&o.phase==='route');const prep=!!(o&&o.phase==='prep');
+  const r=myRun();const driving=!!(r&&r.phase==='driving');const ids=r?vals(r.orders):[];
   $('#dashes').style.backgroundPosition=`0 ${(S.vis*700)%46}px`;
-  for(let i=0;i<4;i++){
-    const t=(((S.vis*3+i*.25)%1)+1)%1;const side=i%2?1:-1;
-    const tr=$('#tr'+i);tr.style.top=(42+t*t*60)+'%';tr.style.left=(50+side*(5+t*60))+'%';
-    tr.style.transform=`translate(-50%,-100%) scale(${.25+t*2.4})`;tr.style.opacity=t<.08?t/.08:1;
-  }
-  const ap=$('#approach');
-  if(onRoute){const d=(o.done+1)-S.pos;
-    if(d<.7){const t=1-d/.7;const st=o.stops[o.done];ap.classList.remove('hidden');
-      ap.style.top=(42+t*t*46)+'%';ap.style.left=(55+t*26)+'%';ap.style.transform=`translate(-50%,-100%) scale(${.3+t*1.5})`;
-      setText($('#apSign'),st.you?'⭐ YOUR HOUSE':`STOP ${o.done+1}`);setText($('#apHouse'),st.you?'🏡':'🏠');
-    }else ap.classList.add('hidden');
-  }else ap.classList.add('hidden');
-  $('#scene').style.transform=`translateX(${-S.steer*0.3}px)`;
-  wheel.style.transform=`rotate(${S.steer}deg)`;
-  $('#needle').setAttribute('transform',`rotate(${-120+clamp(Math.abs(S.speed),0,60)/60*240} 100 100)`);
-  setText($('#mph'),String(Math.round(Math.abs(S.speed))));
+  for(let i=0;i<4;i++){const t=(((S.vis*3+i*.25)%1)+1)%1;const side=i%2?1:-1;const tr=$('#tr'+i);
+    tr.style.top=(42+t*t*60)+'%';tr.style.left=(50+side*(5+t*60))+'%';tr.style.transform=`translate(-50%,-100%) scale(${.25+t*2.4})`;tr.style.opacity=t<.08?t/.08:1}
+  const ap=$('#approach');const next=driving?order(ids[r.done||0]):null;
+  if(next){const d=((r.done||0)+1)-S.pos;
+    if(d<.7){const t=1-d/.7;ap.classList.remove('hidden');ap.style.top=(42+t*t*46)+'%';ap.style.left=(55+t*26)+'%';ap.style.transform=`translate(-50%,-100%) scale(${.3+t*1.5})`;
+      setText($('#apSign'),next.customer.toUpperCase()+"'S");setText($('#apHouse'),FACES[next.customer]?'🏡':'🏠')}else ap.classList.add('hidden')}else ap.classList.add('hidden');
+  $('#scene').style.transform=`translateX(${-S.steer*0.3}px)`;wheel.style.transform=`rotate(${S.steer}deg)`;
+  $('#needle').setAttribute('transform',`rotate(${-120+clamp(Math.abs(S.speed),0,60)/60*240} 100 100)`);setText($('#mph'),String(Math.round(Math.abs(S.speed))));
   const ff=$('#fuelFill');ff.style.width=S.fuel+'%';ff.style.background=S.fuel<25?'#e8443a':'#1fae6b';
-  $('#indL').classList.toggle('on',(S.sigL||S.haz)&&S.blinkOn);$('#indR').classList.toggle('on',(S.sigR||S.haz)&&S.blinkOn);
-  $('#indLights').classList.toggle('on',S.lights);
+  $('#indL').classList.toggle('on',(S.sigL||S.haz)&&S.blinkOn);$('#indR').classList.toggle('on',(S.sigR||S.haz)&&S.blinkOn);$('#indLights').classList.toggle('on',S.lights);
   $('#sigL').classList.toggle('on',S.sigL);$('#sigR').classList.toggle('on',S.sigR);$('#hazBtn').classList.toggle('on',S.haz);
-  $('#lightsBtn').classList.toggle('on',S.lights);$('#wipersBtn').classList.toggle('on',S.wipers);
-  $('#beams').classList.toggle('hidden',!S.lights);$('#ws').classList.toggle('wipe',S.wipers);
+  $('#lightsBtn').classList.toggle('on',S.lights);$('#wipersBtn').classList.toggle('on',S.wipers);$('#beams').classList.toggle('hidden',!S.lights);$('#ws').classList.toggle('wipe',S.wipers);
   $$('#gears button').forEach(b=>b.classList.toggle('on',b.dataset.g===S.gear));
-
   let nav;
-  if(prep)nav=`📦 <b>LOADING…</b> The crew is picking out your stuff`;
-  else if(onRoute){const st=o.stops[o.done];const n=o.stops.length;const mi=Math.max(0,((o.done+1)-S.pos)*0.8).toFixed(1);const left=(n-1)-o.done;
-    nav=`STOP ${o.done+1}/${n}: <b>${st.you?'⭐ YOUR HOUSE':esc(st.name)}</b> · ${S.atStop?'📍 here':mi+' mi'}<br>${st.you?'Bring: '+esc(o.title):left+' stop'+(left===1?'':'s')+' before your house'}`;}
-  else nav=`🛣️ <b>FREE DRIVE</b> · No deliveries right now.<br>Order something to start a route!`;
+  if(r&&r.phase==='picking')nav=`📦 <b>AT THE WAREHOUSE</b> · ${ids.length} stop${ids.length===1?'':'s'} on this run<br>Pick out the stuff above first!`;
+  else if(next){const mi=Math.max(0,((r.done||0)+1-S.pos)*0.8).toFixed(1);
+    nav=`STOP ${(r.done||0)+1}/${ids.length}: <b>${esc(next.customer)}</b> · ${S.atStop?'📍 here':mi+' mi'}<br>Collect <b>${money(next.total)}</b> cash · ${esc(emojisOf(next,6))}`}
+  else nav=`🛣️ <b>FREE DRIVE</b> · no run right now<br>Check 📋 Orders to start a delivery run!`;
   setHTML($('#navScreen'),nav);
-
   let hint='';
-  if(prep)hint='⏳ Wait! The crew is loading the truck';
-  else if(S.atStop&&S.auto)hint='🤖 Delivering the package…';
+  if(r&&r.phase==='picking')hint='🔎 Pick out the stuff first! 👆';
   else if(S.atStop)hint='📦 Tap DELIVER!';
   else if(S.filling)hint='⛽ Filling up the tank…';
-  else if(!S.auto&&S.fuel<=0)hint='⛽ Out of gas! Tap Fill up';
-  else if(onRoute&&!S.auto&&S.gear!=='D'&&S.gear!=='R'&&Math.abs(S.speed)<1)hint='Tap D, then hold GAS ➡️';
-  else if(onRoute&&!S.auto&&(o.done+1)-S.pos<.3&&S.speed>22)hint='🛑 Slow down! Stop coming up!';
+  else if(S.fuel<=0)hint='⛽ Out of gas! Tap Fill up';
+  else if(driving&&S.gear!=='D'&&S.gear!=='R'&&Math.abs(S.speed)<1)hint='Tap D, then hold GAS ➡️';
+  else if(driving&&((r.done||0)+1)-S.pos<.3&&S.speed>22)hint='🛑 Slow down! Stop coming up!';
   setText($('#hint'),hint);
-  $('#deliverWrap').classList.toggle('hidden',!(S.atStop&&!S.auto));
+  $('#deliverWrap').classList.toggle('hidden',!(S.atStop&&driving));
+}
+function renderAsk(){
+  const r=myRun();const B=$('#askBanner');let ask=null,ord=null;
+  if(r)for(const id of vals(r.orders)){const o=order(id);if(!o||o.status==='paid')continue;const m=msgsOf(o).find(m=>m.kind==='ask'&&!m.answered);if(m){ask=m;ord=o;break}}
+  if(!ask){B.classList.add('hidden');B._k=null;return}
+  const k=ord.id+ask.t;if(B._k===k)return;B._k=k;B.classList.remove('hidden');
+  B.innerHTML=`📞 ${esc(ord.customer)} asks: Where are you?<div class="rep">${REPLIES.map(t=>`<button>${t}</button>`).join('')}</div>`;
+  sfx.bell();say(`${ord.customer} asks, where are you?`);
+  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{const mk=Object.keys(ord.msgs).find(x=>ord.msgs[x].t===ask.t);const nk='m'+Date.now().toString(36)+rand(10,99);
+    Sync.set({[`orders/${ord.id}/msgs/${mk}/answered`]:true,[`orders/${ord.id}/msgs/${nk}`]:{from:ME.name,text:b.textContent,kind:'reply',t:Date.now()}});sfx.pop();toast('Sent! 👍')});
 }
 
-function renderTrack(){
-  const o=S.order;
-  $('#noOrder').classList.toggle('hidden',!!o);$('#trackWrap').classList.toggle('hidden',!o);
-  if(!o)return;
-  renderItems();
-  const n=o.stops.length;let big,eta;
-  const rem=remainingSec(o);
-  if(o.phase==='prep'){big='Picking out your stuff! 🔎';eta=`Arriving in <b>${mmss(rem)}</b>`}
-  else if(o.phase==='route'){
-    const others=(n-1)-o.done;
-    if(S.atStop&&o.stops[o.done].you){big='It\'s at your house! 🏠';eta='Go to the door!'}
-    else if(others>0){big=`${others} stop${others===1?'':'s'} away`;eta=S.auto?`Arriving in <b>${mmss(rem)}</b>`:'🧑‍✈️ You are driving!'}
-    else{big='You\'re NEXT! 🎉';eta=S.auto?`Arriving in <b>${mmss(rem)}</b>`:'🧑‍✈️ You are driving!'}
-  }else{big='Delivered! 🎉';eta=`Arrived at ${clock(o.doneAt)}`}
-  setText($('#stopsAway'),big);setHTML($('#eta'),eta);
-  if(routeLen){
-    const r=$('#route');const L=routeLen*clamp(S.pos/n,0,1);const p=r.getPointAtLength(L);
-    const q=r.getPointAtLength(Math.min(routeLen,L+4)),b=r.getPointAtLength(Math.max(0,L-4));
-    $('#truck').setAttribute('transform',`translate(${p.x} ${p.y-12})`);
-    $('#truckInner').setAttribute('transform',(q.x-b.x)>=0?'scale(1 1)':'scale(-1 1)');
-    $('#routeDone').setAttribute('stroke-dasharray',`${L} 9999`);
-  }
-  $('#waiting').classList.toggle('hidden',!(o.phase==='route'&&!S.auto));
-}
-
+/* ---------- main loop ---------- */
+Sync.on(()=>{markAll();notices()});
 let last=performance.now();
 function loop(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
-  step(dt);
-  if(S.tab==='drive')renderDrive();
-  if(S.tab==='track')renderTrack();
+  step(dt,now);
+  if(tab==='drive'){renderDrive();if(dirty.pick){dirty.pick=false;renderPick()}if(dirty.ask){dirty.ask=false;renderAsk()}}
+  if(tab==='track'){if(dirty.track){dirty.track=false;renderTrack()}renderTruck(dt)}
+  if(tab==='queue'&&dirty.queue){dirty.queue=false;renderQueue()}
+  if(tab==='me'&&dirty.me){dirty.me=false;renderMe()}
+  if(dirty.nav){dirty.nav=false;const d=$('#qDot');if(d){const n=queued().length;d.textContent=n;d.classList.toggle('hidden',!n)}}
   requestAnimationFrame(loop);
 }
-renderBasket();updateCoins();renderSteps(true);renderTrack();
-requestAnimationFrame(loop);
+(async function start(){
+  renderCats();renderBasket();renderNav();
+  await Sync.init();seedNotices();
+  tab=ME.role==='driver'?(myRun()?'drive':'queue'):'order';renderNav();showTab(tab);
+  if(!ME.name)askWho(true);
+  requestAnimationFrame(loop);
+})();
 })();
 </script>
 </body>
