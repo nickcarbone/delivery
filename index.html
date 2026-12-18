@@ -295,6 +295,14 @@ body.driveMode main{padding:8px 8px 0}
 .keep input{width:24px;height:24px}
 .payMsg{text-align:center;font-size:20px;font-weight:700;margin-top:8px;min-height:1.3em}
 .payMsg.ok{color:var(--cash)}.payMsg.bad{color:var(--red)}
+.stepLbl{font-size:16px;font-weight:700;color:var(--navy);margin:8px 0 6px;text-align:left}
+.ansBox{font-size:34px;font-weight:700;color:var(--cash);background:#fff;border:3px solid var(--cash);border-radius:14px;padding:4px;min-width:120px;display:inline-block;margin-bottom:6px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:0 auto}
+.keypad button{height:46px;border-radius:12px;background:#454a5c;color:#fff;font-size:22px;font-weight:700}
+.keypad button:active{transform:scale(.94)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.waitDots{font-size:30px;letter-spacing:6px;animation:pulse 1.2s infinite;margin:6px 0}
 .stamp{font-size:40px;font-weight:700;color:var(--cash);border:5px solid var(--cash);border-radius:14px;display:inline-block;padding:2px 16px;transform:rotate(-8deg);margin:8px 0;animation:pop .3s}
 .receipt{background:#fff;border:2px dashed #bbb;border-radius:6px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;text-align:left;margin:10px auto;max-width:300px}
 .receipt .rh{text-align:center;font-weight:700;font-size:14px}
@@ -746,7 +754,8 @@ function markAll(){for(const k in dirty)dirty[k]=true}
 function confetti(es){const set=['🎉','⭐','💵','🎊',...es];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(set);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2.5)+'s';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
 const OV=$('#overlay');
 function openSheet(html){OV.innerHTML=`<div class="sheet">${html}</div>`;OV.classList.remove('hidden');return OV.firstElementChild}
-function closeSheet(){OV.classList.add('hidden');OV.innerHTML=''}
+let paySheetFor=null;
+function closeSheet(){OV.classList.add('hidden');OV.innerHTML='';paySheetFor=null}
 
 /* ---------- real map (Leaflet + OpenStreetMap) ---------- */
 function divIcon(html,size){return L.divIcon({className:'',html,iconSize:[size,size],iconAnchor:[size/2,size/2]})}
@@ -916,7 +925,8 @@ function renderTrack(){
   $('#whereBtn').classList.toggle('hidden',o.status==='paid');
   const due=$('#dueBox');
   if(o.status==='paid'){setText($('#dueLbl'),'💵 Paid');setText($('#dueAmt'),money(o.total));$('#countBtn').textContent='🧾 Receipt'}
-  else{setText($('#dueLbl'),o.status==='atdoor'?'💵 Pay now:':'💵 Have ready:');setText($('#dueAmt'),money(o.total));$('#countBtn').textContent='💵 Count money'}
+  else{const tx=txnOf(o);setText($('#dueLbl'),tx==='request'?'💵 Pay now:':'💵 Have ready:');setText($('#dueAmt'),money(o.total));
+    $('#countBtn').textContent=tx==='request'?'💸 Pay now!':tx==='paid'?'🪙 Waiting…':'💵 Count money'}
   due.style.borderColor=o.status==='atdoor'?'var(--orange)':'';
   const si=STEP_OF[o.status];
   setHTML($('#steps'),STEPS.map(([e,l],k)=>`<div class="step ${k<si?'done':k===si?'now':''}"><b>${k===3?v.e:e}</b>${l}</div>`).join(''));
@@ -935,7 +945,10 @@ function liveTrack(dt){ // every frame: status line, speed, map
     big=away>0?`${away} stop${away===1?'':'s'} away`:'You\'re next! 🎉';eta=`${mi<10?mi.toFixed(1):Math.round(mi)} miles away`;
     const st=stopsOf(r)[r.done||0];
     spd=r.at&&st?`${v.e} Stopped at <b>${esc(st.kind==='order'?'home':st.name)}</b>`:`${v.e} going <b>${Math.round(r.spd||0)}</b> ${v.unit}`}
-  else if(o.status==='atdoor'){big='Driver is at your door! 🚪';eta='Go get your stuff!'}
+  else if(o.status==='atdoor'){const tx=txnOf(o);
+    if(tx==='request'){big='Time to pay! 💵';eta=`${esc(o.driver)} is waiting for ${money(o.total)}`}
+    else if(tx==='paid'){big='Getting your change… 🪙';eta=`You paid ${money(o.txn.given)}`}
+    else{big='Driver is at your door! 🚪';eta='Get your money ready!'}}
   else if(o.status==='paid'){big='Delivered & paid ✅';eta=`at ${clock(o.pay&&o.pay.paidAt)}`}
   setText($('#stopsAway'),big);setHTML($('#eta'),eta);
   const vs=$('#vSpeed');vs.classList.toggle('hidden',!spd);if(spd)setHTML(vs,spd);
@@ -948,7 +961,8 @@ $('#whereBtn').onclick=()=>{const o=order(viewId);if(!o)return;sfx.pop();
   const k='m'+Date.now().toString(36)+rand(10,99);
   Sync.set({[`orders/${o.id}/msgs/${k}`]:{from:ME.name,text:'📞 Where are you?',kind:'ask',t:Date.now()}});toast(`📞 Asked ${o.driver}!`)};
 $('#cancelBtn').onclick=()=>{const o=order(viewId);if(!o||o.status!=='queued')return;if(confirm(`Cancel order #${o.num}?`)){Sync.set({[`orders/${o.id}/status`]:'cancelled'});viewId=null;toast('Order cancelled')}};
-$('#countBtn').onclick=()=>{const o=order(viewId);if(!o)return;if(o.status==='paid')showReceipt(o);else moneyCounter(o,'customer')};
+$('#countBtn').onclick=()=>{const o=order(viewId);if(!o)return;const tx=txnOf(o);
+  if(o.status==='paid')showReceipt(o);else if(tx==='request')customerPay(o);else if(tx==='paid')toast(`Waiting for ${o.driver} to give your change 🪙`);else moneyCounter(o,'customer')};
 
 /* ---------- QUEUE (driver) ---------- */
 let selQ=new Set();
@@ -1048,17 +1062,123 @@ function moneyCounter(o,mode){
     const next=completeStop(o,pay);
     s.querySelector('#mDone').innerHTML=`<div class="stamp">PAID ✅</div><p>${pay.change?`Give back <b>${money(pay.change)}</b> change`:'No change needed'}${pay.tip?` · <b>${money(pay.tip)}</b> tip 💛`:''}</p>`;
     ok.remove();const mc=s.querySelector('#mClose');
-    if(next){mc.textContent=`➡️ Next: ${next.customer}'s order`;mc.onclick=()=>moneyCounter(order(next.id),'driver')}
+    if(next){mc.textContent=`➡️ Next: ${next.customer}'s order`;mc.onclick=()=>{closeSheet();requestPay(order(next.id))}}
     else{mc.textContent=myRun()?'➡️ Next stop':'🏁 Finish run';mc.onclick=()=>{closeSheet();if(!myRun())runSummary()}}
     say(pay.change?`Paid! Give back ${pay.change} dollars change.`:'Paid! Thank you!');
   };
   upd();
 }
+/* ---------- the cash transaction between two phones ----------
+   driver taps DELIVER  -> txn.stage 'request'  -> customer's phone asks for the money
+   customer pays        -> txn.stage 'paid'     -> driver's phone shows the cash and the change to give
+   driver gives change  -> order paid, receipt on both phones                                        */
+const txnOf=o=>(o&&o.txn&&o.txn.stage)||null;
+function itemsReceipt(o){return `<div class="receipt" style="margin:8px auto">${itemsOf(o).map(it=>`<div class="rr"><span>${esc(it.emoji)} ${esc(it.name)}${it.qty>1?' ×'+it.qty:''}</span><span>${money(it.qty*it.price)}</span></div>`).join('')}
+  <div class="rr"><span>${vehOf(o).e} Delivery</span><span>${money(o.fee)}</span></div><div class="rr rt"><span>TOTAL</span><span>${money(o.total)}</span></div></div>`}
+function requestPay(o){
+  Sync.set({[`orders/${o.id}/txn`]:{stage:'request',t:Date.now()}});sfx.bell();
+  say(`Ask ${o.customer} for ${o.total} dollars!`);driverWait(order(o.id));
+}
+function driverWait(o){
+  paySheetFor='w'+o.id;
+  const s=openSheet(`<div class="bigE">📱💵</div><h2>Waiting for ${esc(o.customer)} to pay…</h2>
+    <p>${esc(o.customer)} owes <b>${money(o.total)}</b>.<br>They pay on their phone.</p><div class="waitDots">💵💵💵</div>
+    <div class="btns"><button id="wIn" class="alt">They're paying in person</button><button id="wOk">OK</button></div>`);
+  s.querySelector('#wIn').onclick=()=>moneyCounter(o,'driver');s.querySelector('#wOk').onclick=closeSheet;
+}
+function billsHTML(list){return `<div class="bills">${list.map(b=>`<button class="bill" data-b="${b}">$${b}</button>`).join('')}</div>`}
+function customerPay(o){
+  if(paySheetFor==='c'+o.id)return;paySheetFor='c'+o.id;
+  let given=[],answer='',keep=false,tries=0;const total=o.total;
+  const s=openSheet(`<div class="bigE">🚪💵</div><h2>Pay ${esc(o.driver||'the driver')}!</h2><p>Your order is at the door. Pay with cash.</p>
+    ${itemsReceipt(o)}
+    <div class="moneyRow"><div class="mBox due">You owe<b>${money(total)}</b></div><div class="mBox" id="pGiven">You give<b>$0</b></div><div class="mBox chg" id="pChg">Change<b>?</b></div></div>
+    <div class="stepLbl">1️⃣ Tap the money you hand over:</div>
+    ${billsHTML(BILLS)}
+    <div class="payTools"><button class="plainBtn" id="pUndo">↩️ Undo</button><button class="plainBtn" id="pClear">Start over</button><button class="plainBtn" id="pCalc">🧮 Calculator</button></div>
+    <div class="payMsg" id="pMsg"></div>
+    <div id="pStep2" class="hidden"><div class="stepLbl">2️⃣ How much change should you get back?</div>
+      <div class="ansBox" id="pAns">$?</div>
+      <div class="keypad">${['1','2','3','4','5','6','7','8','9','⌫','0','C'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+      <label class="keep"><input type="checkbox" id="pKeep"> Let ${esc(o.driver||'the driver')} keep the change as a tip 💛</label></div>
+    <div class="btns"><button id="pSend" style="background:var(--cash)">💸 Pay</button><button id="pLater" class="alt">Not yet</button></div>`);
+  const sum=()=>given.reduce((a,b)=>a+b,0);
+  const msg=(t,cls)=>{const m=s.querySelector('#pMsg');m.textContent=t;m.className='payMsg'+(cls?' '+cls:'')};
+  function upd(){
+    const g=sum(),chg=g-total;
+    s.querySelector('#pGiven b').textContent=money(g);
+    s.querySelector('#pChg b').textContent=g>total&&!keep?(answer?money(+answer):'?'):'$0';
+    const send=s.querySelector('#pSend');let ok=false;
+    const extra=given.find(b=>g-b>=total);
+    if(!g){msg('');}
+    else if(chg<0)msg(`Not enough! You need ${money(-chg)} more`,'bad');
+    else if(extra!==undefined&&chg>0)msg(`That's too much money! You don't need the $${extra}. Tap ↩️ Undo`,'bad');
+    else if(chg===0){msg('Exactly right! No change needed 👍','ok');ok=true}
+    else{msg(keep?`${money(chg)} tip for ${o.driver} 💛`:'Now work out your change 👇','ok');ok=keep||answer!==''}
+    s.querySelector('#pStep2').classList.toggle('hidden',!(chg>0&&extra===undefined));
+    s.querySelector('#pAns').textContent=keep?'tip 💛':(answer?'$'+answer:'$?');
+    send.disabled=!ok;send.style.opacity=ok?1:.4;send.textContent=g?`💸 Pay ${money(g)}`:'💸 Pay';
+  }
+  s.querySelectorAll('.bill').forEach(b=>b.onclick=()=>{given.push(+b.dataset.b);answer='';sfx.cash();upd()});
+  s.querySelectorAll('.keypad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;tone(520,.05,'sine',.1);
+    if(k==='⌫')answer=answer.slice(0,-1);else if(k==='C')answer='';else if(answer.length<3)answer=(answer==='0'?'':answer)+k;upd()});
+  s.querySelector('#pUndo').onclick=()=>{given.pop();answer='';upd()};
+  s.querySelector('#pClear').onclick=()=>{given=[];answer='';upd()};
+  s.querySelector('#pKeep').onchange=e=>{keep=e.target.checked;upd()};
+  s.querySelector('#pCalc').onclick=()=>{closeSheet();showTab('calc');toast('When you\'re ready, go to 📍 Track and tap 💵 Pay now!')};
+  s.querySelector('#pLater').onclick=closeSheet;
+  s.querySelector('#pSend').onclick=()=>{
+    const g=sum(),chg=g-total;if(g<total)return;
+    if(chg>0&&!keep&&+answer!==chg){tries++;answer='';const box=s.querySelector('.sheet')||s;s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+      tone(200,.25,'square',.08);msg(tries>=2?`Not quite! Hint: ${g} − ${total} = ${chg}`:'Hmm, not quite! Count again, or use the 🧮 Calculator','bad');
+      say(tries>=2?`Not quite. ${g} minus ${total} is ${chg}`:'Not quite! Try again');upd();msg(tries>=2?`Not quite! Hint: ${g} − ${total} = ${chg}`:'Hmm, not quite! Count again, or use the 🧮 Calculator','bad');return}
+    const t={stage:'paid',given:g,expect:keep?0:chg,tip:keep?chg:0,t:Date.now(),firstTry:tries===0};
+    Sync.set({[`orders/${o.id}/txn`]:t});sfx.cash();
+    say(chg>0&&!keep?`Correct! You paid ${g} dollars. Wait for ${chg} dollars change.`:'Paid! Thank you!');
+    paySheetFor='c'+o.id;
+    s.innerHTML=`<div class="stamp">SENT ✅</div><h2>You paid ${money(g)}!</h2>
+      <p>${chg>0&&!keep?`${esc(o.driver)} will give you <b>${money(chg)}</b> change.`:keep?`${esc(o.driver)} gets a ${money(chg)} tip 💛`:'Exactly right!'}</p>
+      <div class="waitDots">${chg>0&&!keep?'🪙🪙🪙':'🎉🎉🎉'}</div><div class="btns"><button id="pOk">OK</button></div>`;
+    s.querySelector('#pOk').onclick=closeSheet;
+  };
+  upd();
+}
+function driverChange(o){
+  if(paySheetFor==='d'+o.id)return;paySheetFor='d'+o.id;
+  const t=o.txn||{};const chg=t.expect||0;let back=[];
+  const s=openSheet(`<div class="bigE">💵</div><h2>${esc(o.customer)} paid you ${money(t.given||0)}!</h2>
+    <div class="moneyRow"><div class="mBox due">Order<b>${money(o.total)}</b></div><div class="mBox">They gave<b>${money(t.given||0)}</b></div><div class="mBox chg">Change<b>${money(chg)}</b></div></div>
+    ${t.tip?`<p><b>${esc(o.customer)} said keep the change! +${money(t.tip)} tip 💛</b></p>`:''}
+    ${chg>0?`<div class="stepLbl">Give back ${money(chg)} change. Tap the money:</div>${billsHTML([1,5,10,20])}
+      <div class="payTools"><button class="plainBtn" id="dUndo">↩️ Undo</button><button class="plainBtn" id="dClear">Start over</button></div>
+      <div class="moneyRow" style="grid-template-columns:1fr"><div class="mBox chg" id="dBack">Change you're giving<b>$0</b></div></div>`:`<p>No change needed. Thank you!</p>`}
+    <div class="payMsg" id="dMsg"></div><div id="dDone"></div>
+    <div class="btns"><button id="dOk" style="background:var(--cash)">${chg>0?'🤝 Hand over change':'✅ Done'}</button></div>`);
+  const sum=()=>back.reduce((a,b)=>a+b,0);
+  function upd(){if(!chg)return;const g=sum();s.querySelector('#dBack b').textContent=money(g);const m=s.querySelector('#dMsg');const ok=s.querySelector('#dOk');
+    if(!g){m.textContent='';m.className='payMsg'}else if(g<chg){m.textContent=`${money(chg-g)} more to give`;m.className='payMsg'}
+    else if(g>chg){m.textContent='Too much! Take some back ↩️';m.className='payMsg bad'}else{m.textContent='Exactly right! 👍';m.className='payMsg ok'}
+    ok.disabled=g!==chg;ok.style.opacity=g===chg?1:.4}
+  s.querySelectorAll('.bill').forEach(b=>b.onclick=()=>{back.push(+b.dataset.b);sfx.cash();upd()});
+  const u=s.querySelector('#dUndo');if(u)u.onclick=()=>{back.pop();upd()};const c=s.querySelector('#dClear');if(c)c.onclick=()=>{back=[];upd()};
+  s.querySelector('#dOk').onclick=()=>{
+    if(chg&&sum()!==chg)return;
+    const pay={given:t.given||o.total,total:o.total,change:chg,tip:t.tip||0,paidAt:Date.now(),receipt:'R'+rand(1000,9999),driver:ME.name};
+    const next=completeStop(order(o.id),pay);
+    s.querySelector('#dOk').remove();
+    s.querySelector('#dDone').innerHTML=`<div class="stamp">PAID ✅</div><p>Receipt sent to ${esc(o.customer)}'s phone 🧾</p>`;
+    const b=document.createElement('div');b.className='btns';const nb=document.createElement('button');b.appendChild(nb);s.appendChild(b);
+    if(next){nb.textContent=`➡️ Next: ${next.customer}'s order`;nb.onclick=()=>{closeSheet();requestPay(order(next.id))}}
+    else{nb.textContent=myRun()?'➡️ Next stop':'🏁 Finish run';nb.onclick=()=>{closeSheet();if(!myRun())runSummary()}}
+    say(chg?'Change given. Thank you!':'Thank you!');
+  };
+  upd();say(chg?`${o.customer} paid ${t.given} dollars. Give back ${chg} dollars change.`:`${o.customer} paid! Thank you!`);sfx.bell();
+}
 let lastRunSummary=null;
 function completeStop(o,pay){
   const r=run(o.runId);const n=stopsOf(r).length;const here=stopsOf(r)[r.done||0];
   const stillUnpaid=unpaidAt(here).filter(x=>x.id!==o.id);
-  const upd={[`orders/${o.id}/status`]:'paid',[`orders/${o.id}/pay`]:pay};
+  const upd={[`orders/${o.id}/status`]:'paid',[`orders/${o.id}/pay`]:pay,[`orders/${o.id}/txn/stage`]:'done'};
   const done=stillUnpaid.length?(r.done||0):(r.done||0)+1;
   if(!stillUnpaid.length){upd[`runs/${r.id}/done`]=done;upd[`runs/${r.id}/at`]=false}
   const st=ME.stats;st.deliveries++;st.cash+=pay.total;st.tips+=pay.tip;if(pay.change>0)st.changes++;if(S.lights)st.night++;
@@ -1141,9 +1261,9 @@ $('#clearOld').onclick=()=>{const old=orders().filter(o=>o.status==='paid'||o.st
   if(confirm(`Clear ${old.length} finished order(s) for the whole family? Receipts will go away.`)){const u={};old.forEach(o=>u['orders/'+o.id]=null);runs.forEach(r=>u['runs/'+r.id]=null);Sync.set(u);toast('Cleared!')}};
 
 /* ---------- notices (what changed since last look) ---------- */
-let seenQ=new Set(),seenStatus={},seenMsgs=new Set(),seenAway={},celebrated=new Set(store.get('vds-celebrated',[]));
+let seenQ=new Set(),seenStatus={},seenMsgs=new Set(),seenAway={},seenTxn={},celebrated=new Set(store.get('vds-celebrated',[]));
 function awayOf(o){const r=run(o.runId);return r&&o.status==='enroute'?(o.stop||0)-(r.done||0):null}
-function seedNotices(){seenQ=new Set(queued().map(o=>o.id));orders().forEach(o=>{seenStatus[o.id]=o.status;seenAway[o.id]=awayOf(o);msgsOf(o).forEach(m=>seenMsgs.add(o.id+m.t))})}
+function seedNotices(){seenQ=new Set(queued().map(o=>o.id));orders().forEach(o=>{seenStatus[o.id]=o.status;seenTxn[o.id]=txnOf(o);seenAway[o.id]=awayOf(o);msgsOf(o).forEach(m=>seenMsgs.add(o.id+m.t))})}
 function notices(){
   if(ME.role==='driver'){
     queued().forEach(o=>{if(!seenQ.has(o.id)){seenQ.add(o.id);sfx.bell();toast(`🔔 New ${vehOf(o).e} order #${o.num} from ${o.customer}!`);say(`New order from ${o.customer}!`)}});
@@ -1155,10 +1275,16 @@ function notices(){
       if(t){toast(t);sfx.ding();say(t)}
     }
     seenStatus[o.id]=o.status;
+    const tx=txnOf(o),ptx=seenTxn[o.id];seenTxn[o.id]=tx;
+    if(tx!==ptx){
+      if(tx==='request'&&o.customer===ME.name){sfx.bell();say(`${o.driver} is at your door! Pay ${o.total} dollars.`);viewId=o.id;customerPay(o)}
+      const mr=myRun();
+      if(tx==='paid'&&mr&&o.runId===mr.id)driverChange(o);
+    }
     const aw=awayOf(o);
     if(mineNow&&aw!=null&&seenAway[o.id]!=null&&aw!==seenAway[o.id]){const t=aw>0?`${v.e} ${aw} stop${aw===1?'':'s'} away!`:'🎉 You\'re next!';toast(t);sfx.ding();say(t.replace(v.e,''))}
     seenAway[o.id]=aw;
-    if(mineNow&&o.status==='paid'&&!celebrated.has(o.id)&&o.pay&&o.pay.paidAt>Date.now()-10*60e3){celebrated.add(o.id);store.set('vds-celebrated',[...celebrated].slice(-100));viewId=o.id;celebrate(o)}
+    if(o.customer===ME.name&&o.status==='paid'&&!celebrated.has(o.id)&&o.pay&&o.pay.paidAt>Date.now()-10*60e3){celebrated.add(o.id);store.set('vds-celebrated',[...celebrated].slice(-100));viewId=o.id;celebrate(o)}
     msgsOf(o).forEach(m=>{const k=o.id+m.t;if(seenMsgs.has(k))return;seenMsgs.add(k);
       if(m.from!==ME.name&&mineNow&&m.kind==='reply'){toast(`${m.from}: ${m.text}`);say(m.text)}});
   });
@@ -1188,7 +1314,9 @@ $('#lightsBtn').onclick=()=>{S.lights=!S.lights;sfx.tick()};
 $('#wipersBtn').onclick=()=>{S.wipers=!S.wipers;sfx.tick()};
 $('#fillBtn').onclick=()=>{if(Math.abs(S.speed)>curVeh().max*0.03){toast('🛑 Stop first to fill up!');return}if(S.fuel>=99){toast('⛽ The tank is already full!');return}S.filling=true;ME.stats.fills++;saveMe();checkBadges();toast('⛽ Filling up…')};
 $('#deliverBtn').onclick=()=>{const r=myRun();if(!r||!S.atStop)return;const st=stopsOf(r)[r.done||0];if(!st)return;
-  if(st.kind==='pretend')dropPretend();else{const o=unpaidAt(st)[0];if(o)moneyCounter(o,'driver')}};
+  if(st.kind==='pretend'){dropPretend();return}
+  const o=unpaidAt(st)[0];if(!o)return;const tx=txnOf(o);
+  if(tx==='request')driverWait(o);else if(tx==='paid')driverChange(o);else requestPay(o)};
 const wheel=$('#wheel');let wStart=0,wBase=0,wC=[0,0];
 wheel.addEventListener('pointerdown',e=>{if(curVeh().wheel==='lever')return;const r=wheel.getBoundingClientRect();wC=[r.left+r.width/2,r.top+r.height/2];wStart=Math.atan2(e.clientY-wC[1],e.clientX-wC[0]);wBase=S.steer;S.steering=true;try{wheel.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 wheel.addEventListener('pointermove',e=>{if(!S.steering)return;let d=(Math.atan2(e.clientY-wC[1],e.clientX-wC[0])-wStart)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;S.steer=clamp(wBase+d,-135,135)});
@@ -1286,7 +1414,9 @@ function renderDrive(dt){
   else if(!r)hint=`${v.e} Free ${plane?'flight':v===VEH.boat?'sail':'drive'}! Pick below`;
   setText($('#hint'),hint);
   $('#deliverWrap').classList.toggle('hidden',!(S.atStop&&driving));
-  if(S.atStop&&st)setText($('#deliverBtn'),st.kind==='pretend'?'📦 DROP OFF':'📦 DELIVER!');
+  if(S.atStop&&st){let lbl='📦 DROP OFF';if(st.kind==='order'){const o=unpaidAt(st)[0];const tx=txnOf(o);
+    lbl=tx==='request'?`⏳ ${o.customer} is paying…`:tx==='paid'?'💵 GIVE CHANGE':o?`📦 DELIVER · ask ${o.customer} for ${money(o.total)}`:'📦 DELIVER!'}
+    setText($('#deliverBtn'),lbl)}
   $('#dmapWrap').classList.toggle('hidden',!r);$('#navScreen').classList.toggle('hidden',!r);
   if(!r&&$('#dmapWrap').classList.contains('big')){$('#dmapWrap').classList.remove('big');$('#mapToggle').textContent='⤢'}
   if(r){driveMap.show(r,-1);driveMap.frame(r,dt,r.phase==='driving'?S.pos:0)}
@@ -1323,6 +1453,8 @@ function loop(now){
   await Sync.init();seedNotices();
   tab=ME.role==='driver'?(myRun()?'drive':'queue'):'order';renderNav();showTab(tab);
   if(!ME.name)askWho(true);
+  else{const due=orders().find(o=>o.customer===ME.name&&txnOf(o)==='request');if(due){viewId=due.id;customerPay(due)}
+    const mr=myRun();const chg=mr&&orders().find(o=>o.runId===mr.id&&txnOf(o)==='paid');if(chg)driverChange(chg)}
   requestAnimationFrame(loop);
 })();
 })();
