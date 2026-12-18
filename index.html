@@ -452,7 +452,21 @@ let basket=[];let speedSel='regular';
 
 /* ---------- sound ---------- */
 let AC=null,hornNodes=null,eng=null;
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+// iPhone: play sounds even when the ring/silent switch is on (Safari 16.4+)
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
+  if(AC&&AC.state!=='running'){try{const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}return AC}
+// iPhone only lets a page start sound from a finished tap (touchend/click), not a finger-down,
+// so unlock audio and speech there, and wake audio again after the phone was locked or the app switched.
+let speechUnlocked=false;
+function unlockAudio(){
+  const a=ac();if(!a)return;
+  if(!unlockAudio.done||a.state!=='running'){unlockAudio.done=true;
+    try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
+  if(!speechUnlocked&&'speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechUnlocked=true}catch(e){}}
+}
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)ac()});
 function tone(f,d,type,v,t0){const a=ac();if(!a||!S.sound)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
 const sfx={
   ding(){tone(880,.35,'sine',.2);tone(1320,.5,'sine',.14,.12)},
@@ -468,7 +482,7 @@ function engineUpdate(){if(!AC)return;if(!eng){const o=AC.createOscillator();o.t
   eng.g.gain.setTargetAtTime(want,AC.currentTime,.12);
   eng.o.frequency.setTargetAtTime(34+Math.abs(S.speed)*1.6+(S.gas?10:0),AC.currentTime,.12)}
 function say(text){if(!S.sound||!('speechSynthesis' in window))return;try{const clean=text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
-document.addEventListener('pointerdown',ac,{once:true});
+
 
 /* ---------- ui helpers ---------- */
 let toastT;
