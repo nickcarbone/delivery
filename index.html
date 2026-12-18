@@ -538,7 +538,16 @@ body.driveMode main{padding:8px 8px 0}
    FIREBASE: paste the web-app config from the Firebase console here.
    Leave as null to keep everything on this phone only.
    ===================================================================== */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDvIWVdkTW7F5p76uVSTrC2DE2qtu2J1SY",
+  authDomain: "valvonestone.firebaseapp.com",
+  databaseURL: "https://valvonestone-default-rtdb.firebaseio.com",
+  projectId: "valvonestone",
+  storageBucket: "valvonestone.firebasestorage.app",
+  messagingSenderId: "896542196107",
+  appId: "1:896542196107:web:4bac1fa25f498b247bef8e"
+};
+const FAMILY_CODE = 'VDSJ3AA2GFPI';   // every phone uses this automatically; only change it to start fresh
 const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -652,9 +661,10 @@ const BADGES=[
 // ?as=Name lets two tabs on one computer act as two different people (handy for testing)
 const AS=(new URLSearchParams(location.search).get('as')||'').replace(/[^\w ]/g,'').slice(0,16);
 const ME_KEY='vds-me'+(AS?'-'+AS:'');
-const ME=Object.assign({name:AS||'',role:'customer',family:'VALVO',device:'d'+Date.now().toString(36)+rand(100,999),lic:'V-'+rand(1000,9999),badges:[]},store.get(ME_KEY,{}));
+const ME=Object.assign({name:AS||'',role:'customer',family:FAMILY_CODE,device:'d'+Date.now().toString(36)+rand(100,999),lic:'V-'+rand(1000,9999),badges:[]},store.get(ME_KEY,{}));
 ME.stats=Object.assign({deliveries:0,runs:0,cash:0,tips:0,honks:0,night:0,fills:0,changes:0,bigrun:0,vtrain:0,vplane:0,vboat:0},ME.stats||{});
 if(RENAMED[ME.name])ME.name=RENAMED[ME.name];
+if(ME.family==='VALVO')ME.family=FAMILY_CODE;   // older phones move onto the shared family
 const saveMe=()=>store.set(ME_KEY,ME);saveMe();
 
 /* =====================================================================
