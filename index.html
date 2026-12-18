@@ -34,17 +34,20 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 .name{font-weight:700;font-size:19px;line-height:1}
 .sub{font-size:11px;opacity:.85;white-space:nowrap}
 .topR{display:flex;gap:6px;align-items:center;flex:none}
-.roleBtn{background:#fff;color:var(--navy);font-weight:700;font-size:14px;padding:8px 11px;border-radius:999px;white-space:nowrap}
-.roleBtn.driver{background:var(--yellow)}
+.roleSwitch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:134px;height:40px;border-radius:999px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);padding:2px;font-weight:700;font-size:13px;color:#cfd6f5;flex:none}
+.roleSwitch .knob{position:absolute;top:2px;left:2px;width:calc(50% - 2px);height:32px;border-radius:999px;background:#fff;transition:transform .28s cubic-bezier(.5,1.6,.5,1),background .28s;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.roleSwitch.driver .knob{transform:translateX(100%);background:var(--yellow)}
+.roleSwitch span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:2px;transition:color .25s;white-space:nowrap}
+.roleSwitch span.on{color:var(--navy)}
 .iconbtn{background:rgba(255,255,255,.15);color:#fff;font-size:19px;width:38px;height:38px;border-radius:50%}
 
 main{width:100%;max-width:760px;margin:0 auto;padding:10px 12px calc(var(--navH) + 16px + env(safe-area-inset-bottom))}
 .tab{display:none}.tab.active{display:block}
 
 /* bottom nav */
-nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:1200}
-nav.bottom button{background:none;height:var(--navH);font-size:13px;font-weight:600;color:#8a8273;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-nav.bottom button span{font-size:27px;line-height:1.1}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:1200}
+nav.bottom button{background:none;height:var(--navH);font-size:11.5px;font-weight:600;color:#8a8273;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+nav.bottom button span{font-size:25px;line-height:1.1}
 nav.bottom button.active{color:var(--navy);background:#fff3cf}
 nav.bottom .dot{position:absolute;top:6px;right:calc(50% - 26px);background:var(--red);color:#fff;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;font-style:normal}
 
@@ -64,8 +67,8 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .addRow{display:flex;gap:8px}
 .field{flex:1;min-width:0;width:100%;font-family:inherit;font-size:18px;padding:8px 12px;border-radius:16px;border:3px solid var(--navy);background:#fff;outline:none;color:var(--ink)}
 .addBtn{flex:none;background:var(--navy);color:#fff;font-size:19px;font-weight:700;padding:0 14px;border-radius:16px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.cat{background:#fff;border:3px solid var(--line);border-radius:14px;padding:5px 4px;font-size:16px;font-weight:700;color:#8a8273}
+.cats{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.cat{flex:none;background:#fff;border:3px solid var(--line);border-radius:14px;padding:5px 10px;font-size:15px;font-weight:700;color:#8a8273;white-space:nowrap}
 .cat.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .picks{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 21px)/4.3);gap:7px;margin-top:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .pick{scroll-snap-align:start}
@@ -329,7 +332,7 @@ body.driveMode main{padding:8px 8px 0}
 .license .face{font-size:50px;background:#fff3cf;border-radius:14px;width:72px;height:72px;display:grid;place-items:center}
 .license .ln{font-size:25px;font-weight:700}
 .license .ls{font-size:14px;opacity:.9;line-height:1.5}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
 .stat{background:rgba(255,255,255,.12);border-radius:12px;padding:7px;text-align:center;font-size:13px}
 .stat b{display:block;font-size:24px;color:var(--yellow)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
@@ -337,6 +340,33 @@ body.driveMode main{padding:8px 8px 0}
 .bdg b{display:block;font-size:32px}
 .bdg.locked{border-color:var(--line);color:#a39b8c}
 .bdg.locked b{filter:grayscale(1);opacity:.3}
+.boardTop{background:linear-gradient(135deg,#1f3a93,#14235e);color:#fff;border-radius:20px;padding:14px;margin-bottom:10px}
+.boardTop h2{margin:0 0 8px;font-size:22px;color:var(--yellow)}
+.bigNums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bigNums div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 4px;text-align:center;font-size:11.5px}
+.bigNums b{display:block;font-size:21px;color:var(--yellow);font-variant-numeric:tabular-nums}
+.sortRow{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;padding-bottom:2px}
+.sortRow button{flex:none;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;color:#8a8273}
+.sortRow button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lrow{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.lrow.sel{outline:3px solid var(--orange)}
+.lrow .rank{font-size:26px;width:34px;text-align:center}
+.lrow .face{font-size:34px}
+.lrow .who{flex:1;min-width:0}
+.lrow .who b{font-size:19px;color:var(--navy);display:block}
+.lrow .who small{font-size:12.5px;color:#6b6457}
+.lrow .val{font-size:22px;font-weight:700;color:var(--cash);text-align:right;font-variant-numeric:tabular-nums}
+.lrow .val small{display:block;font-size:11px;color:#8a8273;font-weight:600}
+.bars .bar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:5px 0}
+.bars .bar .lab{width:58px;white-space:nowrap}
+.bars .bar .track{flex:1;height:16px;background:#f1ece0;border-radius:8px;overflow:hidden}
+.bars .bar .fill{height:100%;background:var(--yellow);border-radius:8px;transition:width .5s}
+.bars .bar .num{width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.starBig{font-size:40px;font-weight:700;color:var(--navy);line-height:1}
+.starBig small{font-size:15px;color:#6b6457;font-weight:600}
+.funFacts{list-style:none;margin:0;padding:0}
+.funFacts li{padding:6px 0;border-bottom:2px dashed #f0ead9;font-size:15px}
+.funFacts li:last-child{border:none}
 .setRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dashed #f0ead9;font-size:16px}
 .setRow:last-child{border:none}
 .hist{display:flex;gap:12px;align-items:center}
@@ -387,7 +417,7 @@ body.driveMode main{padding:8px 8px 0}
     <div><div class="name">Valvonestone</div><div class="sub">Delivery Service</div></div>
   </div>
   <div class="topR">
-    <button class="roleBtn" id="roleBtn">🛒 Ordering</button>
+    <button class="roleSwitch" id="roleBtn" role="switch" aria-label="Switch between ordering and driving"><i class="knob"></i><span id="rsO">🛒 Order</span><span id="rsD">🚚 Drive</span></button>
     <button id="soundBtn" class="iconbtn" aria-label="Sound on or off">🔊</button>
   </div>
 </header>
@@ -509,6 +539,15 @@ body.driveMode main{padding:8px 8px 0}
     </div>
   </section>
 
+  <!-- BOARD -->
+  <section id="tab-board" class="tab">
+    <div class="boardTop"><h2>🏆 Valvonestone Board</h2><div class="bigNums" id="coNums"></div></div>
+    <div class="sortRow" id="sortRow"></div>
+    <div id="lboard"></div>
+    <div class="card" id="drvDetail"></div>
+    <div class="card"><h3>🎉 Fun facts</h3><ul class="funFacts" id="funFacts"></ul></div>
+  </section>
+
   <!-- ME -->
   <section id="tab-me" class="tab">
     <div class="license">
@@ -518,10 +557,12 @@ body.driveMode main{padding:8px 8px 0}
         <div><div class="ln" id="meName"></div><div class="ls">Licence <span id="meId"></span></div></div>
       </div>
       <div class="stats">
-        <div class="stat"><b id="sDel">0</b>packages delivered</div>
-        <div class="stat"><b id="sRuns">0</b>runs driven</div>
-        <div class="stat"><b id="sCash">$0</b>cash collected</div>
-        <div class="stat"><b id="sTips">$0</b>tips earned</div>
+        <div class="stat"><b id="sDel">0</b>deliveries</div>
+        <div class="stat"><b id="sMiles">0</b>miles</div>
+        <div class="stat"><b id="sStars">–</b>avg stars</div>
+        <div class="stat"><b id="sRuns">0</b>runs</div>
+        <div class="stat"><b id="sCash">$0</b>cash</div>
+        <div class="stat"><b id="sTips">$0</b>tips</div>
       </div>
     </div>
     <div class="card"><h3>🏅 My badges</h3><div class="badges" id="badges"></div></div>
@@ -572,15 +613,33 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- menu ---------- */
 const MENU={
-  food:{label:'🍔 Food',items:[['🍔','Hamburger',6],['🍗','Chicken',5],['🍕','Pizza',8],['🌭','Hot dog',4],['🍟','French fries',3],['🌮','Taco',3],['🍝','Spaghetti',6],['🧀','Mac & cheese',5],['🥪','Sandwich',4],['🥞','Pancakes',5],['🍣','Sushi',7],['🌽','Corn on the cob',2],['🍉','Watermelon',3],['🍎','Apple',1],['🥛','Milk',2],['🧃','Juice box',1]]},
-  treats:{label:'🍰 Treats',items:[['🎂','Cake',9],['🍫','Chocolate',3],['🍪','Cookies',2],['🍦','Ice cream',3],['🧁','Cupcake',3],['🍩','Donut',2],['🍭','Lollipop',1],['🍬','Candy',1],['🥧','Pie',7],['🍿','Popcorn',2],['🍡','Marshmallows',2],['🥤','Milkshake',4]]},
-  toys:{label:'🧸 Toys',items:[['🦖','Dinosaur',9],['🧸','Teddy bear',6],['🚀','Rocket',9],['🎮','Video game',9],['🏰','Castle',9],['🦄','Unicorn',7],['🚂','Train set',8],['⚽','Ball',4],['🤖','Robot',7],['🧱','Lego set',8],['🚒','Fire truck',6],['🪁','Kite',5]]}
+  food:{label:'🍔 Food',items:[['🍔','Hamburger',6],['🍗','Chicken',5],['🍕','Pizza',8],['🌭','Hot dog',4],['🍟','French fries',3],['🌮','Taco',3],['🍝','Spaghetti',6],['🧀','Mac & cheese',5],['🥪','Sandwich',4],['🍣','Sushi',7],['🌯','Burrito',5],['🥟','Dumplings',5],['🍜','Noodle soup',6],['🍛','Curry',7],['🥨','Pretzel',2],['🍤','Shrimp',7]]},
+  breakfast:{label:'🥞 Breakfast',items:[['🥞','Pancakes',5],['🧇','Waffles',5],['🥣','Cereal',3],['🍳','Eggs',3],['🥓','Bacon',4],['🍞','Toast',2],['🥯','Bagel',3],['🥐','Croissant',3],['🫐','Blueberry muffin',3],['🍯','Honey',4]]},
+  treats:{label:'🍰 Treats',items:[['🎂','Cake',9],['🍫','Chocolate',3],['🍪','Cookies',2],['🍦','Ice cream',3],['🧁','Cupcake',3],['🍩','Donut',2],['🍭','Lollipop',1],['🍬','Candy',1],['🥧','Pie',7],['🍿','Popcorn',2],['🍡','Marshmallows',2],['🥤','Milkshake',4],['🍮','Pudding',3],['🍧','Shaved ice',3]]},
+  drinks:{label:'🧃 Drinks',items:[['🥛','Milk',2],['🧃','Juice box',1],['🍋','Lemonade',2],['☕','Hot chocolate',3],['🥤','Smoothie',4],['💧','Water',1],['🍊','Orange juice',2],['🧋','Bubble tea',4],['🍏','Apple juice',2],['🥥','Coconut water',3]]},
+  fruit:{label:'🍎 Fruit & veg',items:[['🍎','Apple',1],['🍌','Banana',1],['🍓','Strawberries',3],['🍇','Grapes',3],['🍉','Watermelon',3],['🍊','Orange',1],['🍍','Pineapple',4],['🥕','Carrots',2],['🥦','Broccoli',2],['🌽','Corn on the cob',2],['🥑','Avocado',2],['🍑','Peach',1],['🍒','Cherries',3],['🥒','Cucumber',1]]},
+  toys:{label:'🧸 Toys',items:[['🦖','Dinosaur',9],['🧸','Teddy bear',6],['🎮','Video game',9],['🏰','Castle',9],['🦄','Unicorn',7],['🚂','Train set',8],['🤖','Robot',7],['🧱','Lego set',8],['🪁','Kite',5],['🧩','Puzzle',4],['🪀','Yo-yo',2],['🎲','Board game',6],['🪆','Nesting dolls',5],['🎯','Dartboard',5]]},
+  vehicles:{label:'🚗 Vehicles',items:[['🏎️','Race car',8],['🚓','Police car',6],['🚒','Fire truck',6],['🚑','Ambulance',6],['🚌','Bus',6],['🚜','Tractor',7],['🚁','Helicopter',8],['🚀','Rocket',9],['⛵','Sailboat',7],['🛻','Monster truck',8],['✈️','Toy airplane',7],['🏗️','Crane',8],['🚇','Subway train',7],['🛸','Flying saucer',9]]},
+  sports:{label:'⚽ Sports',items:[['⚽','Soccer ball',4],['🏀','Basketball',5],['🏈','Football',5],['⚾','Baseball',3],['🎾','Tennis racket',6],['🛹','Skateboard',8],['🚲','Bike',9],['🛴','Scooter',7],['🏒','Hockey stick',6],['🎳','Bowling ball',7],['🥏','Frisbee',3],['⛸️','Ice skates',8],['🥅','Soccer goal',9],['🏓','Ping pong',4]]},
+  pets:{label:'🐶 Pets',items:[['🐶','Puppy',9],['🐱','Kitten',9],['🐠','Goldfish',4],['🐰','Bunny',8],['🐹','Hamster',6],['🦜','Parrot',9],['🐢','Turtle',7],['🦴','Dog bone',2],['🐟','Fish food',2],['🧶','Cat toy',2]]},
+  party:{label:'🎉 Party',items:[['🎈','Balloons',3],['🎁','Present',6],['🥳','Party hats',2],['🎊','Confetti',2],['🪅','Piñata',7],['🕯️','Candles',2],['🪄','Magic wand',5],['👑','Crown',4],['🎆','Fireworks',8],['🎤','Microphone',6]]},
+  school:{label:'🎨 Art & school',items:[['🖍️','Crayons',2],['🎨','Paint set',4],['✏️','Pencils',1],['📚','Books',5],['🎒','Backpack',7],['✂️','Scissors',2],['📓','Notebook',2],['📏','Ruler',1],['🌍','Globe',8],['🔭','Telescope',9],['🔬','Microscope',9],['🧪','Science kit',7]]},
+  clothes:{label:'👕 Clothes',items:[['👕','T-shirt',4],['👟','Sneakers',8],['🧢','Baseball cap',3],['🧦','Socks',1],['🥾','Rain boots',6],['🕶️','Sunglasses',3],['🧤','Mittens',2],['🧣','Scarf',3],['🦸','Superhero cape',5],['🩳','Shorts',3],['🧥','Winter coat',9],['🩴','Flip-flops',2]]}
 };
 const ALL=[].concat(...Object.values(MENU).map(c=>c.items));
 const EMOJI_WORDS={burger:'🍔',chicken:'🍗',nugget:'🍗',pizza:'🍕','hot dog':'🌭',fries:'🍟',taco:'🌮',pasta:'🍝',spaghetti:'🍝',cheese:'🧀',sandwich:'🥪',pancake:'🥞',waffle:'🧇',sushi:'🍣',egg:'🍳',bacon:'🥓',corn:'🌽',apple:'🍎',banana:'🍌',grape:'🍇',strawberr:'🍓',watermelon:'🍉',carrot:'🥕',broccoli:'🥦',milk:'🥛',juice:'🧃',water:'💧',cake:'🎂',chocolate:'🍫',cookie:'🍪','ice cream':'🍦',cupcake:'🧁',donut:'🍩',lollipop:'🍭',candy:'🍬',pie:'🥧',popcorn:'🍿',shake:'🥤',dino:'🦖',bear:'🧸',rocket:'🚀',game:'🎮',castle:'🏰',unicorn:'🦄',train:'🚂',ball:'⚽',robot:'🤖',lego:'🧱',truck:'🚚',car:'🚗',plane:'✈️',boat:'⛵',dog:'🐶',puppy:'🐶',cat:'🐱',book:'📚',bike:'🚲',dragon:'🐉',shark:'🦈',balloon:'🎈',gift:'🎁',crown:'👑',tractor:'🚜',kite:'🪁'};
 function emojiFor(t){t=t.toLowerCase();for(const k in EMOJI_WORDS){if(t.includes(k))return EMOJI_WORDS[k]}return '📦'}
 function priceFor(name){const m=ALL.find(x=>x[1].toLowerCase()===name.toLowerCase());if(m)return m[2];let h=0;for(const c of name.toLowerCase())h=(h*31+c.charCodeAt(0))%997;return 2+h%8}
-const PKGS=['a box of socks','a giant cookie','a bouncy ball','a new bike','a fish tank','a stack of books','a trampoline','a birthday cake','a robot kit','a tuba','a pogo stick','a bag of marbles','a pumpkin','a toy drum','a lamp','a puzzle'];
+const PKGS=['a box of socks','a giant cookie','a bouncy ball','a new bike','a stack of books','a trampoline','a birthday cake','a robot kit','a pogo stick','a bag of marbles','a pumpkin','a toy drum','a lamp','a puzzle','a fish tank','a tuba',
+  'a pair of roller skates','a bag of dog food','a box of crayons','a watermelon','a garden gnome','a beach ball','a rocking chair','a new mattress','a kayak paddle','a snow sled','a box of tissues','a toy volcano','a bird feeder','a pizza oven',
+  'a pair of rain boots','a giant teddy bear','a box of light bulbs','a soccer goal','a bag of flour','a telescope','a tent','a hula hoop','a new toaster','a fruit basket','a piñata','a box of pencils','a fire extinguisher','a hammock',
+  'a bowling ball','a toy castle','a cactus','a box of cereal','a guitar','a wagon','a lunchbox','a new pillow','a bag of potting soil','a scooter','a pair of mittens','a magic kit','a bucket of paint','a jar of pickles',
+  'a sandbox shovel','a karaoke machine','a piano bench','a box of bananas','a toy rocket','a sleeping bag','a coffee maker','a wind chime','a dollhouse','a box of tiles','a bag of oranges','a ukulele','a fishing rod',
+  'a pair of skis','a snow globe','a dinosaur egg','a cuckoo clock','a bundle of firewood','a big map','a model train','a box of glitter','a bubble machine','a mailbox','a picnic blanket','a box of seashells','a disco ball'];
+function freshPkgs(n){ // packages not seen lately, so the same ones don't keep coming back
+  let recent=store.get('vds-recentpkgs',[]);let pool=shuffle(PKGS.filter(p=>!recent.includes(p)));
+  if(pool.length<n)pool=pool.concat(shuffle(PKGS));const out=pool.slice(0,n);
+  recent=recent.concat(out).slice(-40);store.set('vds-recentpkgs',recent);return out}
 
 /* ---------- vehicles ---------- */
 // max = top speed, gauge = speedometer top, accel = how fast it speeds up (per second)
@@ -611,7 +670,7 @@ function buildStops(ords,veh){
   if(P.mode==='line'){const L=P.list.length;picks=Array.from({length:total},(_,k)=>P.list[Math.min(L-1,Math.floor((k+0.5)*L/total))])}
   else{let pool=shuffle(P.list);while(pool.length<total)pool=pool.concat(shuffle(P.list));pool=pool.slice(0,total);picks=[];let cur=[P.hub.lat,P.hub.lng];
     while(pool.length){let bi=0,bd=1e9;pool.forEach((p,i)=>{const d=hav(cur,[p[1],p[2]]);if(d<bd){bd=d;bi=i}});const p=pool.splice(bi,1)[0];picks.push(p);cur=[p[1],p[2]]}}
-  const pk=shuffle(PKGS);
+  const pk=freshPkgs(Math.max(1,picks.length));
   const stops=picks.map((p,k)=>({kind:'pretend',name:p[0],lat:p[1],lng:p[2],pkg:pk[k%pk.length]}));
   const names=[...new Set(ords.map(o=>o.customer))];
   stops.push({kind:'order',ids:ords.map(o=>o.id),name:names.join(' & '),lat:HOME[0],lng:HOME[1]});
@@ -683,7 +742,7 @@ const saveMe=()=>store.set(ME_KEY,ME);saveMe();
 const Sync={
   state:{orders:{},runs:{}},mode:'local',fb:null,subs:[],
   key(){return 'vds-shared-'+ME.family},
-  norm(){if(!this.state||typeof this.state!=='object')this.state={};this.state.orders=this.state.orders||{};this.state.runs=this.state.runs||{}},
+  norm(){if(!this.state||typeof this.state!=='object')this.state={};this.state.orders=this.state.orders||{};this.state.runs=this.state.runs||{};this.state.drivers=this.state.drivers||{}},
   emit(){this.subs.forEach(f=>{try{f()}catch(e){console.error(e)}})},
   on(f){this.subs.push(f)},
   async init(){
@@ -702,6 +761,12 @@ const Sync={
     window.addEventListener('storage',e=>{if(e.key===this.key()){this.state=store.get(this.key(),{});this.norm();this.emit()}});
     this.emit();
   },
+  inc(upd){ // { 'drivers/Julian/miles': 1.4 } adds to a shared counter (safe if two phones add at once)
+    for(const p in upd){if(!upd[p])continue;setPath(this.state,p,(getPath(this.state,p)||0)+upd[p])}
+    if(this.mode==='firebase'){const u={};for(const p in upd)if(upd[p])u[p]=this.fb.D.increment(upd[p]);this.fb.D.update(this.fb.root,u).catch(e=>console.error(e))}
+    else store.set(this.key(),this.state);
+    this.emit();
+  },
   set(upd){ // { 'orders/abc/status': 'paid', ... }  null deletes
     for(const p in upd)setPath(this.state,p,upd[p]);
     if(this.mode==='firebase'){this.fb.D.update(this.fb.root,upd).catch(e=>{console.error(e);toast('⚠️ Could not save. Check the internet.')})}
@@ -709,6 +774,9 @@ const Sync={
     this.emit();
   }
 };
+function getPath(o,path){for(const k of path.split('/')){if(o==null)return undefined;o=o[k]}return o}
+const dkey=n=>String(n||'Someone').replace(/[.#$\[\]\/]/g,'_');
+const dpath=(n,k)=>`drivers/${dkey(n)}/${k}`;
 function setPath(o,path,v){const ks=path.split('/');for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}const k=ks[ks.length-1];if(v===null)delete o[k];else o[k]=v}
 const orders=()=>vals(Sync.state.orders);
 const order=id=>Sync.state.orders[id];
@@ -749,7 +817,7 @@ let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 function setText(el,v){if(el._v!==v){el._v=v;el.textContent=v}}
 function setHTML(el,v){if(el._v!==v){el._v=v;el.innerHTML=v}}
-const dirty={nav:true,order:true,track:true,queue:true,pick:true,me:true,ask:true};
+const dirty={nav:true,order:true,track:true,queue:true,pick:true,me:true,ask:true,board:true};
 function markAll(){for(const k in dirty)dirty[k]=true}
 function confetti(es){const set=['🎉','⭐','💵','🎊',...es];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(set);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2.5)+'s';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
 const OV=$('#overlay');
@@ -809,13 +877,13 @@ window.addEventListener('resize',fitDrive);window.addEventListener('orientationc
 if(window.visualViewport)visualViewport.addEventListener('resize',fitDrive);
 
 /* ---------- roles & tabs ---------- */
-const NAVS={customer:[['order','📦','Order'],['track','📍','Track'],['calc','🧮','Calculator'],['me','🧑','Me']],
-            driver:[['queue','📋','Orders'],['drive','🚚','Drive'],['calc','🧮','Calculator'],['me','🧑‍✈️','Me']]};
+const NAVS={customer:[['order','📦','Order'],['track','📍','Track'],['board','🏆','Board'],['calc','🧮','Calc'],['me','🧑','Me']],
+            driver:[['queue','📋','Orders'],['drive','🚚','Drive'],['board','🏆','Board'],['calc','🧮','Calc'],['me','🧑‍✈️','Me']]};
 let tab='order';
 function renderNav(){
   $('#nav').innerHTML=NAVS[ME.role].map(([t,e,l])=>`<button data-tab="${t}" class="${t===tab?'active':''}"><span>${e}</span>${l}${t==='queue'?'<i class="dot hidden" id="qDot"></i>':''}</button>`).join('');
   $$('#nav button').forEach(b=>b.onclick=()=>{sfx.pop();showTab(b.dataset.tab)});
-  const rb=$('#roleBtn');rb.textContent=ME.role==='driver'?'🚚 Driving':'🛒 Ordering';rb.classList.toggle('driver',ME.role==='driver');
+  const rb=$('#roleBtn'),dr=ME.role==='driver';rb.classList.toggle('driver',dr);rb.setAttribute('aria-checked',dr);$('#rsO').classList.toggle('on',!dr);$('#rsD').classList.toggle('on',dr);
 }
 function showTab(t){
   tab=t;S.gas=false;S.brake=false;hornOff();$$('.pedal').forEach(p=>p.classList.remove('on'));
@@ -1187,11 +1255,15 @@ function completeStop(o,pay){
     const pays=ids.map(id=>id===o.id?pay:((order(id)||{}).pay||{total:0,tip:0}));
     lastRunSummary={n:ids.length,stops:n,cash:pays.reduce((a,p)=>a+p.total,0),tips:pays.reduce((a,p)=>a+p.tip,0),v:vehOf(r)}}
   saveMe();Sync.set(upd);if(!stillUnpaid.length)S.atStop=false;sfx.cash();setTimeout(sfx.fanfare,300);checkBadges();
+  const nm=ME.name;const inc={[dpath(nm,'deliveries')]:1,[dpath(nm,'cash')]:pay.total,[dpath(nm,'tips')]:pay.tip||0,[dpath(nm,'change')]:pay.change||0,[dpath(nm,'items')]:itemsOf(o).reduce((a,b)=>a+b.qty,0),[dpath(nm,'veh/'+(r.vehicle||'truck'))]:1};
+  if(done>=n){inc[dpath(nm,'runs')]=1;if(runOrderIds(r).length>=2)inc[dpath(nm,'bigRuns')]=1}
+  Sync.inc(inc);
   return stillUnpaid[0]||null;
 }
 function dropPretend(){
   const r=myRun();if(!r||!S.atStop)return;const st=stopsOf(r)[r.done||0];if(!st||st.kind!=='pretend')return;
   Sync.set({[`runs/${r.id}/done`]:(r.done||0)+1,[`runs/${r.id}/at`]:false});S.atStop=false;sfx.ding();toast(`📦 Dropped off ${st.pkg} at ${st.name}!`);
+  Sync.inc({[dpath(ME.name,'drops')]:1});
 }
 function runSummary(){
   const x=lastRunSummary;if(!x)return;lastRunSummary=null;confetti([x.v.e,'💵']);
@@ -1222,7 +1294,11 @@ function celebrate(o){
    <p>Cash ${money(p.given||0)} · Change ${money(p.change||0)}${p.tip?` · Tip ${money(p.tip)} 💛`:''}</p>
    <p style="margin-top:8px"><b>Give ${esc(o.driver)} stars:</b></p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}">⭐</button>`).join('')}</div>
    <div class="btns"><button id="cRc" class="alt">🧾 Receipt</button><button id="cOk">Yay!</button></div>`);
-  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));Sync.set({[`orders/${o.id}/stars`]:r});sfx.pop()});
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));
+    const old=(order(o.id)||{}).stars||0;if(old===r)return;const dn=(o.pay&&o.pay.driver)||o.driver;
+    Sync.set({[`orders/${o.id}/stars`]:r});
+    const inc={[dpath(dn,'stars')]:r-old,[dpath(dn,'starBins/'+r)]:1};if(old)inc[dpath(dn,'starBins/'+old)]=-1;else inc[dpath(dn,'ratings')]=1;
+    Sync.inc(inc);sfx.pop();say(`${r} star${r===1?'':'s'}!`)});
   s.querySelector('#cRc').onclick=()=>showReceipt(o);s.querySelector('#cOk').onclick=closeSheet;
   say(`Your order is here! Thank you for paying ${o.total} dollars.`);
 }
@@ -1245,7 +1321,8 @@ $$('#cKeys button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;tone(500+KEYS.
 function checkBadges(){BADGES.forEach(b=>{if(!ME.badges.includes(b.id)&&b.t(ME.stats)){ME.badges.push(b.id);saveMe();setTimeout(()=>{toast(`🏅 New badge: ${b.e} ${b.n}!`);sfx.fanfare();say(`New badge! ${b.n}`)},1200)}})}
 function renderMe(){
   setText($('#meName'),ME.name);$('#meFace').textContent=FACES[ME.name]||'🧑‍✈️';setText($('#meId'),ME.lic);
-  const st=ME.stats;setText($('#sDel'),String(st.deliveries));setText($('#sRuns'),String(st.runs));setText($('#sCash'),money(st.cash));setText($('#sTips'),money(st.tips));
+  const d=drv(ME.name);setText($('#sDel'),String(d.deliveries));setText($('#sMiles'),fmtMi(d.miles));setText($('#sStars'),d.ratings?d.avg.toFixed(1)+'⭐':'–');
+  setText($('#sRuns'),String(d.runs));setText($('#sCash'),money(d.cash));setText($('#sTips'),money(d.tips));
   setHTML($('#badges'),BADGES.map(b=>{const got=ME.badges.includes(b.id);return `<div class="bdg ${got?'':'locked'}"><b>${b.e}</b>${got?b.n:b.need}</div>`}).join(''));
   const rc=orders().filter(o=>o.status==='paid'&&o.pay&&(o.customer===ME.name||o.pay.driver===ME.name)).sort((a,b)=>b.pay.paidAt-a.pay.paidAt).slice(0,20);
   setHTML($('#receipts'),rc.length?rc.map(o=>`<div class="hist" data-id="${o.id}" style="padding:6px 0;border-bottom:2px dashed #f0ead9;cursor:pointer"><div class="e">${esc(emojisOf(o,3))}</div><div><div class="t">${vehOf(o).e} #${o.num} · ${money(o.total)}</div>
@@ -1259,6 +1336,54 @@ $('#changeFam').onclick=()=>{const c=(prompt('Family code (use the same one on e
 $('#clearOld').onclick=()=>{const old=orders().filter(o=>o.status==='paid'||o.status==='cancelled');const runs=vals(Sync.state.runs).filter(r=>r.phase==='done'||!r.stops);
   if(!old.length&&!runs.length){toast('Nothing to clear!');return}
   if(confirm(`Clear ${old.length} finished order(s) for the whole family? Receipts will go away.`)){const u={};old.forEach(o=>u['orders/'+o.id]=null);runs.forEach(r=>u['runs/'+r.id]=null);Sync.set(u);toast('Cleared!')}};
+
+/* ---------- BOARD (shared stats for every driver) ---------- */
+function drv(n){const x=Sync.state.drivers[dkey(n)]||{};const bins=x.starBins||{};
+  const o={name:n,miles:x.miles||0,deliveries:x.deliveries||0,runs:x.runs||0,cash:x.cash||0,tips:x.tips||0,change:x.change||0,items:x.items||0,drops:x.drops||0,stops:x.stops||0,bigRuns:x.bigRuns||0,
+    stars:x.stars||0,ratings:x.ratings||0,bins:[1,2,3,4,5].map(i=>Math.max(0,bins[i]||0)),vmiles:x.vmiles||{},veh:x.veh||{}};
+  o.avg=o.ratings?o.stars/o.ratings:0;o.five=o.bins[4];return o}
+const fmtMi=m=>m>=100?Math.round(m).toLocaleString():(Math.round(m*10)/10).toString();
+const SORTS=[['miles','🛣️ Miles',d=>d.miles,d=>fmtMi(d.miles)+' mi'],['deliveries','📦 Deliveries',d=>d.deliveries,d=>String(d.deliveries)],
+  ['stars','⭐ Stars',d=>d.ratings?d.avg+d.ratings/1000:0,d=>d.ratings?d.avg.toFixed(1)+' ⭐':'–'],['cash','💵 Cash',d=>d.cash,d=>money(d.cash)],['tips','💛 Tips',d=>d.tips,d=>money(d.tips)],
+  ['drops','📮 Drop-offs',d=>d.drops,d=>String(d.drops)]];
+let boardSort='miles',boardSel=null;
+function renderBoard(){
+  const all=Object.keys(Sync.state.drivers).map(k=>drv(k));
+  const sum=f=>all.reduce((a,d)=>a+f(d),0);
+  const paid=orders().filter(o=>o.status==='paid');
+  setHTML($('#coNums'),[[fmtMi(sum(d=>d.miles)),'miles driven'],[sum(d=>d.deliveries),'deliveries'],[money(sum(d=>d.cash)),'cash collected'],
+    [sum(d=>d.items),'things delivered'],[sum(d=>d.drops),'pretend drop-offs'],[money(sum(d=>d.tips)),'tips']].map(([b,l])=>`<div><b>${b}</b>${l}</div>`).join(''));
+  setHTML($('#sortRow'),SORTS.map(([k,l])=>`<button data-s="${k}" class="${k===boardSort?'on':''}">${l}</button>`).join(''));
+  $$('#sortRow button').forEach(b=>b.onclick=()=>{boardSort=b.dataset.s;sfx.pop();renderBoard()});
+  const S0=SORTS.find(s=>s[0]===boardSort);const list=all.slice().sort((a,b)=>S0[2](b)-S0[2](a));
+  if(!boardSel||!list.find(d=>d.name===boardSel))boardSel=(list.find(d=>d.name===dkey(ME.name))||list[0]||{}).name;
+  const medal=['🥇','🥈','🥉'];
+  setHTML($('#lboard'),list.length?list.map((d,i)=>`<div class="card lrow ${d.name===boardSel?'sel':''}" data-n="${esc(d.name)}"><div class="rank">${medal[i]||i+1}</div><div class="face">${FACES[d.name]||'🧑‍✈️'}</div>
+    <div class="who"><b>${esc(d.name)}</b><small>${d.deliveries} deliveries · ${fmtMi(d.miles)} mi · ${d.ratings?d.avg.toFixed(1)+'⭐':'no stars yet'}</small></div>
+    <div class="val">${S0[3](d)}<small>${S0[1].replace(/^\S+ /,'')}</small></div></div>`).join(''):'<div class="card" style="text-align:center;color:#8a8273">No deliveries yet! Switch to 🚚 Drive and make the first one.</div>');
+  $$('#lboard .lrow').forEach(r=>r.onclick=()=>{boardSel=r.dataset.n;sfx.pop();renderBoard()});
+  const d=list.find(x=>x.name===boardSel);const D=$('#drvDetail');
+  if(!d){D.classList.add('hidden')}else{D.classList.remove('hidden');
+    const maxBin=Math.max(1,...d.bins);const vm=VKEYS.map(k=>[k,d.vmiles[k]||0]);const maxV=Math.max(1,...vm.map(x=>x[1]));
+    setHTML(D,`<h3>${FACES[d.name]||'🧑‍✈️'} ${esc(d.name)}'s stats</h3>
+      <div style="display:flex;align-items:center;gap:14px;margin:6px 0 4px"><div class="starBig">${d.ratings?d.avg.toFixed(1):'–'}<small> / 5 ⭐</small></div>
+      <div style="font-size:14px;color:#6b6457">${d.stars} stars from ${d.ratings} rating${d.ratings===1?'':'s'}<br>${d.five} perfect 5-star deliveries</div></div>
+      <div class="bars">${[5,4,3,2,1].map(i=>`<div class="bar"><span class="lab">${i} ⭐</span><span class="track"><span class="fill" style="display:block;width:${d.bins[i-1]/maxBin*100}%"></span></span><span class="num">${d.bins[i-1]}</span></div>`).join('')}</div>
+      <h3 style="margin-top:12px">🛣️ Miles by vehicle</h3>
+      <div class="bars">${vm.map(([k,m])=>`<div class="bar"><span class="lab">${VEH[k].e} ${VEH[k].name.replace('Cargo ','').replace('Delivery ','')}</span><span class="track"><span class="fill" style="display:block;width:${m/maxV*100}%;background:${VEH[k].color}"></span></span><span class="num">${fmtMi(m)} mi</span></div>`).join('')}</div>
+      <h3 style="margin-top:12px">📋 Totals</h3>
+      <div class="bigNums" style="color:var(--ink)">${[[d.deliveries,'deliveries'],[d.runs,'runs'],[d.stops,'stops'],[money(d.cash),'cash'],[money(d.tips),'tips'],[money(d.change),'change given']].map(([b,l])=>`<div style="background:#f6f2e7"><b style="color:var(--navy)">${b}</b>${l}</div>`).join('')}</div>`)}
+  // fun facts from the orders still on record
+  const count={};let big=null;paid.forEach(o=>{itemsOf(o).forEach(it=>{const k=it.emoji+' '+it.name;count[k]=(count[k]||0)+it.qty});if(!big||o.total>big.total)big=o});
+  const top=Object.entries(count).sort((a,b)=>b[1]-a[1])[0];
+  const vCount={};all.forEach(d=>VKEYS.forEach(k=>vCount[k]=(vCount[k]||0)+(d.veh[k]||0)));const favV=Object.entries(vCount).sort((a,b)=>b[1]-a[1])[0];
+  const buyers={};paid.forEach(o=>buyers[o.customer]=(buyers[o.customer]||0)+1);const topBuyer=Object.entries(buyers).sort((a,b)=>b[1]-a[1])[0];
+  const farthest=all.slice().sort((a,b)=>b.miles-a.miles)[0];
+  const facts=[top&&`Most-ordered thing: <b>${esc(top[0])}</b> (${top[1]})`,big&&`Biggest order: <b>${money(big.total)}</b> for ${esc(big.customer)}`,
+    favV&&favV[1]&&`Favourite way to deliver: <b>${VEH[favV[0]].e} ${VEH[favV[0]].name}</b>`,topBuyer&&`Best customer: <b>${esc(topBuyer[0])}</b> with ${topBuyer[1]} orders`,
+    farthest&&farthest.miles&&`Farthest traveller: <b>${esc(farthest.name)}</b> — ${fmtMi(farthest.miles)} miles, ${farthest.miles>24901?'more than once around the Earth! 🌍':farthest.miles>2800?'farther than across the USA! 🇺🇸':'and counting 🚚'}`].filter(Boolean);
+  setHTML($('#funFacts'),facts.length?facts.map(f=>`<li>${f}</li>`).join(''):'<li>Make some deliveries to see fun facts!</li>');
+}
 
 /* ---------- notices (what changed since last look) ---------- */
 let seenQ=new Set(),seenStatus={},seenMsgs=new Set(),seenAway={},seenTxn={},celebrated=new Set(store.get('vds-celebrated',[]));
@@ -1372,6 +1497,8 @@ function step(dt,now){
       const upd={[`runs/${r.id}/pos`]:S.pos,[`runs/${r.id}/spd`]:0,[`runs/${r.id}/at`]:true};
       if(st&&st.kind==='order')vals(st.ids).forEach(id=>upd[`orders/${id}/status`]='atdoor');
       Sync.set(upd);S.lastWPos=S.pos;S.lastWSpd=0;sfx.ding();
+      const legMi=(measuredFor(r)[done]||{total:0}).total;const vk=r.vehicle||'truck';
+      Sync.inc({[dpath(ME.name,'miles')]:legMi,[dpath(ME.name,'vmiles/'+vk)]:legMi,[dpath(ME.name,'stops')]:1});
       if(st)say(st.kind==='order'?`You're home! Deliver to ${st.name}.`:`Stop! Drop off ${st.pkg} at ${st.name}.`)}
   }
   if(driving&&now-S.lastW>400&&(Math.abs(S.pos-S.lastWPos)>0.003||Math.abs(Math.round(S.speed)-S.lastWSpd)>=1)){
@@ -1444,6 +1571,7 @@ function loop(now){
     if(tab==='track'){if(dirty.track){dirty.track=false;renderTrack()}liveTrack(dt)}
     if(tab==='queue'&&dirty.queue){dirty.queue=false;renderQueue()}
     if(tab==='me'&&dirty.me){dirty.me=false;renderMe()}
+    if(tab==='board'&&dirty.board){dirty.board=false;renderBoard()}
     if(dirty.nav){dirty.nav=false;const d=$('#qDot');if(d){const n=queued().length;d.textContent=n;d.classList.toggle('hidden',!n)}}
   }catch(e){console.error(e)}
   requestAnimationFrame(loop);
