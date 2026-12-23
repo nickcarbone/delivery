@@ -156,7 +156,11 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .mk.home{font-size:14px}
 .mk.hub{background:var(--navy);color:#fff;font-size:17px;width:32px;height:32px;border-radius:10px}
 .vmk{font-size:34px;line-height:1;width:40px;height:40px;display:grid;place-items:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.vmk{position:relative}
 .vmk span{display:inline-block;transition:transform .3s}
+.vmk .left{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--yellow);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:1px 7px;font:700 12px/1.25 Fredoka,sans-serif;white-space:nowrap}
+.vmk .left.under{bottom:auto;top:100%}
+.vmk .left:empty{display:none}
 .leaflet-tooltip{font-family:Fredoka,sans-serif;font-weight:600}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}
 .bub{max-width:88%;padding:9px 13px;border-radius:18px;font-size:17px}
@@ -966,7 +970,7 @@ class MapView{
     const d=m.latLngToContainerPoint(mid).subtract(size.divideBy(2));if(Math.abs(d.x)>=2||Math.abs(d.y)>=2)m.panBy([Math.round(d.x),Math.round(d.y)],{animate:false})}
   show(r,mineIdx){if(!this.ready())return;const sig=r?`${r.id}|${vals(r.geo).length}|${mineIdx}`:'home';if(sig!==this.sig){this.sig=sig;this.build(r,mineIdx)}}
   build(r,mineIdx){
-    this.g.clearLayers();this.stopMk=[];this.vm=null;this.M=null;this.lastDone=-1;this._lastDrawn=-9;this.leg=-1;this.nextLbl=-1;
+    this.g.clearLayers();this.stopMk=[];this.vm=null;this.M=null;this.lastDone=-1;this._lastDrawn=-9;this.leg=-1;this.nextLbl=-1;this.mine=mineIdx;
     if(!r){L.marker(HOME,{icon:divIcon('<div class="mk me">⭐</div>',34)}).bindTooltip('Home',{permanent:true,direction:'top',offset:[0,-16]}).addTo(this.g);this.fit=null;this.m.setView(HOME,14);return}
     const v=vehOf(r);this.M=measure(legsFor(r));const all=[].concat(...this.M.map(l=>l.pts));
     L.polyline(all,{color:v.color,weight:6,opacity:.5,dashArray:r.vehicle==='plane'?'2 10':r.vehicle==='train'?'12 6':null}).addTo(this.g);
@@ -975,7 +979,7 @@ class MapView{
     stopsOf(r).forEach((s,i)=>{const me=i===mineIdx,ord=s.kind==='order';
       const mk=L.marker([s.lat,s.lng],{icon:divIcon(`<div class="mk ${me?'me':ord?'home':''}">${me?'⭐':ord?'🏠':i+1}</div>`,me?34:26),zIndexOffset:me?500:0}).addTo(this.g);
       mk.bindTooltip(me?'You!':ord?`Home · ${s.name}`:s.name,{permanent:me,direction:'top',offset:[0,-16]});this.stopMk.push(mk)});
-    this.vm=L.marker([r.hub.lat,r.hub.lng],{icon:divIcon(`<div class="vmk"><span>${v.e}</span></div>`,40),zIndexOffset:1000}).addTo(this.g);
+    this.vm=L.marker([r.hub.lat,r.hub.lng],{icon:divIcon(`<div class="vmk"><span>${v.e}</span><b class="left"></b></div>`,40),zIndexOffset:1000}).addTo(this.g);
     this.fit=L.latLngBounds(all);this.m.fitBounds(this.fit,{padding:this.pad()});this.disp=r.phase==='driving'?(r.pos||0):0;
   }
   frame(r,dt,pos){
@@ -990,6 +994,8 @@ class MapView{
     }
     if(this.mini&&followOn)this.track(p);
     if(Math.abs(this.disp-this._lastDrawn)>0.003){this._lastDrawn=this.disp;this.doneLine.setLatLngs(traveled(this.M,this.disp))}
+    const tag=!this.mini&&el&&el.querySelector('.left'); // stops left, riding on the vehicle (ordering map only)
+    if(tag){const n=this.mine-(r.done||0);setText(tag,n>0?`${n} stop${n===1?'':'s'}`:r.at?'Here!':'You\'re next!');tag.classList.toggle('under',n<=0)}
     const d=r.done||0;if(d!==this.lastDone){this.lastDone=d;this.stopMk.forEach((mk,i)=>{const e=mk.getElement();const div=e&&e.firstElementChild;if(div&&i<d&&!div.classList.contains('me')){div.classList.add('done');div.textContent='✓'}})}
     if(this.mini&&d!==this.nextLbl){const S0=stopsOf(r),old=this.stopMk[this.nextLbl],mk=this.stopMk[d];this.nextLbl=d; // name the next stop on the map
       if(old){old.unbindTooltip();old.bindTooltip(S0[this.stopMk.indexOf(old)].name)}
