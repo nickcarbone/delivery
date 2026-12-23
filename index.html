@@ -198,17 +198,21 @@ h3{margin:0 0 8px;color:var(--navy);font-size:19px}
 .cab{background:#23252f;border-radius:22px;padding:7px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:6px;height:var(--cabH,600px)}
 body.driveMode{overflow:hidden}
 body.driveMode main{padding:8px 8px 0}
-.dmapWrap{position:absolute;top:8px;right:8px;width:104px;height:104px;border-radius:12px;overflow:hidden;border:3px solid #0d0d12;z-index:4;background:#dfe9d8;transition:all .25s}
-.dmapWrap.big{top:0;right:0;width:100%;height:100%;border-radius:0;border:0;z-index:5}
+.view{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.dmapWrap{position:relative;flex:1.35 1 0;min-height:0;border-radius:14px;overflow:hidden;border:4px solid #0d0d12;background:#dfe9d8}
 .dmapWrap .lmap{height:100%;width:100%;border-radius:0}
-.dmapWrap:not(.big) .leaflet-control-attribution{font-size:6px;line-height:1.1;max-width:100%}
-.mapToggle{position:absolute;right:4px;bottom:4px;z-index:1000;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.dmapWrap.big .mapToggle{width:auto;height:auto;padding:8px 12px;top:8px;right:8px;bottom:auto;font-size:15px}
-.windshield{position:relative;flex:1 1 auto;min-height:120px;border-radius:30px 30px 10px 10px;overflow:hidden;border:5px solid #0d0d12}
+.dmapWrap .leaflet-control-attribution{font-size:8px;line-height:1.2}
+.view[data-mode=road] .dmapWrap,.view[data-mode=map] .windshield{display:none}
+.viewPill{position:absolute;top:6px;right:6px;z-index:5;display:flex;gap:2px;background:rgba(13,13,18,.82);border-radius:12px;padding:3px}
+.viewPill button{background:none;color:#cfd6f5;border-radius:9px;width:38px;padding:3px 0 2px;font-size:17px;line-height:1.05;font-weight:600}
+.viewPill button small{display:block;font-size:9.5px}
+.viewPill button.on{background:var(--yellow);color:var(--navy)}
+.view[data-mode=map] .navStrip{padding-right:136px;min-height:52px}
+.view[data-mode=map] .hint{top:76px;left:12px}
+.mapFollow{position:absolute;left:6px;bottom:6px;z-index:1000;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:8px 11px;border-radius:11px;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.windshield{position:relative;flex:1 1 0;min-height:0;border-radius:30px 30px 10px 10px;overflow:hidden;border:5px solid #0d0d12}
 .v-plane{border-radius:50% 50% 20px 20px/40% 40% 20px 20px}
 .v-boat{border-radius:16px 16px 10px 10px}
-.v-plane .hint{top:16%;left:50%;transform:translateX(-50%);max-width:78%;text-align:center}
-.v-plane .dmapWrap{top:16%;right:7%}
 .sky{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#5fbcff,#c4ebff)}
 .sun{position:absolute;right:12%;top:8%;font-size:24px}
 .ground{position:absolute;left:0;right:0;top:42%;bottom:0;background:linear-gradient(#86d264,#4c9a35)}
@@ -234,11 +238,13 @@ body.driveMode main{padding:8px 8px 0}
 .wiper.l{left:5%}.wiper.r{left:51%}
 .wipe .wiper{animation:wipe 1.1s ease-in-out infinite}
 @keyframes wipe{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-168deg)}}
-.hint{position:absolute;top:8px;left:8px;background:rgba(20,35,94,.92);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:12px;max-width:calc(100% - 124px);z-index:3}
+.hint{position:absolute;top:8px;left:8px;background:rgba(20,35,94,.92);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:12px;max-width:calc(100% - 140px);z-index:4}
 .hint:empty{display:none}
-.deliverWrap{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);z-index:4}
+.deliverWrap{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none}
+.deliverWrap button{pointer-events:auto;max-width:94%}
+.view[data-mode=both] .deliverWrap{bottom:auto;height:42%;padding-top:34px}
 #deliverBtn{font-size:24px;font-weight:700;background:var(--yellow);color:var(--navy);padding:12px 22px;border-radius:18px;box-shadow:0 6px 0 var(--orange);animation:pulse 1s infinite}
-.navStrip{position:absolute;left:6px;right:6px;bottom:6px;z-index:3;background:rgba(11,23,36,.9);color:#7fffd4;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.35;border-radius:10px;padding:5px 9px;border:2px solid #000}
+.navStrip{flex:none;background:#0b1724;color:#7fffd4;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.35;border-radius:10px;padding:5px 9px;border:2px solid #000}
 .navStrip b{color:var(--yellow)}
 .askBanner{position:absolute;left:6px;right:6px;bottom:6px;z-index:6;background:var(--yellow);color:var(--navy);border-radius:14px;padding:8px;font-weight:700;font-size:15px;text-align:center;animation:pop .3s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .askBanner .rep{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -280,6 +286,23 @@ body.driveMode main{padding:8px 8px 0}
 .pedal.brake{background-color:#8a231d}
 .pedal.gas{background-color:#1d7445}
 .pedal.on{transform:scale(.95) translateY(3px);filter:brightness(1.35)}
+
+/* lights on = night time */
+.night .sky,.night .v-plane .sky{background:radial-gradient(circle at 18% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 42% 14%,#fff 0 1.4px,transparent 2.4px),radial-gradient(circle at 63% 42%,#fff 0 1px,transparent 2px),radial-gradient(circle at 30% 62%,#fff 0 1px,transparent 2px),radial-gradient(circle at 90% 60%,#fff 0 1.2px,transparent 2.2px),linear-gradient(#070c26,#2a3a78)}
+.night .ground,.night .road,.night .tree{filter:brightness(.5)}
+.night .dmapWrap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88)}
+.night .dmapWrap .lmap{background:#1d2430}
+
+/* route picker */
+.routeBtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:9px 12px;margin-top:8px}
+.routeBtn:active{transform:scale(.97)}
+.routeBtn .e{font-size:38px;line-height:1.1}
+.routeBtn b{display:block;font-size:19px;color:var(--navy);line-height:1.15}
+.routeBtn small{font-size:13px;color:#6b6457;line-height:1.3;display:block}
+.routeBtn.dice{background:#fff1e3;border-color:var(--orange)}
+.cashPile{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.bigBtn+.btns{margin-top:14px}
+.cashPile .bill{width:84px;height:44px;font-size:19px;display:grid;place-items:center}
 
 /* money */
 .payHead{font-size:15px;color:#6b6457}
@@ -477,8 +500,9 @@ body.driveMode main{padding:8px 8px 0}
   <section id="tab-drive" class="tab">
     <div id="pickPanel" class="pickPanel hidden"></div>
     <div class="cab" id="cab">
+      <div class="view" id="view" data-mode="road">
       <div class="windshield v-truck" id="ws">
-        <div class="sky"><div class="sun">☀️</div></div>
+        <div class="sky"><div class="sun" id="sun">☀️</div></div>
         <div class="ground"></div>
         <div class="scene" id="scene">
           <div class="road"><svg class="rails" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="49.3" y1="0" x2="33" y2="100" stroke="#ddd" stroke-width="1.2"/><line x1="50.7" y1="0" x2="67" y2="100" stroke="#ddd" stroke-width="1.2"/></svg><div class="dashes" id="dashes"></div></div>
@@ -488,9 +512,11 @@ body.driveMode main{padding:8px 8px 0}
         </div>
         <div class="beams hidden" id="beams"></div>
         <div id="wipers"><div class="wiper l"></div><div class="wiper r"></div></div>
-        <div class="hint" id="hint"></div>
-        <div id="dmapWrap" class="dmapWrap hidden"><div id="dmap" class="lmap"></div><button id="mapToggle" class="mapToggle" aria-label="Bigger map">⤢</button></div>
+      </div>
         <div class="navStrip" id="navScreen"></div>
+        <div id="dmapWrap" class="dmapWrap"><div id="dmap" class="lmap"></div><button id="mapFollow" class="mapFollow"></button></div>
+        <div id="viewPill" class="viewPill hidden"><button data-m="road">🛣️<small>Road</small></button><button data-m="both">👀<small>Both</small></button><button data-m="map">🗺️<small>Map</small></button></div>
+        <div class="hint" id="hint"></div>
         <div id="freeVeh" class="freeVeh hidden"></div>
         <div id="askBanner" class="askBanner hidden"></div>
         <div class="deliverWrap hidden" id="deliverWrap"><button id="deliverBtn">📦 DELIVER!</button></div>
@@ -656,28 +682,115 @@ const feeFor=(veh,spd)=>VEH[veh].fee+SPEEDS[spd].extra;
 
 /* ---------- the map: real places, pretend route ---------- */
 const HOME=[38.8051,-77.0431];          // Old Town Alexandria (Market Square) — the pretend "home" for every order
-const PLACES={
-  truck:{hub:{name:'Valvonestone Warehouse',lat:38.8009,lng:-77.0716},mode:'town',list:[['Del Ray',38.8270,-77.0590],['Braddock Road',38.8143,-77.0537],['King Street',38.8063,-77.0608],['Carlyle',38.8015,-77.0660],['Rosemont',38.8120,-77.0670],['Parker-Gray',38.8150,-77.0480],['Old Town North',38.8180,-77.0420],['Potomac Yard',38.8330,-77.0480],['Seminary Hill',38.8200,-77.0950],['Beverley Hills',38.8250,-77.0800],['Taylor Run',38.8080,-77.0800],['Arlandria',38.8380,-77.0620]]},
-  train:{hub:{name:'Valvonestone Rail Yard (Fredericksburg)',lat:38.2983,lng:-77.4568},mode:'line',list:[['Brooke station',38.3870,-77.3760],['Quantico station',38.5225,-77.2932],['Rippon station',38.6130,-77.2650],['Woodbridge station',38.6587,-77.2484],['Lorton station',38.7083,-77.2210],['Franconia–Springfield station',38.7656,-77.1681],['Alexandria Union Station',38.8064,-77.0618]]},
-  plane:{hub:{name:'Valvonestone Air Hub (Louisville)',lat:38.1744,lng:-85.7360},mode:'line',list:[['Lexington airport',38.0365,-84.6059],['Charleston airport',38.3731,-81.5932],['Roanoke airport',37.3255,-79.9754],['Richmond airport',37.5052,-77.3197],['Dulles airport',38.9531,-77.4565],['BWI airport',39.1754,-76.6683]]},
-  boat:{hub:{name:'Valvonestone Port (Quantico)',lat:38.5205,lng:-77.2850},mode:'line',list:[['Leesylvania',38.5890,-77.2420],['Occoquan Bay',38.6420,-77.2060],['Gunston Cove',38.6700,-77.1300],['Fort Belvoir',38.6930,-77.1250],['Mount Vernon',38.7080,-77.0820],['National Harbor',38.7850,-77.0200],['Old Town Waterfront',38.8050,-77.0385]]}
+const HUBWORD={truck:'Valvonestone Warehouse',train:'Valvonestone Rail Yard',plane:'Valvonestone Air Hub',boat:'Valvonestone Port'};
+// Train tracks: Amtrak GTFS shapes (by way of Night Owl). Airports: OurAirports. Boat paths stay in the water.
+const RT={ // id, emoji, name, train name, stops (first = where the run starts), track between stops (packed)
+ truck:[
+  ["alx","🏘️","Alexandria","",[["Valvonestone Warehouse",38.8009,-77.0716],["Del Ray",38.827,-77.059],["Braddock Road",38.8143,-77.0537],["King Street",38.8063,-77.0608],["Carlyle",38.8015,-77.066],["Rosemont",38.812,-77.067],["Parker-Gray",38.815,-77.048],["Old Town North",38.818,-77.042],["Potomac Yard",38.833,-77.048],["Seminary Hill",38.82,-77.095],["Beverley Hills",38.825,-77.08],["Taylor Run",38.808,-77.08],["Arlandria",38.838,-77.062]],"town"],
+  ["dc","🏛️","Washington, DC","",[["Ivy City",38.9135,-76.985],["Capitol Hill",38.886,-76.996],["Union Station",38.8965,-77.006],["Air and Space Museum",38.8872,-77.0199],["The White House",38.899,-77.0365],["Lincoln Memorial",38.8905,-77.049],["National Zoo",38.929,-77.055],["Dupont Circle",38.9097,-77.0434],["Georgetown",38.905,-77.0627],["Nationals Park",38.8745,-77.0074],["The Wharf",38.879,-77.0245]],"town"],
+  ["arl","🌉","Arlington","",[["Ballston",38.882,-77.1115],["Clarendon",38.8868,-77.0953],["Rosslyn",38.896,-77.0715],["Pentagon City",38.8629,-77.0596],["Crystal City",38.8577,-77.051],["Shirlington",38.841,-77.088],["Columbia Pike",38.8624,-77.087],["Reagan Airport",38.8521,-77.044],["Air Force Memorial",38.8687,-77.0667]],"town"],
+  ["mtv","🐴","Mount Vernon","",[["Lorton",38.7043,-77.228],["Springfield",38.779,-77.187],["Kingstowne",38.765,-77.139],["Mount Vernon",38.7107,-77.0863],["Fort Hunt",38.718,-77.052],["Groveton",38.768,-77.085],["Huntington",38.7947,-77.0752],["Belle Haven",38.777,-77.058]],"town"],
+  ["md","🎡","Maryland","",[["College Park",38.9807,-76.9369],["Hyattsville",38.956,-76.9455],["Landover",38.934,-76.89],["Suitland",38.8487,-76.9239],["Oxon Hill",38.803,-76.989],["National Harbor",38.784,-77.0165]],"line"],
+  ["iad","🚀","the space shuttle museum","",[["Dulles",38.953,-77.448],["the space shuttle museum",38.9109,-77.4441],["Reston",38.9586,-77.357],["Vienna",38.9012,-77.2653],["Tysons",38.9187,-77.2311],["Falls Church",38.8823,-77.1711],["Annandale",38.8304,-77.1964]],"line"],
+  ["oc","🏖️","the beach","",[["Ocean City",38.3365,-75.0849],["Salisbury",38.3607,-75.5994],["Cambridge",38.5632,-76.0788],["Easton",38.7743,-76.0763],["Annapolis",38.9784,-76.4922],["Bowie",38.9427,-76.7302]],"line"],
+  ["mts","⛰️","the mountains","",[["Luray",38.6654,-78.4594],["Front Royal",38.9182,-78.1944],["Marshall",38.865,-77.858],["Gainesville",38.7957,-77.6139],["Manassas",38.7509,-77.4753],["Fairfax",38.8462,-77.3064]],"line"],
+  ["her","🍫","Hershey, Pennsylvania","",[["Hershey",40.2859,-76.6502],["Harrisburg",40.264,-76.884],["York",39.9626,-76.7277],["Baltimore",39.2904,-76.6122],["Columbia",39.2037,-76.861],["Silver Spring",38.994,-77.027]],"line"]
+ ],
+ train:[
+  ["vre","🚉","Fredericksburg","Virginia commuter tracks",[["Fredericksburg",38.298,-77.456],["Brooke",38.387,-77.382],["Quantico",38.522,-77.294],["Rippon",38.613,-77.254],["Woodbridge",38.659,-77.248],["Lorton",38.709,-77.219],["Franconia-Springfield",38.766,-77.168],["Alexandria",38.807,-77.062]],["sxiA~gvCMQg@Dc@EGKI{@u@]O[","e~iAjcvCEO[Q[Gy@_Ao@OYKo@M[[","sfjAz}uCOOe@SUYi@DWMg@I","iljAj{uCiAEQE","eojA~zuCa@e@aAS","irjAdyuCWWSc@]Ka@SEI","{ujA~uuCMSg@IGKGy@M]DeACK"]],
+  ["nyc","🗽","New York City","Northeast Regional",[["New York Penn Station",40.751,-73.994],["Newark",40.734,-74.164],["Trenton",40.218,-74.754],["Philadelphia",39.956,-75.183],["Wilmington",39.737,-75.551],["Baltimore",39.308,-76.615],["New Carrollton",38.948,-76.872],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["}qnArooCk@lB`@jAR~@F`ANV","{pnAfzoCf@h@hBbAjBpBnAjBTZTLXlA`AlB`A`AvChBxErG|BhD","spmAb_qC^h@NJfA^`AhA^ZTh@LfBb@x@Zz@NNhAhCNx@HPGlAb@vA\\h@DCDSLID@","g`mA|yqCJBLf@v@pADXLRb@rAR^`@TFJrAvD`@^Tb@z@l@Jp@Xr@?L","qrlA|prCCRb@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@bCd@j@b@nAh@XvA|AhBpFfA|@Xj@b@tB@v@d@d@Rx@Bt@UvB","wwkAlstCELNZ@ZPDR`@v@f@hBL`@Il@HjAA`ANRLZ`@h@Tv@n@NTtA~Cd@b@","gakAncuCv@hAFZCjBLl@ZH","a~jAxkuCT@BLCRBNf@`@`@BTEV?ZRDH"]],
+  ["bos","🦞","Boston","Northeast Regional",[["Boston",42.352,-71.055],["Providence",41.83,-71.413],["New Haven",41.298,-72.926],["New York Penn Station",40.751,-73.994],["Trenton",40.218,-74.754],["Philadelphia",39.956,-75.183],["Baltimore",39.308,-76.615],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["_vqA|wiCJFC`@\\`@jAn@jAN~Bz@hAAnAhAxAJn@VrGbEFNXfCPDNV`Ad@VG","kupAhnjCTr@ZDd@i@vD`A~@MvHbDpBrDD\\Ij@b@bBd@\\t@`BHrBd@ZFh@l@dAMf@Hp@Yj@t@fAoA~CF\\p@NA|@d@z@Mp@h@fAT~Ae@~Cd@xADtBXdAYtCLxC`@fDStA?jBOh@?p@mAVXbATN","ctoAzlmCnCvEDl@f@xBb@v@?jAZFJnAh@v@Dl@\\p@NnCd@rAf@^DrAL^Aj@\\Td@~@^xC^v@^Zl@~AvAfBtBvAt@vBzAxAt@i@RFRjAAv@Of@","}qnArooCk@lB`@jAh@xCh@h@hBbAjBpBnAjBj@h@XlA`AlB`A`AvChBvI|L","spmAb_qC^h@NJfA^`AhAd@`@Nb@LfBb@x@Zz@NNhAhCNx@HPGlAb@vA\\h@DCDSLID@","g`mA|yqCJBLf@v@pAjA`Dh@`@rAvDtBtBb@`BC`@b@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@dCd@h@b@nAh@XvA|AhBpFdAz@Vd@f@|B@v@d@d@Rx@Bt@UvB","wwkAlstCELNZ@ZPDR`@t@f@jBL`@Il@HnAAjAV`@f@j@V`A~@xAbDh@h@r@bAFZCjBLl@ZH","a~jAxkuCT@DJETBPf@^`@DRGX?`@\\"]],
+  ["mia","🌴","Miami","Silver Meteor",[["Miami",25.849,-80.257],["West Palm Beach",26.713,-80.062],["Orlando",28.526,-81.382],["Jacksonville",30.366,-81.724],["Savannah",32.083,-81.149],["Charleston",32.876,-79.998],["Florence",34.2,-79.757],["Rocky Mount",35.938,-77.797],["Richmond",37.618,-77.496],["Fredericksburg",38.298,-77.456],["Alexandria",38.807,-77.062]],["qnq@`w{C_BB_@_AgByBiJFiA_@yGcA}A?_A{@_C@aBc@yICSO[A","qds@zj{CkAFg^zm@CpB_MzZY~EwALaAjBkB\\{JdGaDTaFlDe@hAeAl@y@_Au@mEN}@gHwCWw@NyBiA}BqCy@wDKaC\\","{uv@j}}Cy@AOOc@C_@e@o@^g@UiBM{By@w@w@m@Ao@`Aw@A_@ZmEKq@^}A\\oDE}CdEyHdBwC`B}@T{AhCsCzAKESaAWOu@A_@`@cAHiAg@oDo@qHdC[@mCrCe@@_@ReAg@s@oAu@?aB]c@Jc@d@o@?{@mAeArA","{hz@vr~CmFpCwDtAcHlEeBfBqDj@cHRiReCqPoCaDkDkQka@yC_Eq@WMH","et}@xn}CuDnAm@CiCmDmA_AmPmGiFcEgAsOq@cELsG]yGm@iDsByB]cBSB","we_Azf{CeDxAuKo@uDqAug@sMkQd@CK","oxaAxwzCQeMgMyIyM{HiOgLy@kAkBs@cB{AoF{I}LsJaB}FaBoBsIcXeOmG","ceeAh}vCmCs@qE_CcAIqAwAkEeBiA[kAl@kBUqAaBeDs@iEt@kA[mDcCmAOs@k@gEyAwABeBQuIp@{@ZoAw@oAG{BfBqDGcBrAc@Hy@Mc@c@qAn@","cnhAnjvCu@TiBMsGwA{AF_ARICMMKYg@MIIGa@Hg@Au@EMKE_@Be@LkAJg@Ac@HaBjAkAlAU?WMMSOGKAg@Lc@QIBY`@YLa@@GI","sxiA~gvCMQg@Dc@EGKI{@u@]KQIY[Q[Gy@_Ao@OYKo@Mk@k@e@SUYi@DWMc@I}AIc@g@gASe@{@]Ka@SS]g@IGKGy@M]DeACK"]],
+  ["nol","🎷","New Orleans","Crescent",[["New Orleans",29.946,-90.079],["Meridian",32.363,-88.696],["Birmingham",33.512,-86.807],["Atlanta",33.799,-84.392],["Charlotte",35.241,-80.822],["Greensboro",36.069,-79.787],["Lynchburg",37.406,-79.157],["Charlottesville",38.033,-78.492],["Manassas",38.75,-77.473],["Alexandria",38.807,-77.062]],["sny@||nDk@x@g@JBiCqA@q@eCiAaBwJeH_KmDuK{BcA}@oD_AwAgAkGwBw@u@qDYqD{@Sa@eC]m@oA}BwBmAI_Cd@aCQyJqHw@OsCiEyDiA_AeAEi@eI}AgBu@_BcAw@yAqCCyBeASiA","ue~@nflDy@mAMgB_@_AQgHNSA[}@_Cq@][y@wDuEcBe@m@@oAuAQ{@yAcB{DkIM]@mA_@gB_@{@uBiCsAs@kAkAe@Sm@@g@g@qEc@_@QGkBf@uACiAd@i@PsD[iAKeB]mAg@qA{AwB_E{D{C{BmA{AoAoC","om`AlphDeBqHZeCMW\\yAaAgB?u@a@y@N{BSq@TgAM_Ck@sAQ{FZ_Cg@uCu@}@Hu@Uq@X_@v@EBoAoBsETmAVADuAmAgAw@qCYKIsEW{@R}@Uy@`@k@Gk@r@qB{A}Gf@s@UmAX{BSyBN{AcAqDs@m@GgA{@mBBoAc@}@hBeEDe@[o@","m_aAnycDsC{B_C_FqFqHcBmAsCeEyFcG_By@s@yAS{B_FsFiB_Em@mGkBaFy@iA@oCq@{D@yAw@u@D{@d@o@EeB_BwBi@C[_BmBwCLuCs@_CDuBMa@k@KeAsCKiCc@qAAwCo@mA\\y@e@eFXm@}@yBUiBu@}@DoCuB}CCu@sBcGe@]uCwFeBuAI{Bp@qA_@wCvAsBSg@j@wJe@oA","qycAjz|Cu@{CoAs@Mm@C{As@}AYUiAE{@b@}Bj@u@]s@B}@eASg@uA{@u@}@mAqC_A{@?}@Oe@}@kAwAw@a@w@g@cBM_Au@uA[wB_CkB]}Ai@k@_@aA{AmAc@iD","imeAtyzCgBQ]a@i@Ok@q@u@Ko@y@YEq@oAmAIe@VqAL_@U{BsEo@m@I}@yBcAq@E]iCq@k@aBPi@IeAr@o@CwB\\_AI]NiAOmDcBiDHqAcAM_@c@a@oAReD_@yCeD_Bm@_Ao@]B","{`hAhryCcAPwAc@cAcAe@eAsA}@o@eBkCaCKq@sC{EyAqAsDaB{@eBw@m@u@eAaAo@u@cD","ahiAvhxCo@m@_@KcAgAs@}@k@{Ac@[DgByB}EU{Bm@EaCiBuEyBeACqBkJiAmAwDsGe@_@aC_FO_A","{tjA`ivCE[[g@YMJa@Io@GQ@S_@m@Eo@Do@Am@HYCu@FSAo@I]Ha@[sBB{ACK"]],
+  ["chi","🏙️","Chicago","Floridian",[["Chicago",41.879,-87.639],["South Bend",41.678,-86.288],["Toledo",41.638,-83.541],["Cleveland",41.505,-81.696],["Pittsburgh",40.445,-79.993],["Cumberland",39.651,-78.759],["Harpers Ferry",39.325,-77.732],["Rockville",39.084,-77.146],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["mxpAldjD~DGdHmLz@_DBsD_@wCA_Br@aKK}BNaAAo@[}CiE}J?}@|@_M","{kpA~ogDh@eCKiHMmCU_A~@}@dByChG_Qd@_SLaAVsTgLapA@gA","kipAhdbDtCoF@gCrAyK@kIb@yGfAmAd@eATiEtAyDFq@`@uAU{BmA{Cn@oGx@oFMqA?oKMYoDuCeAgD","aapA~p~CSy@R[j@s@hAAlBmDlAg@lAQrB}ApC{FfAwD^M`AgAnFwBlB}AFkACgEIg@FqA~AaCV_Ao@gCB{BPy@Zg@f@YP_@UeFWi@WsAFMvAODgCr@JzA[tAaADg@`@c@xAe@|A@bBwAfA_Fj@_Ab@[`@kA","y~mApf{C_@iA^Qf@Jn@W?U]]Ai@jAiBb@GVbAfAkAQg@Hi@LEV^FKIWTYJDDb@`@Or@b@RqAh@H\\YPj@F]`@M@Wd@EZBZZd@g@Lu@X\\f@u@QWn@{ASo@Lc@\\DJQr@?d@SPc@I]BgATa@XS`@?R_@T`@J[b@JR\\b@aAPAQ_@Ao@d@mAN?@S\\WDw@c@g@GkBQGWs@g@LUIAg@UEYk@I}@Tq@j@]Ae@Tw@Za@RLP]LB^k@Go@L?Za@{@qAM?AUZ_@XoAAo@Q@C_@o@y@h@yAWQD[V_@xAFf@P`AlAr@\\TGZLh@}@","emlAlyxCd@HP{@NCb@Rh@OVOb@gAVgA?qB`@cAMoANeBi@k@E]q@QW[I_@YFSMIi@a@H?o@YBj@mDk@]e@y@[NE{@]W@sAPmAz@kBjByANu@fAC`Be@x@Ff@KHiAPc@h@E^_@|@IXm@GwAv@oATsA","yxkAfyvC@UC[BYKY?OTg@Je@J{@?WIk@BMJMTBRSNGBUT]L{@Ti@h@u@Dy@XiAB]P[Vy@Bi@Nm@TUZiALk@Bg@t@m@x@Y","wikArtuC`BqBPe@V]PK^m@z@g@n@SRAv@R","a~jAxkuCT@DJETBPh@^^DRGV?\\RDH"]],
+  ["car","🐦","Chicago over the mountains","Cardinal",[["Chicago",41.879,-87.639],["Indianapolis",39.763,-86.161],["Cincinnati",39.11,-84.54],["Huntington",38.416,-82.44],["Charleston, West Virginia",38.346,-81.639],["White Sulphur Springs",37.786,-80.304],["Staunton",38.147,-79.072],["Charlottesville",38.031,-78.492],["Manassas",38.75,-77.473],["Alexandria",38.807,-77.062]],["mxpAldjD|F@xBMZi@fDA~AwD~AC~AiB~Dc@`DeAlSyND}BbDsLzOUrC}@v@v@|CdAx@dAdADxAm@|NYvHaUdAgGtAgEpCi@q@iG","etlA`hgDGmC`B}LtE_Yc@gH_AcEj@gFcAoCJY^?ROAWYa@@WXi@RGJm@jBkDzBoCb@[`@FPK`AaD`@o@LuAVq@bA[zB}Ch@Sr@RdAAfB|A^z@nAE","kkkAvbdDlAcAkA}@Aq@|Bs@^gCf@eAzFyCnBOp@g@dAuFW}Gf@cAHuA|AiA`@sA~AiAf@gEmBwAa@uDt@sBp@aFtAcANs@y@cBVeDeF_HH}Aa@eCTg@tABjEmAx@sBf@oD`Am@|@qB|Bc@VmAm@oF","_`jAn_`DOuALc@E}@Kg@E_@BS^WBk@Qk@CUKO_@mACY@KXWDs@Vo@Fi@C_@GWYe@WeC@oCGWAe@R[f@Fr@_@b@kC^g@J[Iw@Sm@?QRw@PW","s{iAlm~CdAiCtBDlBgC@o@k@oA`@o@OeAd@YRq@BaAdAg@\\k@Jo@?k@g@a@WFIYRe@`@CIk@n@SFOSS\\k@fBgANcAb@?n@[^Jf@KNZQpADNh@e@j@QT}@NFPbARANT^CDm@\\RJGFw@CwBh@oAd@MXm@f@@^p@f@}@f@EZUNDLXl@Q@_AQ[?WL_@VOSwAJe@QQYNOGGUBu@g@s@}@@ViB{@}Bn@oBe@c@Ss@s@s@D]Ks@LGHs@IiAY_@","sxhA~y{CIQLO~@[R{Ae@_@Ds@w@kBAk@_@yAD[OW?_@Xy@bAMe@oBB_@_@qAOKWmAAu@aAqBcBsBcBiAkAyBk@uAh@eBgD}DOc@?g@{@qCyAY_AcALc@\\Q\\w@LiCIyA","eoiA~lyCHm@DMVENa@\\[FOBs@G}@Je@p@cAB]PKN?HILARQE_@EEE[GKBKQy@Ym@OIEOBSIe@Na@@i@HYLyA@[Ge@Lo@AUBMESLULk@NG@I","}giAvhxCj@qCUiBLiAcAeBoA{@aBoB?QuBwBi@@a@Y}@CcCkBuEyBgACoBkJiAmAwDsGe@_@aCaFO}@","{tjA`ivCG[[i@WKJa@Io@GQ@S]i@Gs@@[BSAm@HYCu@FSAo@I]Ha@[sBB{ACK"]],
+  ["nfk","⚓","Norfolk","Northeast Regional",[["Norfolk",36.844,-76.275],["Petersburg",37.241,-77.43],["Richmond",37.618,-77.496],["Ashland",37.759,-77.481],["Fredericksburg",38.298,-77.457],["Quantico",38.522,-77.294],["Woodbridge",38.659,-77.248],["Alexandria",38.807,-77.062]],["w}fAd~sC~AONDT^lBjSa]dm@CZf@`BGLUA_A\\QI","qvgAjfvCk@YMSsAG}@h@[d@]RoC?c@EaAl@a@d@c@HUKc@Ac@c@m@`@c@L","cnhAnjvCu@TiBMyBe@","}vhApivCyCq@{AF_ARICMMKYg@MIIGa@Hg@Au@EMKE_@Be@LkAJg@Ac@HaBjAkAlAU?WMMSOGKAg@Lc@QIBY`@YLa@@GG","sxiA`hvCEOICe@Dc@EGKI{@u@]KQIY[Q[Gy@_Ao@OYKo@M[[","sfjAz}uCOOe@SUYi@DWMc@ImAEQE","eojA~zuCa@e@gASe@{@]Ka@SS]g@IGKGy@M]DeACK"]],
+  ["npn","🚢","Newport News","Northeast Regional",[["Newport News",37.122,-76.517],["Williamsburg",37.277,-76.709],["Richmond Main Street",37.534,-77.429],["Richmond",37.618,-77.496],["Ashland",37.759,-77.481],["Fredericksburg",38.298,-77.456],["Quantico",38.522,-77.294],["Woodbridge",38.659,-77.247],["Alexandria",38.807,-77.062]],["cogAhmtCgDbCUl@e@p@I`@_ApAGf@","yxgAhytCGNsAd@q@l@o@TKJEj@EJMJEPPr@AFMRCZWp@Df@e@fAIz@iA|H[hA?RP`A?R[jAg@lFKh@UFW\\AA","{hhAhfvCIGWBGJ?VUb@}@n@i@P","cnhAnjvCw@TgBMyBe@","}vhApivCyCq@{AF_ARICMMKYg@MIIGa@Hg@Au@EMICa@@e@LkAJg@Ac@HaBjA_AdAMFS?WMMSOGKAg@La@QKBU^]Nc@?EG","sxiA~gvCEMICe@D_@CIKK}@u@]KQIY[Q[Gy@_Ao@OYKo@M[[","sfjAz}uCOOe@SUYi@DWMc@IuAGIE","eojA|zuCa@c@eASSWSg@}@[U]e@EGII_AK_@BgACG"]],
+  ["rnk","⭐","Roanoke","Northeast Regional",[["Roanoke",37.274,-79.941],["Lynchburg",37.406,-79.157],["Charlottesville",38.033,-78.492],["Culpeper",38.472,-77.993],["Manassas",38.75,-77.473],["Burke Centre",38.798,-77.298],["Alexandria",38.807,-77.062]],["sxgAhc{C@MISCi@EKe@k@UCi@YI]QYM]{@k@Q[@m@A_@FID]p@sAPcABQGcAJu@HYReBCMQ_@Gk@DQAa@Qg@Ei@BUEY@OEOIiA?]Hc@Fy@Qg@G}@Ba@Ke@@QQEQOOAKF","{`hAhryCcAPk@[o@I_AaAe@eAsA}@o@eBkCaCKq@sC{EyAqAsDaB{@eBw@m@u@eAaAo@u@cD","ahiAvhxCAGm@e@_@KYc@i@c@s@}@]o@?UMUc@[?KFe@Au@a@eASWi@aAG_@Q]I{@Kc@?[m@E[OW]mA{@uEyBeAA","ocjApiwCyAuHWw@iAmAwDsGe@_@aCaFI]E_@","{tjA`ivCG[[i@WKJa@Io@GQ@S]i@Gs@Du@","{wjAb~uCAg@HYCu@FSAo@I]Ha@[sBB{ACK"]],
+  ["clt","🏁","Charlotte","Carolinian",[["Charlotte",35.241,-80.822],["Kannapolis",35.496,-80.625],["Salisbury",35.667,-80.466],["Greensboro",36.068,-79.786],["Raleigh",35.777,-78.648],["Wilson",35.723,-77.908],["Rocky Mount",35.938,-77.797],["Richmond",37.618,-77.496],["Alexandria",38.807,-77.062]],["qycAjz|CO[Gs@MYOq@k@_@]KEGMm@BYGaA[e@Uu@IKQKOBYGc@?w@`@]@SNkAXSE","oidA`n|Ca@Wy@@QSQ_@QMGYMOa@]s@]u@{@a@cA","etdAbd|Ck@oA_A{@AOBYASOc@}@mAy@[YUOa@QWI[c@mAI}@]e@GUQYMwAM_@_CkBY{@Ca@i@k@_@aAy@{@c@QO{@OoB","gmeAryzC_@}AGwAi@{AIcA?aAZgCCm@Si@Tw@Z]Lu@YkBIkCh@wDEk@L_@BqAdAeBIYZeACyAvBgEj@YpCJhAm@~@Q`@qAI[LuAQy@b@}A","a{dAnrxCd@YJAVFVQLCNIZkACWDQLS@YRc@Ng@Fo@b@m@PKxCwFTOf@gAmAoE_@s@Cg@eAoCgB{F{Aq@","uwdAfdwC{HmDqBo@","ceeAh}vCmCs@qE_CcAIqAwAkEeBiA[kAl@kBUqAaBeDs@iEt@kA[mDcCmAOs@k@gEyAwABeBQuIp@{@ZoAw@oAG{BfBqDGcBrAc@Hy@Mc@c@qAn@","cnhAnjvCu@TiBMsGwAeDVYg@q@WGa@F}AQS}Ed@mDxCm@M][s@Jc@Q{@r@i@?OYkA@OeAw@a@Uk@w@Y{@_AwBi@gByAi@D{@WuAGk@i@gASc@{@aA_@S]c@E]aBAwA"]],
+  ["vt","🍁","Vermont","Vermonter",[["St. Albans",44.812,-73.086],["Essex Junction",44.493,-73.11],["Montpelier",44.256,-72.606],["White River Junction",43.647,-72.318],["Brattleboro",42.851,-72.556],["Springfield",42.104,-72.596],["New Haven",41.298,-72.926],["New York Penn Station",40.751,-73.994],["Philadelphia",39.956,-75.183],["Washington Union Station",38.897,-77.006],["Alexandria",38.807,-77.062]],["wovAzvmCn@`@^BTAj@k@P?l@P^KZCTFf@d@RA^JRC`@RXBPXRIh@D|Ak@","y{uAjxmCJ?JSAWD_@d@oAr@W|@w@f@sBX}BZgB@WJcAP_@TWVg@Fw@\\SHMDYTSNm@Vq@DE","_muAzxlC`@OPHLb@`@Tr@RZ\\fBb@F\\Mn@F\\pA`@v@Af@XfBUlA{A\\yAxAa@`AJX_@Jo@KaAXa@Qu@t@o@b@eAEc@f@@fDsBz@wC","}ftAzflCx@b@^Mr@jBx@@|@`@t@a@zCP`A_@z@Lf@Mh@Hd@j@dAh@x@Er@^fBVt@_@^P`@G~@z@rAY~@^p@vBlAMj@VN^dAD","eurAvulCrAYvAq@VcA|@k@~@`@l@`A?nAtAvAb@RjA]pHx@hCj@rBq@\\[lAl@d@SN]|BZr@GZ]","ofqAfxlCl@_@TPfC\\lBBVh@lBBl@VpALnAr@^t@rBzA`BHp@b@tABjCrA|@ExChAr@x@dA`@p@Dl@x@","ctoAzlmCnCtEl@hDb@v@?jAZFJnAh@v@Dl@Zj@Lf@BnBd@pAf@b@R~CZPd@~@^tC^x@^\\l@~AvBdCrAv@b@x@Pz@pAtAPHn@k@RFRjAAv@Of@","}qnArooCk@lB`@jAh@tCh@l@hBbAjBpBnAjBj@h@XlA`AlB`A`AvChBvJfNvAj@`BdBTh@LfBxCnGXjAGlAb@vA\\h@^_@","g`mA|yqCJBLf@v@pAjA`Dh@`@rAvDv@bAz@l@d@dBC`@b@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@bCd@j@b@nAh@XvA|AhBpFfA|@Xj@b@tB@v@d@d@Rx@Bt@[dCPv@zAnAjBL`@I|BFjAV`@f@j@V`A~@xAbDzAfBH`@CrBNf@XH","a~jAxkuCT@BLCRBNf@`@`@BTEV?ZRDH"]],
+  ["mtl","🏒","Montreal","Adirondack",[["Montreal",45.5,-73.566],["Plattsburgh",44.697,-73.446],["Saratoga Springs",43.083,-73.811],["Albany",42.641,-73.74],["Poughkeepsie",41.707,-73.938],["New York Penn Station",40.751,-73.994],["Philadelphia",39.956,-75.183],["Baltimore",39.308,-76.615],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["wzwAztnC\\[c@uBE{@n@wAxAlA~BiBlCmHvQpFLGrCnA|@v@l@jAjAx@rBmAtAE|@c@","qhvAjmnCz@E`ATnAWr@JxA{AL_@RBl@`Az@o@xAh@xBk@pBOp@Tv@jA\\Pz@@VTz@Wv@BZWNV\\G|Ab@fAM`@_Ar@S|ALTg@\\Qr@FPKZVd@?lAiAdBN\\f@~Ah@r@f@d@UbAR\\q@v@AfAPlClAZx@hBJjAp@fCzC|@ZxAzBtB`B`@nBv@jA","ucsAddoCd@Lh@@j@b@n@DzC|@f@T^Zt@V^f@RCf@p@TLHERq@jDkELWHs@Zu@@OLQL?JORB","ahrAv_oCnATbBEdA\\vDPlAZx@E^StACvAv@Nf@Z\\lBx@h@t@vAn@zATjBDdEt@dBy@x@ZnBNn@WxAB","umpAbloC~FRv@n@z@XfCCtBmA`BZp@j@`@_@XaAf@Jr@_@ZNp@iAfAg@vDOnHnA~D|ApCdBHO","}qnArooCk@lB`@jAh@tCh@l@hBbAjBpBnAjBj@h@XlA`AlB`A`AvChBvJfNvAj@`BdBTh@LfBxCnGXjAGlAb@vA\\h@^_@","g`mA|yqCJBLf@v@pAjA`Dh@`@rAvDv@bAz@l@d@dBC`@b@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@bCd@j@b@nAh@XvA|AhBpFfA|@Xj@b@tB@v@d@d@Rx@Bt@UvB","wwkAlstCELNZ@ZPDR`@v@f@hBL`@Il@HjAA`ANRLZ`@h@Tv@n@NTtA~Ch@h@r@bAFZCjBLl@ZH","a~jAxkuCT@BLCRBNf@`@`@BTEV?ZRDH"]],
+  ["tor","💦","Toronto and Niagara Falls","Maple Leaf",[["Toronto",43.644,-79.381],["Niagara Falls",43.109,-79.063],["Buffalo",42.907,-78.727],["Rochester",43.163,-77.608],["Syracuse",43.077,-76.169],["Albany",42.641,-73.74],["New York Penn Station",40.751,-73.994],["Philadelphia",39.956,-75.183],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["wftAh`zCT`BGbA~AnD`DnDdBnAfEnE|BjEf@@jDgVdBoSOqADsAN_@h@WFY","iesAllyCa@_F?QLYNKjAAJC^w@bAm@H@FVxDd@V?l@k@Fo@k@gBQwC","uxrAlwxCWiEkCeXDkBUu@wAgBuBmKUkE_AuDg@sD","uhsAnqvCE]p@qBd@u@xAwGCmBUkADeA`@e@Hq@c@q@Gg@`AyCO}@JkCOe@UIYqBh@{A?aDTgA?sDJ}@Au@a@sBc@mFByFl@sD_@i@","icsApwsCYaAt@_Ce@wGNwGIuBm@wBe@eC{AoB{@{BCgCXgB~BgDjA{G`@yAnAkBRu@SuBHyBg@yAX}Ah@uA\\iExCuBf@gDEwAqAwBYaAAc@`@iBc@kAA{Ax@{Ah@aDp@wBn@w@j@oBb@Wl@ZRs@jDkEt@qCf@a@RB","ahrAv_oCnATbBEdA\\vDPlAZx@E^StACvAv@Nf@Z\\rAb@bAjAvAn@fEZdEt@dBy@x@ZnBNn@W`C@vETv@n@z@XtB?fCqA`BZp@j@`@_@XaAf@Jr@_@ZNp@iAfAg@vDOnHnA~D|ApCdBHO","}qnArooCk@lB`@jAh@tCh@l@hBbAjBpBnAjBj@h@XlA`AlB`A`AvChBvJfNvAj@`BdBTh@LfBxCnGXjAGlAb@vA\\h@^_@","g`mA|yqCJBLf@v@pAjA`Dh@`@rAvDv@bAz@l@d@dBC`@b@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@bCd@j@b@nAh@XvA|AhBpFfA|@Xj@b@tB@v@d@d@Rx@Bt@[dCPv@|AnAhBL`@IxBF`ANxAdAfAdAtA~C|AlBFZCjBLl@ZH","a~jAxkuCT@BLCRBNf@`@`@BTEV?ZRDH"]],
+  ["pgh","🧲","Pittsburgh and Horseshoe Curve","Pennsylvanian",[["Pittsburgh",40.445,-79.993],["Johnstown",40.33,-78.921],["Altoona",40.514,-78.402],["Harrisburg",40.262,-76.877],["Lancaster",40.055,-76.307],["Philadelphia",39.971,-75.2],["Baltimore",39.308,-76.615],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["y~mApf{C]u@Lu@Mi@Vw@v@EN_@ZWHi@SWP_@K}@t@e@jAcBD_@CcAH]Ci@^{@TqA[}B`@uCo@sAHkAMk@}@oA{BmBRa@EYDaAVEHy@ZFJSMwBa@m@e@[CSPo@jAo@RWCQ`@?^g@","swmApcyC@Oa@y@OIDUEOI?GIK@QI?]Rc@CQD[CU?QMi@Io@Ss@B_@C_@g@oASS[Ce@k@o@e@@aAAa@GWHOA[DI?QEE[EEBAPECAi@HGHu@UMYm@","ccnAbcxCeE}CYG[gAw@{A\\aApAsA?i@v@kAf@wBv@a@`BOfBkDrANBcBR}@y@qBo@q@i@oAyAS]g@HaAGc@s@So@iBk@MCSZu@m@mBW}Ad@gAbAOl@g@@cAP]kAsFAsAzAeAt@@f@[AWe@]Zo@Ai@L[tBi@h@Zr@ULi@?{Bn@[Ec@NQp@?nAa@","ksmAxcuCf@]|@kBRaALqAVSREN]VqCN{@V]Bq@H]P_@FYFe@@eBTeBl@oBX_@He@","mfmAd`tCVoBB_CXYD}@j@eALkBTYEg@lAkAe@yEg@_Cg@gGDYw@aEa@cILkBlAmC?q@d@WZwA","g`mA|yqCJBLf@v@pAjA`Dh@`@rAvDv@bAz@l@d@dBC`@b@`@Lf@NbBnAjFtBzCHt@OtBz@|ANjBh@bCd@j@b@nAh@XvA|AhBpFfA|@Xj@b@tB@v@d@d@Rx@Bt@UvB","wwkAlstCELNZ@ZPDR`@v@f@hBL`@Il@HjAA`ANRLZ`@h@Tv@n@NTtA~Ch@h@r@bAFZCjBLl@ZH","a~jAxkuCT@BLCRBNf@`@`@BTEV?ZRDH"]],
+  ["sea","🏔️","Seattle","Empire Builder",[["Seattle",47.6,-122.329],["Spokane",47.656,-117.415],["East Glacier Park",48.442,-113.218],["Havre",48.555,-109.678],["Minot",48.236,-101.299],["Fargo",46.881,-96.785],["St. Paul",44.947,-93.085],["Milwaukee",43.034,-87.917],["Chicago",41.879,-87.639],["Cleveland",41.505,-81.696],["Pittsburgh",40.445,-79.993],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["_~{Ap|mFcAdBmAp@m@CcA{@qCh@_BqB}D{@aAsDA_@jB_AfCkKL{E]wG~@{BAoAb@a@GyATPLcBzB{C~@eCCeBl@i@m@k@DqF{B{H_@sGn@}E`AQf@mASuAJi@nEP|B_Dr@kElAoBl@oCfC}Ap@oFI{@n@}A^WxCLh@WFm@EcBuAkAp@B^oBaAaRSo@oBoAcBcEEaB{@qBc@{ENsDV{@DwEzCyK_@y@Zw@@iD_AsKFkAgD_HgBw@aAoD|@}FAoBmAqFgHkPJ{C`AmAOkA","oa|AlidFsBcSoFeNiDgGeCc@qAiB}HoB_@uAmAs@wAr@Ul@_Dk@_BgBaEsBa@gAqE]Ya@?s@mA}@AcF_@_@EoA|@SP}@fCqBp@sBtC}Ah@kAzAmA[gEPgElBeGg@y@GmApAy@X{AMeALgAbDYvA{@cB{Kg@}@aBKU_BiAmC_B~@kHRyDiF^oBfC}F`HeIKoDjByABwAbAiFi@qGwB_@{@aAW_DVuC~BaCL}BfCeDpCcArA}AMwCo@iAa@?Fk@_@]MeBsEiFWaAi@D","sr}Abc|E[WI_AyAiAkA}DX_@S{C{@cBYiCi@gAy@uJMuOtCqJxAsOtAgGGmGf@kJ]mCRcGkAoDWwMgAyAOgABq]q@{Hx@w^","uy}AzeuE[oAF}Ii@gAOcBPiSVsExCwTpAcGf@_Gr@wAxAkPFsKg@oHm@uEcC}DI}BdBuGT}DnAmHDuCzA{DdDoE~AaFz@oABkGl@yBRgD`BuDz@{NmDmf@v@sGAiIaBqHb@uDOqI\\uAe@sETcGe@aDnAiDnA^lAqDbAuAL_C[aCgB}C{@qEgAgBYmAAiC{BeD{@Y}AqCUsIyDaIW}D^cLrAsCEw@|@oFDgGu@yIB{MYsFv@eGdCiLDiE`AoDc@uB","we}AdzdEa@kVyEce@QaVRoH~BoRj@sOpIsUf@gIl@_DnAgb@v@iFHwFzBmDDeBh@cA]qF@}W`NEdQgBvSwFhIsFNu@","aqzA``|DP{Sr@mEQk@w@]m@mBh@qJ`DeOpAiAfAsCpEcDxA{CvEiPLkChDyMn@oI`FuExA{BbBgArHeLnHiCfF{EfB[lBd@nBoBdFeH^yBnDuGp@aLpCsDnA{FhB}C`Bk@dCBxAaAb@eB^Cl@oA]yB","exvAxxtDXoBdDiAnC{EnAiAb@uBlH}KAqBv@_En@m@VaCbDcE\\uGXcAzB_CfD}@vAgBl@oCrEkFrDmQhB_ClEeD?kAcAeC@kA{@qBBuF_AwGaCqF_@sG~@{GdBoHpAiDvDkFbAyDbDaHnCiDjBoQx@kA`AeGrAcBv@kFl@yAdBgBP_Dr@kBDeA|EwEV{@vCiMFaHr@sEJeEx@uBc@cA^aCTOE}A","s`sAxujDZQh@Bt@b@fCKhCJ`Fk@pIAx@Vx@?v@ZhBCz@_@~D[~KuDtIoDf@aA@{APC","mxpAldjD~DGdHmLz@_DBsDa@wFr@aK@oF[}CiE}Jt@aNp@aDKiHc@mEdDwEbGcPx@}UVsTgLapANgBfCoE@gCrAyK@kIb@yGlBsCTiE~BaIU{BmA{ChB_OMaN}DoDeAgD","aapA~p~CSy@R[j@s@hAAlBmDlAg@lAQrB}ApC{FfAwD^M`AgAnFwBlB}AFkACgEIg@FqA~AaCV_Ao@gCB{BPy@Zg@f@YP_@UeFWi@WsAFMvAODgCr@JzA[tAaADg@`@c@xAe@|A@bBwAfA_Fj@_Ab@[`@kA","y~mApf{C_@iAvB]_@}AjAiBb@GVbAfAkAGqAd@XR}@Ph@`@Or@b@RqAfAOPj@j@cAd@Ev@^r@}AX\\f@u@QWn@{ASo@Lc@bC_@`@kDnAs@T`@J[v@h@t@cASoAtAyBDw@c@g@GkBi@{@}@B{@wC`AoAR}AnAm@^k@Go@h@a@iAqAr@eCAo@eAwAh@yAWQD[V_@xAFhB~AdBb@d@}@h@HP{@r@N`A_@r@mBFsC`@cAA_E_CmCm@EIi@a@H?o@YBj@mDqAwA[NE{@]WRaDz@kBjByANu@jGm@ZmBfCo@Xm@GwAv@oATsAIuBl@iCEqAdAe@fBoEb@aD`CaJlBcA~DsFjB{@jAP","a~jAxkuCT@DJETBPh@^^DRGV?\\RDH"]],
+  ["lax","🌵","Los Angeles","Southwest Chief",[["Los Angeles",34.056,-118.234],["Flagstaff",35.197,-111.649],["Albuquerque",35.082,-106.648],["La Junta",37.988,-103.544],["Dodge City",37.753,-100.017],["Kansas City",39.087,-94.586],["Chicago",41.879,-87.639],["Toledo",41.638,-83.541],["Pittsburgh",40.445,-79.993],["Washington Union Station",38.897,-77.005],["Alexandria",38.807,-77.062]],["ooaAr|eFKKxAGjBeHbBg@fA_CPwAHcIk@_BVY?aBc@uDX}A{AuFuDcDmDOGk@i@AqCpCmBvDiAWo@z@g@wARWEa@e@g@s@oC{DsA}BJ_BvAkA\\_FYy@a@_BwEmBsBsA_F?w@`@a@d@cCfCq_@~CmEOe@RyCSyFxAaCxAQ`AaBpCiRXqI{B}DmEqC}BiDeCsAwEaGBwFs@aGlBwA@_C`AuAl@oBtB{@fBaBFeAs@sALiGSyBgCmDcQcBeBu@Um@g@FFw@oMqLJqAtAsBHaAQa@iCiAg@cA_@cDy@{@s@uCFqAZa@GiDj@wABuAn@c@nD_JnAo@v@mHd@}AW{DgAa@k@_As@aDMgC\\k@fABdAq@EeCaAgAGu@h@wA~CgERiAMyC\\o@o@yDn@sE~@uBBwE","yvcA`ayE?w@q@wA`@qDWwAl@wBHkKtDoLNmBnFuVV_Ij@sC|@aBRwFsBsF[wBImEw@qDmJiR_AaFmBwDKmCs@}ByFkFeC}DiAaIEoDfAeIAuCfBiBnAuDf@wG~@uEfDkAbB}BrB}@xB}Fx@S`A}RKiAa@c@CgAd@Dj@e@jFiMhCaAr@w@~@_CIyAh@iASu@_B[kDaHy@m@cHw@","socAnhoEuDy@}G_D_BgAq@kAoB}@kC}C`@iGrBwDxAyEK{@}AoCuEgEy@}Ar@i@PoAdCkAhBqC^eDjAuBk@yBT_Fa@sBqAOkCz@sAgAwBMoB}@s@gDaEaFJk@s@mACiB}KqI_FYiE{AsCW_B{@a@HoAkA_BDw@e@_EU}AaAeFoAsECkAg@iDfBkAK_AjAqCA}@f@cHoJ_@uCmIkDqCeEg@aB_E{AgBoFaC}BoKkO?[","geiAnfiEAiAgCsHKcM]cAz@aE?yAgAmKOsQrA}KD_Kn@sGbD{TtB_JQ}AeC{FmAmIpA}LvC{Hj@_HvAuEj@{Kt@qDVuE","qvhA`jbEHeBc@_@OuAcD_IqBuRk@oBoAca@e@aCfAiOAmD]yCF{NkDgHbBsXc@gHaB_D}CiDLcDeEsLAwAaAuDeBiDgCuCE_C^gBk@wFHkLgFkJ]oCaBgAMk@sBiAqEVy@qDmAyAeIKqCu@IcNjBcI|@c@n@mBDiDy@uCEmEkC}BRmB}A{DZmC[iB","}ikArvwDw@iFmA}BEgA{AcFAiAx@cA]YCwGeDaLwB_Qw@mCqFmHy@eCyJ}PwFuECq@_Ai@oA_EaEoEeAsFaDmDyBiEs@W}EgKkBkCwAiK{DmIc@WVuA{@}AyCmJ[qBTu@_@aFuCwHuJe_@JgAaBaEyF}FcBcDkCyHoBsByBgICoB}@mBsBiILsA_DoKqDkH{Dw_@_B{KkCmDYgIc@yBB}EaCaSc@@","mxpAldjD~DGdHmLz@_DBsDa@wFr@aK@oF[}CiE}Jt@aNp@aDKiHc@mEdDwEbGcPx@}UVsTeLirA","kipAhdbDtCoF@gCrAyK@kIb@yGlBsCTiE~BaIU{BmA{ChB_OMaN}DoDyAaF~@oAhAAlBmDzCy@rB}ApC{FfAwD~LkH@mKvBaEo@gCB{BPy@tAaBUeFo@}B~A]DgCnCOtAaAf@kAxAe@|A@bBwAfA_FpBgD","y~mApf{C_@iAvB]_@}AjAiBb@GVbAfAkAGqAd@XR}@Ph@`@Or@b@RqAfAOPj@j@cAd@Ev@^r@}AX\\f@u@QWn@{ASo@Lc@bC_@`@kDnAs@T`@J[v@h@t@cASoAtAyBDw@c@g@GkBi@{@}@B{@wC`AoAR}AnAm@^k@Go@h@a@iAqAr@eCAo@eAwAh@yAWQD[V_@xAFhB~AdBb@d@}@h@HP{@r@N`A_@r@mBFsC`@cAA_E_CmCm@EIi@a@H?o@YBj@mDqAwA[NE{@]WRaDz@kBjByANu@jGm@ZmBfCo@Xm@GwAv@oATsAIuBl@iCEqAdAe@fBoEb@aD`CaJlBcA~DsFjB{@jAP","a~jAxkuCT@DJETBPh@^^DRGV?\\RDH"]],
+  ["sfo","🌉","San Francisco Bay","California Zephyr",[["Emeryville",37.842,-122.293],["Sacramento",38.585,-121.501],["Reno",39.528,-119.812],["Salt Lake City",40.761,-111.91],["Grand Junction",39.064,-108.57],["Denver",39.754,-105.001],["Omaha",41.249,-95.928],["Chicago",41.879,-87.639],["Cincinnati",39.11,-84.54],["Charleston, West Virginia",38.346,-81.639],["Charlottesville",38.031,-78.492],["Alexandria",38.807,-77.062]],["c|hAhzmFiB`@cB~AmBIUkB{@eASEMi@JcBj@i@Rq@Km@gAJm@g@_BM{EsBeBmDoNoL{AmKDmA","qjjAxhlFGYJgA_@GqG}Gq@yAsA{@{AUSOYm@IwCKk@[Sk@X[GKQBa@I_@_@m@e@m@kAq@c@Q_@Jq@GaBq@RWYCSw@[KSc@S?Ga@WWI_@_@GBaANABQGm@W@k@[Qq@]WP?IWWAeA{@{@cDf@iANC?[JKEc@OS@o@KYLYa@gACq@@e@l@yCWa@E_Al@p@o@qAAo@q@sCOSUHC_@QLYm@He@XGC}@Qe@m@@s@Vm@w@OBs@a@{@@IM@k@Rw@O[NaAg@wC","oelAf_iF@wE`@yAKcA{@kAg@}Em@a@?eDw@kDn@gJx@eAEoAwGcN}Am@yF?cCyCwEkAaDeHwB{AmCoD}CuBmLaAaBcAiA}AmAeGmBgAsB_@aBiAqAsByAaIuDoDK{BNaBbC{CQeCkAoDfKuJvJgNHwDsA_Ba@sAE{Cu@qEFc@`E}@j@o@TqEWqA?{DmBiBwBs@y@sCRqD_BeB_CgIuEqEUiB\\oBEcCWq@uBqAoAaCi@sC}B_HSgC`@wDlE?fC}@fBiBlEgNzBmBCu@}Ao@eGiIU}@TqBaAe@rAb@d@m@|CoAtAgDpB@{@aDEuAb@yq@`@gGi@eBkA}@Iy@sAaA{@aBpCcEh@cHxCoO{BmJoAoA@cB^g@BsAc@sFNG","qrnAjqyE`E[pHNdBx@zC_DXiBxGwFj@yApBu@j@TzBqAjAkCz@W@mDvAgFEyBR{@ZAA}@b@p@MoAQGCgBVw@`DwBKYd@cBh@EBe@`@HpB{BhDKtAmAxGqLLa@O_AfDeFAeAx@g@fCQt@cAzA^`C[|EmAr@{@l@sGGs@x@{CCeAz@mAJu@_B}K\\iASyAJeEp@oDYeBDmAi@q@OuBmEoEI_CkAiABiAkAwACgA{Au@g@{Af@uBxGaO","ohkAr`sEgBkNmBi@oAyAo@`@Ka@kC[{AeDeFwGGwAo@wACaBq@uBAeBe@gC@}Cq@qDEaE`@sAC}ATs@a@iBN}@eCqFc@}BmBXs@_BwBy@mDwDYq@Je@g@S?_Bc@c@R]@eBvAkAFgAgBcAMu@u@Qu@eBm@OmBiDO}@L{Ag@{CA_Bb@qD}@eAs@mEbA}EvAQjAyApBk@|A_BUoHa@qCJuBw@kARi@EsCl@gA_@o@lAWLRr@q@W?FmB\\{BbAwAN_E`BA","sslApalEwTaXO}@NeAo@yBmAcAYeNmC_JNiDY}RSeBPaBzDyILiRxAi]OyA\\kJl@}CMeFv@mEtAyDu@eLPuGoD{KOoDqAmIQmEgBqKz@_GFoEw@sDm@wJqBiPJyInCiQwEgAc@mAwCqD{Cc\\aFuOp@oEXcGOuJu@mGb@gLm@{BmAgg@lAwJEgAuBiDyCaB[eD{AsAeGaOiCmCgCkE{@OiBuBWqAPcCo@eCJcBoByB","aqoAnjzD`@[dA^`@}@v@YrAF|AtAZSLcArA_@_@sAA_CmAmCdBgGg@mCl@_OQqAjD{LC{A_AaDKyBoAmEGqBy@sBOaJWqBd@_Bf@kKgA_Jb@y@ZmCg@cCv@yBVsFo@iDY{FdC{E]uDn@qGU_CuBoDH}AYsAmAoBUaB?yF`DsGf@uC?}Ho@cIHyH\\mBp@uNnA_HdEqG?kG`AeAeCuGXoHmBsH^wA@{GcBaEyF}FcBcDkCyHoBsByBgICoB}@mBsBiILsA_DoKsDmHyDu_@_B{KkCmDYgIc@yBB}EaCaSc@@","mxpAldjD|F@xBMZi@fDA~AwD~AC~AiB~Dc@`DeAlSyND}BbDsLzOUrC}@v@v@|CdAx@dAdADxAm@|NYvHaUdAgGtAgEpCi@q@{EG{DvH}f@c@gH_AcEj@gFcAoC~@i@YqAdDkGzBoCvA_@bBqEd@gCbA[zB}CbDAfCxCnAE","kkkAvbdDlAcAkA}@Aq@|Bs@^gCf@eAzFyCnBOp@g@dAuFW}Gf@cAHuA|AiA`@sA~AiAf@gEmBwAa@uDt@sBp@aFtAcANs@y@cBVeDeF_HH}Aa@eCTg@tABjEmAx@sBf@oD`Am@|@qB|Bc@VmA}@eILc@WeCf@wAeAyD`AqD}@cFGmEnBs@b@kCj@cA]wBd@oA","s{iAlm~CdAiCtBDlBgC@o@k@oA`@o@OeAd@YVsBbBsAJ{AiAs@t@i@Ik@n@SKc@\\k@fBgANcArA[tAHIrBtAw@T}@`@jAbANDm@h@JBoDh@oAhAcA|@z@f@}@bA[v@\\RYOiBd@o@KiCw@@CkAg@s@}@@ViB{@}Bn@oBmBkCEqAV{@IiAc@q@lAk@R{Ae@_@Ds@w@kBk@yDXyAbAMkBqJoBoDsD_D}AoDh@eBgD}DkA}EyAY_AcAhAmBDyFzAyBFwCt@aBlAi@}AuGh@_EBiDl@sA","}giAvhxCj@qCUiBLiAcAeBoA{@aBoB?QuBwBi@@a@Y}@CcCkBuEyBgACoBkJiAmAwDsGe@_@aCaFWyA[i@WKJa@OuA]i@EoANeDKmAHa@[sB?gB"]],
+  ["tex","🤠","San Antonio","Texas Eagle",[["San Antonio",29.419,-98.478],["Austin",30.269,-97.757],["Dallas",32.775,-96.808],["Little Rock",34.751,-92.287],["St. Louis",38.623,-90.205],["Chicago",41.879,-87.639],["Indianapolis",39.763,-86.161],["Cincinnati",39.11,-84.54],["Staunton",38.147,-79.072],["Alexandria",38.807,-77.062]],["umx@zi_Ea@C@aAg@Y[k@qBYy@_@Y]G_@WGU]sCwH_AuAYAu@a@cAiByEeGy@m@]?_Au@eCSsBu@sDi@oAu@I_@aBg@","ybz@x|}DQRmFkAuAAeCeBq@{BkAeLwFrAwIiAq@Uk@}@wAa@q@b@qE{@YT_BU{Dt@aDMoAn@sABiFnBwFl@_BhCyLlE{C?eAsCwC{CaAyBcBuA{QTqEcAkDG}Aw@{@CcBoFFwC[eCF{KRaAv@W","m__Ana|DfAaBkAu@AcDv@gHKi@\\e@HiJ|Bca@GmJfBqLfA}DXsInC{LRaFc@kGPq@YmDJiBoAaBCe@{Fu@iD\\sAmAcGyB}DcCuL}BoBgC_DF}@Y_FkGi@sAeCaCQ}CuBoKiIsKiB{HkDiCgB_@mAJyCgE}KyIi@yDiCqCoCy@s@{@yAyE_BoBi@mBoBiCm@CM]","}zbA|fsDYa@SiB}EkG}DsC{OyUk@SkAgCsDeEmIaFoBoDeZqQ}OmVeCKiEqCeDU_EgAuDkDq@IgBvBsBx@u@`Bs@F{@fDeA^_@tAqA`BsAPyAy@kBn@wA{AmAM}AVWv@[DgDg@wARy@QsB{B}Ct@iD}@cBl@e@~@aBH{B|AaBo@gB}CqBKe@cByBcAeBaEkBa@WsAcEe@kAaBgFgBQPw@UcAb@e@gALaA","}ljAxdoDDc@[IkAXKaAk@EeCoCm@EqEjAoB~Bu@IaBq@mFmGe@sAwAe@{AkBoJ{FoHgAqImDgBKyAqAaAGwMgLwQcUyC{A}GeLgNqH}HgHsOcTkTcEaCsHqCgD_AsFm@yAy@C","mxpAldjD|F@xBMZi@fDA~AwD~AC~AiB~Dc@`DeAlSyND}BbDsLzOUrC}@v@v@|CdAx@dAdADxAm@|NYvHaUdAgGtAgEpCi@q@iG","etlA`hgDGmC`B}LtE_Yc@gH_AcEj@gFcAoCJY^?ROAWYa@@WXi@RGJm@jBkDzBoCb@[`@FPK`AaD`@o@LuAVq@bA[zB}Ch@Sr@RdAAfB|A^z@nAE","kkkAvbdDlAcAkA}@Aq@|Bs@^gCf@eAzFyCnBOp@g@dAuFW}Gf@cAHuA|AiA`@sA~AiAf@gEmBwAa@uDt@sBp@aFtAcANs@y@cBVeDeF_HH}Aa@eCTg@tABjEmAx@sBf@oD`Am@|@qB|Bc@VmA}@eILc@WeCf@wAeAyD`AqD}@cFCuEjBk@b@kCj@cAWmCdBcEtBDlBgC@o@k@oA`@o@OeAd@YVsBbBsAJ{AiAs@t@i@Ik@n@SKc@\\k@fBgANcArA[tAHIrBtAw@T}@`@jAbANDm@h@JBoDhBkCf@@^p@f@}@bA[\\^l@QOsBd@o@SwAJe@{@ICkAg@s@}@@ViB{@}Bn@oBmBkCEqAV{@IiAc@q@lAk@R{Ae@_@Ds@w@kBk@yDXyAbAMa@oCo@}AYcCaAqBgE}DkAyBk@uAh@eBgD}DkA}EyAY_AcAhAmBBcF","eoiA~lyCN{@VEt@mABs@G}@Je@p@cAB]lAi@g@sCo@gAEy@Na@X}CEaALo@Cw@ZaANGl@{CUiBLiAcAeBoA{@aBoB?QuBwBi@@a@Y}@CcCkBuEyBgACoBkJiAmAwDsGe@_@aCaFWyA[i@WKJa@OuA]i@Gs@PaEKmAHa@[sB?gB"]]
+ ],
+ plane:[
+  ["lou","🐎","Louisville","",[["Louisville",38.171,-85.735],["Lexington",38.035,-84.607],["Charleston, West Virginia",38.373,-81.593],["Roanoke",37.325,-79.975],["Richmond",37.505,-77.32],["Dulles",38.944,-77.456]]],
+  ["mem","🎸","Memphis","",[["Memphis",35.044,-89.976],["Nashville",36.124,-86.678],["Knoxville",35.811,-83.994],["Charlotte",35.214,-80.943],["Raleigh",35.879,-78.787],["Richmond",37.505,-77.32]]],
+  ["bos","⚾","Boston","",[["Boston",42.362,-71.008],["Hartford",41.939,-72.688],["New York",40.639,-73.779],["Philadelphia",39.872,-75.241],["Baltimore",39.175,-76.668]]],
+  ["mia","🏖️","Miami","",[["Miami",25.796,-80.29],["Orlando",28.429,-81.309],["Jacksonville",30.492,-81.688],["Savannah",32.127,-81.2],["Charleston",32.896,-80.038],["Raleigh",35.879,-78.787]]],
+  ["lax","🎬","Los Angeles","",[["Los Angeles",33.943,-118.408],["Las Vegas",36.083,-115.152],["Denver",39.86,-104.674],["Kansas City",39.302,-94.714],["St. Louis",38.749,-90.37],["Cincinnati",39.049,-84.668]]],
+  ["sea","🌲","Seattle","",[["Seattle",47.448,-122.31],["Boise",43.564,-116.223],["Salt Lake City",40.789,-111.98],["Omaha",41.303,-95.894],["Chicago",41.979,-87.905],["Cleveland",41.412,-81.85]]],
+  ["dfw","🤠","Dallas","",[["Dallas",32.897,-97.038],["Little Rock",34.729,-92.224],["Nashville",36.124,-86.678],["Knoxville",35.811,-83.994],["Roanoke",37.325,-79.975]]],
+  ["anc","🐻","Alaska","",[["Anchorage",61.179,-149.993],["Juneau",58.355,-134.574],["🇨🇦 Vancouver",49.194,-123.184],["🇨🇦 Calgary",51.119,-114.01],["🇨🇦 Winnipeg",49.91,-97.24],["🇨🇦 Toronto",43.676,-79.629]]],
+  ["hnl","🌺","Hawaii","",[["Honolulu",21.318,-157.926],["San Francisco",37.62,-122.375],["Salt Lake City",40.789,-111.98],["Denver",39.86,-104.674],["St. Louis",38.749,-90.37],["Cincinnati",39.049,-84.668]]],
+  ["mex","🌮","Mexico","",[["🇲🇽 Mexico City",19.436,-99.07],["🇲🇽 Cancún",21.041,-86.873],["New Orleans",29.993,-90.265],["Atlanta",33.637,-84.428],["Charlotte",35.214,-80.943]]],
+  ["bgi","🥥","the Caribbean","",[["🇧🇧 Barbados",13.075,-59.491],["🇵🇷 Puerto Rico",18.439,-66.002],["🇩🇴 Punta Cana",18.567,-68.365],["🇧🇸 The Bahamas",25.039,-77.466],["Jacksonville",30.492,-81.688],["Raleigh",35.879,-78.787]]],
+  ["rio","🦜","Brazil","",[["🇧🇷 Rio de Janeiro",-22.81,-43.251],["🇧🇷 Manaus",-3.039,-60.05],["🇨🇴 Bogotá",4.702,-74.147],["🇯🇲 Jamaica",17.936,-76.787],["Miami",25.796,-80.29],["Charleston",32.896,-80.038]]],
+  ["scl","🐧","Chile","",[["🇨🇱 Santiago",-33.39,-70.795],["🇵🇪 Lima",-12.022,-77.114],["🇪🇨 Quito",-0.125,-78.354],["🇵🇦 Panama",9.071,-79.383],["Tampa",27.976,-82.533],["Atlanta",33.637,-84.428]]],
+  ["lhr","💂","England","",[["🇬🇧 London",51.471,-0.46],["🇮🇪 Dublin",53.429,-6.262],["🇮🇸 Iceland",63.985,-22.606],["🇨🇦 St. John's",47.619,-52.752],["🇨🇦 Halifax",44.881,-63.509],["New York",40.639,-73.779]]],
+  ["cdg","🥐","France","",[["🇫🇷 Paris",49.009,2.554],["🇮🇪 Shannon",52.702,-8.925],["🇨🇦 Gander",48.936,-54.568],["🇨🇦 Montreal",45.468,-73.742],["Albany",42.748,-73.802],["Philadelphia",39.872,-75.241]]],
+  ["nap","🍕","Italy","",[["🇮🇹 Naples",40.886,14.291],["🇮🇹 Rome",41.805,12.252],["🇪🇸 Madrid",40.493,-3.572],["🇵🇹 Lisbon",38.781,-9.136],["🇵🇹 The Azores",37.741,-25.698],["Boston",42.362,-71.008]]],
+  ["osl","⛷️","Norway","",[["🇳🇴 Oslo",60.194,11.1],["🏴󠁧󠁢󠁳󠁣󠁴󠁿 Edinburgh",55.95,-3.372],["🇮🇸 Iceland",63.985,-22.606],["🇬🇱 Greenland",64.191,-51.679],["🇨🇦 Montreal",45.468,-73.742],["New York",40.639,-73.779]]],
+  ["cai","🐫","Egypt","",[["🇪🇬 Cairo",30.112,31.397],["🇬🇷 Athens",37.936,23.945],["🇨🇭 Zurich",47.458,8.548],["🇮🇪 Dublin",53.429,-6.262],["🇨🇦 St. John's",47.619,-52.752],["Boston",42.362,-71.008]]],
+  ["nbo","🦁","Kenya","",[["🇰🇪 Nairobi",-1.319,36.928],["🇳🇬 Lagos",6.577,3.321],["🇬🇭 Accra",5.605,-0.167],["🇸🇳 Dakar",14.671,-17.073],["🇵🇹 The Azores",37.741,-25.698],["New York",40.639,-73.779]]],
+  ["cpt","🐘","South Africa","",[["🇿🇦 Cape Town",-33.974,18.604],["🇳🇬 Lagos",6.577,3.321],["🇬🇭 Accra",5.605,-0.167],["🇸🇳 Dakar",14.671,-17.073],["🇧🇧 Barbados",13.075,-59.491],["🇵🇷 Puerto Rico",18.439,-66.002]]],
+  ["dxb","🏜️","Dubai","",[["🇦🇪 Dubai",25.25,55.371],["🇹🇷 Istanbul",41.275,28.732],["🇭🇺 Budapest",47.43,19.262],["🇧🇪 Brussels",50.901,4.484],["🇮🇸 Iceland",63.985,-22.606],["🇨🇦 Montreal",45.468,-73.742]]],
+  ["del","🐅","India","",[["🇮🇳 Delhi",28.556,77.095],["🇦🇪 Dubai",25.25,55.371],["🇹🇷 Istanbul",41.275,28.732],["🇨🇭 Zurich",47.458,8.548],["🇬🇧 London",51.471,-0.46],["🇨🇦 Halifax",44.881,-63.509]]],
+  ["sin","🏮","Singapore","",[["🇸🇬 Singapore",1.35,-256.006],["🇭🇰 Hong Kong",22.312,-246.085],["🇹🇼 Taipei",25.078,-238.767],["🇰🇷 Seoul",37.469,-233.549],["Anchorage",61.179,-149.993],["Seattle",47.448,-122.31],["Chicago",41.979,-87.905]]],
+  ["hnd","🗾","Japan","",[["🇯🇵 Tokyo",35.55,-220.213],["Anchorage",61.179,-149.993],["🇨🇦 Vancouver",49.194,-123.184],["Minneapolis",44.88,-93.222],["Chicago",41.979,-87.905],["Detroit",42.214,-83.354]]],
+  ["syd","🦘","Australia","",[["🇦🇺 Sydney",-33.946,-208.823],["🇳🇿 Auckland",-37.012,-185.214],["🇫🇯 Fiji",-17.762,-182.562],["Honolulu",21.318,-157.926],["Los Angeles",33.943,-118.408],["Denver",39.86,-104.674]]]
+ ],
+ boat:[
+  ["pot","🏰","Colonial Beach","",[["Colonial Beach",38.25,-76.94],["Quantico",38.52,-77.275],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@","ofjAt|uCeAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]],
+  ["gtn","🏛️","Georgetown","",[["Georgetown",38.9025,-77.063],["Lincoln Memorial",38.889,-77.055],["Hains Point",38.857,-77.03],["Reagan Airport",38.846,-77.027],["Old Town Waterfront",38.804,-77.038]],["k~jAlouCFEPK","q}jAznuCRKZUNM","q{jAjmuCHCJA","{zjAdmuCT?VFL@VJ"]],
+  ["bal","🦀","Baltimore","",[["Baltimore Harbor",39.215,-76.53],["Annapolis",38.97,-76.455],["Solomons Island",38.315,-76.4],["Point Lookout",38.03,-76.31],["Colonial Beach",38.25,-76.94],["Quantico",38.52,-77.275],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["}qkAbntCz@{@?{@f@cBvBwB|D?nAnA?lB","sbkAlitCdAeAvB?RRlL?dA]|D?lBq@xAeAvB?xAxA","uyiA~etCIeApEgEvG?xAxA","{giAj`tCHrDeAnA?nAyFlGSvB?zEg@tCeAvB?f@","suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@","ofjAt|uCeAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]],
+  ["nor","⚓","Norfolk","",[["Norfolk",36.96,-76.34],["Cape Charles",37.25,-76.05],["Tangier Island",37.82,-76.02],["Point Lookout",38.03,-76.31],["Colonial Beach",38.25,-76.94],["Quantico",38.52,-77.275],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["_egAfbtCg@g@]yAgEgEeAeA{@?sDsD","cwgAbpsCcBbBoZ?_D_D","wzhAfnsC?p@cLbL?lB","{giAj`tCHrDeAnA?nAyFlGSvB?zEg@tCeAvB?f@","suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@","ofjAt|uCeAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]],
+  ["nyh","🗽","New York Harbor","",[["New York Harbor",40.66,-74.04],["Atlantic City",39.34,-74.36],["Cape May",38.9,-74.92],["Ocean City",38.32,-75.04],["Virginia Beach",36.86,-75.93],["Tangier Island",37.82,-76.02],["Point Lookout",38.03,-76.31],["Colonial Beach",38.25,-76.94],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["glnAnroCdKeKdi@?b[b[?`C","wykAnfpCxA?tWtW?hI","g~jAniqCv[?nFnF","_ziA~pqCRSja@?fw@fw@","w~fArhsCsD?qJpJed@IsDsD","wzhAfnsC?p@cLbL?lB","{giAj`tCHrDeAnA?nAyFlGSvB?zEg@tCeAvB?f@","suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@eAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]],
+  ["nas","🏝️","the Bahamas","",[["Nassau",25.1,-77.36],["Charleston Harbor",32.74,-79.84],["Cape Hatteras",35.1,-75.3],["Virginia Beach",36.86,-75.89],["Tangier Island",37.82,-76.02],["Point Lookout",38.03,-76.31],["Colonial Beach",38.25,-76.94],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["w_p@~avCct@~f@wQfpAskCnd@ozDfEolA_I","g}~@~|zC_b@g_Bo}@gbC_q@gw@","wpcAfarCwj@gEgaAbj@","w~fArhsCsD?qJpJed@IsDsD","wzhAfnsC?p@cLbL?lB","{giAj`tCHrDeAnA?nAyFlGSvB?zEg@tCeAvB?f@","suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@eAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]],
+  ["lis","🌊","Portugal, across the ocean","",[["Lisbon",38.66,-9.32],["the Azores",37.7,-25.65],["Bermuda",32.42,-64.6],["Virginia Beach",36.86,-75.89],["Tangier Island",37.82,-76.02],["Point Lookout",38.03,-76.31],["Colonial Beach",38.25,-76.94],["Mount Vernon",38.704,-77.08],["National Harbor",38.783,-77.03],["Old Town Waterfront",38.804,-77.038]],["gojAneQnU~\\~Wn|RnKb`J","gshAbbq@~WjsAnoB~cb@n_E~ge@","gi~@nd}B_aC~qGorCrmL","w~fArhsCsD?qJpJed@IsDsD","wzhAfnsC?p@cLbL?lB","{giAj`tCHrDeAnA?nAyFlGSvB?zEg@tCeAvB?f@","suiAvguCq@?mBlBmBH{@z@?z@p@p@RlBp@dA?tC{@z@mB\\oA?oAg@eAg@yAyAg@wB]]g@Ma@O[CKMI[Ma@","_rjAnpuC@g@Kc@YQk@Fy@GSE","}vjAjmuCWFQF"]]
+ ]
 };
+const ROUTES={};for(const k in RT)ROUTES[k]=RT[k].map(a=>({id:a[0],e:a[1],name:a[2],line:a[3],st:a[4],seg:Array.isArray(a[5])?a[5]:null,town:a[5]==='town'}));
 function hav(a,b){const r=x=>x*Math.PI/180;const dLat=r(b[0]-a[0]),dLng=r(b[1]-a[1]);const s=Math.sin(dLat/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLng/2)**2;return 2*3958.8*Math.asin(Math.min(1,Math.sqrt(s)))}
 function arcPts(a,b,n){const c=[(a[0]+b[0])/2-(b[1]-a[1])*0.18,(a[1]+b[1])/2+(b[0]-a[0])*0.18];const out=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;out.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return out}
-// Stops on a run: pretend stops (like Amazon's other houses), then one stop at home for every order on the run
-function buildStops(ords,veh){
-  const P=PLACES[veh];const total=Math.min(...ords.map(o=>(SPEEDS[o.speed]||SPEEDS.regular).pretend));let picks;
-  if(P.mode==='line'){const L=P.list.length;picks=Array.from({length:total},(_,k)=>P.list[Math.min(L-1,Math.floor((k+0.5)*L/total))])}
-  else{let pool=shuffle(P.list);while(pool.length<total)pool=pool.concat(shuffle(P.list));pool=pool.slice(0,total);picks=[];let cur=[P.hub.lat,P.hub.lng];
-    while(pool.length){let bi=0,bd=1e9;pool.forEach((p,i)=>{const d=hav(cur,[p[1],p[2]]);if(d<bd){bd=d;bi=i}});const p=pool.splice(bi,1)[0];picks.push(p);cur=[p[1],p[2]]}}
-  const pk=freshPkgs(Math.max(1,picks.length));
-  const stops=picks.map((p,k)=>({kind:'pretend',name:p[0],lat:p[1],lng:p[2],pkg:pk[k%pk.length]}));
-  const names=[...new Set(ords.map(o=>o.customer))];
-  stops.push({kind:'order',ids:ords.map(o=>o.id),name:names.join(' & '),lat:HOME[0],lng:HOME[1]});
-  return stops;
+function flyPts(a,b){ // long flights bend over the globe the way real ones do; short hops get a gentle arc
+  const mi=hav(a,b);if(mi<700)return arcPts(a,b,24);const q=Math.PI/180,v=p=>[Math.cos(p[0]*q)*Math.cos(p[1]*q),Math.cos(p[0]*q)*Math.sin(p[1]*q),Math.sin(p[0]*q)];
+  const A=v(a),B=v(b),w=mi/3958.8,n=clamp(Math.round(mi/130),16,48),out=[a];let lng=a[1];
+  for(let i=1;i<n;i++){const t=i/n,s=Math.sin((1-t)*w)/Math.sin(w),u=Math.sin(t*w)/Math.sin(w);const [x,y,z]=[0,1,2].map(k=>s*A[k]+u*B[k]);
+    let g=Math.atan2(y,x)/q;while(g-lng>180)g-=360;while(g-lng<-180)g+=360;lng=g;out.push([+(Math.atan2(z,Math.hypot(x,y))/q).toFixed(3),+g.toFixed(3)])}
+  out.push(b);return out}
+function unpack(s){let i=0,a=0,b=0;const out=[];const n=()=>{let r=0,sh=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<sh;sh+=5}while(c>=32);return r&1?~(r>>1):r>>1};while(i<s.length){a+=n();b+=n();out.push([a/1000,b/1000])}return out}
+function thin(p,max){if(p.length<=max)return p;const st=(p.length-1)/(max-1);return Array.from({length:max},(_,i)=>p[Math.round(i*st)])}
+const trackBetween=(rt,a,b)=>{let out=[];for(let i=a;i<b;i++){const p=unpack(rt.seg[i]);out=out.concat(i>a?p.slice(1):p)}return out};
+const lineLen=p=>{let d=0;for(let i=1;i<p.length;i++)d+=hav(p[i-1],p[i]);return d};
+function routeMiles(rt){return rt.seg?lineLen(trackBetween(rt,0,rt.seg.length)):lineLen(rt.town?[rt.st[0].slice(1),HOME]:rt.st.map(s=>s.slice(1)).concat([HOME]))}
+function pickRoutes(veh,n){ // routes the family hasn't done lately come first
+  const all=ROUTES[veh];const ran=vals(Sync.state.runs).filter(r=>r.vehicle===veh&&r.route).sort((a,b)=>b.started-a.started).map(r=>r.route.id);
+  const recent=[...new Set([...ran,...(store.get('vds-routes',{})[veh]||[])])].slice(0,Math.floor(all.length*.6));
+  const fresh=shuffle(all.filter(r=>!recent.includes(r.id)));return fresh.concat(all.filter(r=>recent.includes(r.id))).slice(0,n)}
+function rememberRoute(veh,id){const m=store.get('vds-routes',{});m[veh]=[id,...(m[veh]||[]).filter(x=>x!==id)].slice(0,30);store.set('vds-routes',m)}
+// Stops on a run: pretend stops (like Amazon's other houses), then one stop at home for every order on the run.
+// Which stops get used changes every time, so even the same route is a different trip.
+function buildTrip(ords,veh,rt){
+  const total=Math.min(...ords.map(o=>(SPEEDS[o.speed]||SPEEDS.regular).pretend));const h=rt.st[0];const last=rt.st.length-(rt.seg?2:1);
+  const hub={name:h[0].startsWith('Valvonestone')?h[0]:`${HUBWORD[veh]} (${h[0]})`,lat:h[1],lng:h[2]};let idx=[];
+  if(rt.town){let pool=shuffle(rt.st.slice(1).map((_,i)=>i+1)).slice(0,total);let cur=[h[1],h[2]];
+    while(pool.length){pool.sort((a,b)=>hav(cur,rt.st[a].slice(1))-hav(cur,rt.st[b].slice(1)));const k=pool.shift();idx.push(k);cur=rt.st[k].slice(1)}}
+  else for(let k=0;k<Math.min(total,last);k++){const lo=1+Math.floor(k*last/total),hi=Math.max(lo,Math.floor((k+1)*last/total));idx.push(rand(lo,hi))}
+  const pk=freshPkgs(Math.max(1,idx.length));
+  const stops=idx.map((i,k)=>({kind:'pretend',name:rt.st[i][0],lat:rt.st[i][1],lng:rt.st[i][2],pkg:pk[k%pk.length]}));
+  stops.push({kind:'order',ids:ords.map(o=>o.id),name:[...new Set(ords.map(o=>o.customer))].join(' & '),lat:HOME[0],lng:HOME[1]});
+  let geo=null;
+  if(rt.seg){let a=0;geo=[...idx,rt.seg.length].map(b=>{const p=thin(trackBetween(rt,a,b),110);a=b;return p});geo[geo.length-1].push(HOME.slice())}
+  else if(veh==='plane')geo=straightLegs({vehicle:veh,hub,stops});
+  return {hub,stops,geo};
 }
 function straightLegs(r){const v=r.vehicle||'truck';const out=[];let prev=[r.hub.lat,r.hub.lng];
-  vals(r.stops).forEach(s=>{const b=[s.lat,s.lng];out.push(v==='plane'?arcPts(prev,b,24):[prev,b]);prev=b});return out}
+  vals(r.stops).forEach(s=>{const b=[s.lat,s.lng];out.push(v==='plane'?flyPts(prev,b):[prev,b]);prev=b});return out}
 function legsFor(r){const g=vals(r.geo).map(l=>vals(l).map(p=>vals(p)));return g.length===vals(r.stops).length?g:straightLegs(r)}
 function measure(legs){return legs.map(pts=>{const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return {pts,cum,total:cum[cum.length-1]}})}
 function pointAt(M,pos){const n=M.length;let i=Math.floor(pos),f=pos-i;if(i>=n){i=n-1;f=1}if(i<0){i=0;f=0}
@@ -694,7 +807,7 @@ async function roadLegs(r){ // real roads for the truck, from the free OSRM rout
       try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),7000);
         const res=await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ctl.signal});clearTimeout(tm);
         const j=await res.json();let c=j.routes[0].geometry.coordinates.map(([x,y])=>[+y.toFixed(5),+x.toFixed(5)]);
-        if(c.length>60){const st=(c.length-1)/59;c=Array.from({length:60},(_,q)=>c[Math.round(q*st)])}
+        c=thin(c,100);
         c[0]=a;c[c.length-1]=b;legs[i-1]=c}catch(e){legs[i-1]=[a,b]}}))}
   return legs;
 }
@@ -810,7 +923,7 @@ const sfx={ding(){tone(880,.35,'sine',.2);tone(1320,.5,'sine',.14,.12)},tick(){t
 function hornOn(){const a=ac();if(!a||!soundOn||hornNodes)return;const h=curVeh().horn;const g=a.createGain();g.gain.setValueAtTime(0.0001,a.currentTime);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
   const os=h.f.map(f=>{const o=a.createOscillator();o.type=h.type;o.frequency.value=f;o.connect(lp);o.start();return o});lp.connect(g);g.connect(a.destination);g.gain.exponentialRampToValueAtTime(.16,a.currentTime+.03);hornNodes={os,g}}
 function hornOff(){if(!hornNodes||!AC)return;const {os,g}=hornNodes;const t=AC.currentTime;g.gain.setTargetAtTime(0.0001,t,.03);os.forEach(o=>o.stop(t+.2));hornNodes=null}
-function say(text){if(!soundOn||!('speechSynthesis' in window))return;try{const clean=text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function say(text){if(!soundOn||!('speechSynthesis' in window))return;try{const clean=text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{E0020}-\u{E007F}]/gu,'').trim();if(!clean)return;const u=new SpeechSynthesisUtterance(clean);u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- ui helpers ---------- */
 let toastT;
@@ -833,16 +946,27 @@ class MapView{
     if(this.m)return true;const el=document.getElementById(this.id);
     if(!window.L){if(!el.dataset.nomap){el.dataset.nomap=1;el.innerHTML='<div class="noMap">🗺️ The map needs the internet.<br>Everything else still works!</div>'}return false}
     if(!el.offsetParent)return false;
-    this.m=L.map(el,{scrollWheelZoom:false,zoomControl:!this.mini,attributionControl:true});
+    this.m=L.map(el,{scrollWheelZoom:false,zoomControl:!this.mini,attributionControl:true,zoomAnimation:!this.mini});if(this.mini)this.setupCab(el);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(this.m);
     this.g=L.layerGroup().addTo(this.m);this.m.setView(HOME,14);return true;
   }
-  pad(){const big=this.mini&&document.getElementById('dmapWrap').classList.contains('big');return this.mini&&!big?[8,8]:[28,28]}
-  fix(){if(this.m)setTimeout(()=>{this.m.invalidateSize();if(this.fit)this.m.fitBounds(this.fit,{padding:this.pad()})},300)}
+  pad(){return this.mini?[34,48]:[28,28]}
+  setupCab(el){ // the driver's map follows the vehicle, but gets out of the way when little fingers explore
+    this.hold=0;const m=this.m;m.on('dragstart',()=>{this.hold=1e15});m.on('dragend',()=>{this.hold=performance.now()+5000});
+    el.addEventListener('touchstart',e=>{if(e.touches.length>1)this.hold=performance.now()+8000},{passive:true});m.on('dblclick',()=>{this.hold=performance.now()+6000});
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(el.offsetHeight){m.invalidateSize({animate:false});this.refit()}}).observe(el)}
+  refit(){this.leg=-1;this.hold=0;if(this.m&&this.fit&&!(this.mini&&followOn))this.m.fitBounds(this.fit,{padding:this.pad(),animate:false})}
+  fix(){if(this.m)setTimeout(()=>{this.m.invalidateSize();this.refit()},300)}
+  track(p){ // centre halfway between the vehicle and the next stop, so both stay in view
+    const now=performance.now();if(now<this.hold)return;const m=this.m,size=m.getSize();if(!size.x||!size.y)return;
+    const E=this.M[p.i].pts[this.M[p.i].pts.length-1],mid=[(p.pt[0]+E[0])/2,(p.pt[1]+E[1])/2];
+    if(this.leg!==p.i){this.leg=p.i;this.legZ=clamp(m.getBoundsZoom(L.latLngBounds(this.M[p.i].pts),false,L.point(44,60)),2,15);m.setView(mid,this.legZ,{animate:false});return}
+    if(m.getZoom()!==this.legZ){m.setView(mid,this.legZ,{animate:false});return}
+    const d=m.latLngToContainerPoint(mid).subtract(size.divideBy(2));if(Math.abs(d.x)>=2||Math.abs(d.y)>=2)m.panBy([Math.round(d.x),Math.round(d.y)],{animate:false})}
   show(r,mineIdx){if(!this.ready())return;const sig=r?`${r.id}|${vals(r.geo).length}|${mineIdx}`:'home';if(sig!==this.sig){this.sig=sig;this.build(r,mineIdx)}}
   build(r,mineIdx){
-    this.g.clearLayers();this.stopMk=[];this.vm=null;this.M=null;this.lastDone=-1;this._lastDrawn=-9;
+    this.g.clearLayers();this.stopMk=[];this.vm=null;this.M=null;this.lastDone=-1;this._lastDrawn=-9;this.leg=-1;this.nextLbl=-1;
     if(!r){L.marker(HOME,{icon:divIcon('<div class="mk me">⭐</div>',34)}).bindTooltip('Home',{permanent:true,direction:'top',offset:[0,-16]}).addTo(this.g);this.fit=null;this.m.setView(HOME,14);return}
     const v=vehOf(r);this.M=measure(legsFor(r));const all=[].concat(...this.M.map(l=>l.pts));
     L.polyline(all,{color:v.color,weight:6,opacity:.5,dashArray:r.vehicle==='plane'?'2 10':r.vehicle==='train'?'12 6':null}).addTo(this.g);
@@ -864,12 +988,18 @@ class MapView{
       if(r.vehicle==='plane'){const th=Math.atan2(p.dir[0],p.dir[1]*Math.cos(p.pt[0]*Math.PI/180))*180/Math.PI;sp.style.transform=`rotate(${45-th}deg)`}
       else sp.style.transform=p.dir[1]>0?'scaleX(-1)':'none';
     }
-    if(Math.abs(this.disp-this._lastDrawn)>0.002){this._lastDrawn=this.disp;this.doneLine.setLatLngs(traveled(this.M,this.disp))}
+    if(this.mini&&followOn)this.track(p);
+    if(Math.abs(this.disp-this._lastDrawn)>0.003){this._lastDrawn=this.disp;this.doneLine.setLatLngs(traveled(this.M,this.disp))}
     const d=r.done||0;if(d!==this.lastDone){this.lastDone=d;this.stopMk.forEach((mk,i)=>{const e=mk.getElement();const div=e&&e.firstElementChild;if(div&&i<d&&!div.classList.contains('me')){div.classList.add('done');div.textContent='✓'}})}
+    if(this.mini&&d!==this.nextLbl){const S0=stopsOf(r),old=this.stopMk[this.nextLbl],mk=this.stopMk[d];this.nextLbl=d; // name the next stop on the map
+      if(old){old.unbindTooltip();old.bindTooltip(S0[this.stopMk.indexOf(old)].name)}
+      if(mk){mk.unbindTooltip();mk.bindTooltip(S0[d].kind==='order'?'⭐ Home!':S0[d].name,{permanent:true,direction:'top',offset:[0,-13]})}}
   }
 }
 const trackMap=new MapView('map'),driveMap=new MapView('dmap',true);
-$('#mapToggle').onclick=()=>{const w=$('#dmapWrap');const big=w.classList.toggle('big');$('#mapToggle').textContent=big?'✕ Close map':'⤢';driveMap.fix();sfx.pop()};
+let viewMode=store.get('vds-view','both'),followOn=store.get('vds-follow',true);
+$$('#viewPill button').forEach(b=>b.onclick=()=>{viewMode=b.dataset.m;store.set('vds-view',viewMode);sfx.pop()});
+$('#mapFollow').onclick=()=>{followOn=!followOn;store.set('vds-follow',followOn);driveMap.refit();sfx.pop()};
 function fitDrive(){ // make the cab exactly fill the screen between the header and the tabs
   const h=window.innerHeight-$('.top').offsetHeight-$('#nav').offsetHeight-16;
   document.documentElement.style.setProperty('--cabH',Math.max(400,h)+'px');if(tab==='drive')driveMap.fix()}
@@ -993,8 +1123,8 @@ function renderTrack(){
   $('#whereBtn').classList.toggle('hidden',o.status==='paid');
   const due=$('#dueBox');
   if(o.status==='paid'){setText($('#dueLbl'),'💵 Paid');setText($('#dueAmt'),money(o.total));$('#countBtn').textContent='🧾 Receipt'}
-  else{const tx=txnOf(o);setText($('#dueLbl'),tx==='request'?'💵 Pay now:':'💵 Have ready:');setText($('#dueAmt'),money(o.total));
-    $('#countBtn').textContent=tx==='request'?'💸 Pay now!':tx==='paid'?'🪙 Waiting…':'💵 Count money'}
+  else{const tx=txnOf(o),rd=readyOf(o);setText($('#dueLbl'),tx==='request'?'💵 Pay now:':rd?'✅ Money ready:':'💵 Have ready:');setText($('#dueAmt'),money(rd&&!tx?rd.given:o.total));
+    $('#countBtn').textContent=tx==='request'?'💸 Pay now!':tx==='paid'?'🪙 Waiting…':rd?'Count again':'💵 Count money'}
   due.style.borderColor=o.status==='atdoor'?'var(--orange)':'';
   const si=STEP_OF[o.status];
   setHTML($('#steps'),STEPS.map(([e,l],k)=>`<div class="step ${k<si?'done':k===si?'now':''}"><b>${k===3?v.e:e}</b>${l}</div>`).join(''));
@@ -1008,15 +1138,15 @@ function liveTrack(dt){ // every frame: status line, speed, map
   const o=order(viewId);if(!o)return;const r=run(o.runId);const v=vehOf(o);
   let big='',eta='',spd='';
   if(o.status==='queued'){const p=queued().findIndex(x=>x.id===o.id)+1;big=`#${p} in line`;eta=`Waiting for a driver ${v.e}`}
-  else if(o.status==='picking'){big='Picking out your stuff! 🔎';eta=`${esc(o.driver)} is loading the ${v.name.toLowerCase()}`}
+  else if(o.status==='picking'){big='Picking out your stuff! 🔎';eta=`${esc(o.driver)} is loading the ${v.name.toLowerCase()}${r&&r.route?` in ${r.route.e} ${esc(r.route.name)}`:''}`}
   else if(o.status==='enroute'&&r){const away=(o.stop||0)-(r.done||0);const mi=milesLeft(measuredFor(r),r.pos||0,o.stop||0);
-    big=away>0?`${away} stop${away===1?'':'s'} away`:'You\'re next! 🎉';eta=`${mi<10?mi.toFixed(1):Math.round(mi)} miles away`;
+    big=away>0?`${away} stop${away===1?'':'s'} away`:'You\'re next! 🎉';eta=`${mi<10?mi.toFixed(1):Math.round(mi).toLocaleString()} miles away${r.route?` · from ${r.route.e} ${esc(r.route.name)}`:''}`;
     const st=stopsOf(r)[r.done||0];
     spd=r.at&&st?`${v.e} Stopped at <b>${esc(st.kind==='order'?'home':st.name)}</b>`:`${v.e} going <b>${Math.round(r.spd||0)}</b> ${v.unit}`}
   else if(o.status==='atdoor'){const tx=txnOf(o);
     if(tx==='request'){big='Time to pay! 💵';eta=`${esc(o.driver)} is waiting for ${money(o.total)}`}
     else if(tx==='paid'){big='Getting your change… 🪙';eta=`You paid ${money(o.txn.given)}`}
-    else{big='Driver is at your door! 🚪';eta='Get your money ready!'}}
+    else{big='Driver is at your door! 🚪';eta=readyOf(o)?'Your money is ready! ✅':'Get your money ready!'}}
   else if(o.status==='paid'){big='Delivered & paid ✅';eta=`at ${clock(o.pay&&o.pay.paidAt)}`}
   setText($('#stopsAway'),big);setHTML($('#eta'),eta);
   const vs=$('#vSpeed');vs.classList.toggle('hidden',!spd);if(spd)setHTML(vs,spd);
@@ -1030,7 +1160,7 @@ $('#whereBtn').onclick=()=>{const o=order(viewId);if(!o)return;sfx.pop();
   Sync.set({[`orders/${o.id}/msgs/${k}`]:{from:ME.name,text:'📞 Where are you?',kind:'ask',t:Date.now()}});toast(`📞 Asked ${o.driver}!`)};
 $('#cancelBtn').onclick=()=>{const o=order(viewId);if(!o||o.status!=='queued')return;if(confirm(`Cancel order #${o.num}?`)){Sync.set({[`orders/${o.id}/status`]:'cancelled'});viewId=null;toast('Order cancelled')}};
 $('#countBtn').onclick=()=>{const o=order(viewId);if(!o)return;const tx=txnOf(o);
-  if(o.status==='paid')showReceipt(o);else if(tx==='request')customerPay(o);else if(tx==='paid')toast(`Waiting for ${o.driver} to give your change 🪙`);else moneyCounter(o,'customer')};
+  if(o.status==='paid')showReceipt(o);else if(tx==='request')customerPay(o);else if(tx==='paid')toast(`Waiting for ${o.driver} to give your change 🪙`);else customerPay(o,true)};
 
 /* ---------- QUEUE (driver) ---------- */
 let selQ=new Set();
@@ -1056,17 +1186,26 @@ function renderQueue(){
   const sb=$('#startRun');sb.classList.toggle('hidden',!selQ.size||!!r);
   if(sv)sb.textContent=`${VEH[sv].e} Start run · ${selQ.size} order${selQ.size===1?'':'s'}`;
 }
-$('#startRun').onclick=()=>{
+$('#startRun').onclick=()=>{ // pick where this trip starts
   if(!selQ.size||myRun())return;
-  const ords=queued().filter(o=>selQ.has(o.id));const veh=ords[0].vehicle||'truck';
-  const rid='r'+Date.now().toString(36)+rand(10,99);
-  const stops=buildStops(ords,veh);const hub=PLACES[veh].hub;
-  const upd={['runs/'+rid]:{id:rid,vehicle:veh,driver:ME.name,device:ME.device,hub,stops,phase:'picking',done:0,pos:0,spd:0,at:false,started:Date.now()}};
-  stops.forEach((s,i)=>{if(s.kind==='order')s.ids.forEach(id=>{upd[`orders/${id}/status`]='picking';upd[`orders/${id}/runId`]=rid;upd[`orders/${id}/stop`]=i;upd[`orders/${id}/driver`]=ME.name})});
-  Sync.set(upd);selQ.clear();S.pos=0;S.atStop=false;S.runId=rid;S.gear='P';S.speed=0;sfx.ding();
-  if(veh==='truck')roadLegs(run(rid)).then(legs=>{if(run(rid))Sync.set({[`runs/${rid}/geo`]:legs})});
-  say('Time to pick out the stuff!');showTab('drive');
+  const veh=selVeh(),v=VEH[veh],opts=pickRoutes(veh,4),dice=opts[3];
+  const s=openSheet(`<div class="bigE">${v.e}🗺️</div><h2>Where should we start?</h2>${opts.slice(0,3).map(rt=>`<button class="routeBtn" data-r="${rt.id}"><span class="e">${rt.e}</span><span><b>${esc(rt.name.charAt(0).toUpperCase()+rt.name.slice(1))}</b><small>${rt.line?esc(rt.line)+' · ':''}${rt.town?'around town':Math.round(routeMiles(rt)).toLocaleString()+' miles'}</small></span></button>`).join('')}
+    <button class="routeBtn dice" data-r="${dice.id}"><span class="e">🎲</span><span><b>Surprise me!</b><small>A mystery trip</small></span></button>
+    <div class="btns"><button class="alt" id="rtNo">Not yet</button></div>`);
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{closeSheet();beginRun(veh,ROUTES[veh].find(r=>r.id===b.dataset.r))});
+  s.querySelector('#rtNo').onclick=closeSheet;sfx.pop();say('Where should we start?');
 };
+function beginRun(veh,rt){
+  const ords=queued().filter(o=>selQ.has(o.id));if(!ords.length||myRun()){toast('That order is already taken!');return}
+  const rid='r'+Date.now().toString(36)+rand(10,99);
+  const {hub,stops,geo}=buildTrip(ords,veh,rt);
+  const upd={['runs/'+rid]:{id:rid,vehicle:veh,driver:ME.name,device:ME.device,hub,stops,geo,route:{id:rt.id,e:rt.e,name:rt.name},phase:'picking',done:0,pos:0,spd:0,at:false,started:Date.now()}};
+  stops.forEach((s,i)=>{if(s.kind==='order')s.ids.forEach(id=>{upd[`orders/${id}/status`]='picking';upd[`orders/${id}/runId`]=rid;upd[`orders/${id}/stop`]=i;upd[`orders/${id}/driver`]=ME.name})});
+  rememberRoute(veh,rt.id);Sync.set(upd);selQ.clear();S.pos=0;S.atStop=false;S.runId=rid;S.gear='P';S.speed=0;sfx.ding();
+  if(veh==='truck')roadLegs(run(rid)).then(legs=>{const r=run(rid);if(r&&r.phase!=='done')Sync.set({[`runs/${rid}/geo`]:legs})});
+  toast(`${rt.e} Starting in ${rt.name}!`);say(`We're starting in ${rt.name}! Time to pick out the stuff.`);showTab('drive');
+}
+const nextStopName=r=>{const s=stopsOf(r)[r.done||0];return !s?'':s.kind==='order'?'home':s.name};
 
 /* ---------- PICKING (driver) ---------- */
 function renderPick(){
@@ -1075,7 +1214,7 @@ function renderPick(){
   if(!picking){P.classList.add('hidden');return}
   P.classList.remove('hidden');
   const ids=runOrderIds(r);let all=true;
-  let h=`<h3>🔎 Pick out the stuff!</h3><div style="font-size:14px;color:#6b6457">Tap each thing to load it on the ${vehOf(r).name.toLowerCase()}.</div>`;
+  let h=`<h3>🔎 Pick out the stuff!</h3><div style="font-size:14px;color:#6b6457">Tap each thing to load it on the ${vehOf(r).name.toLowerCase()}.${r.route?` ${r.route.e} Starting in <b>${esc(r.route.name)}</b>.`:''}</div>`;
   ids.forEach(id=>{const o=order(id);if(!o)return;h+=`<div class="pickFor">${esc(o.customer)} · #${o.num}</div><div class="pickGrid">`;
     itemsOf(o).forEach((it,i)=>{const d=o.picked&&o.picked[i];if(!d)all=false;h+=`<button class="pItem ${d?'done':''}" data-o="${id}" data-i="${i}"><span>${esc(it.emoji)}</span>${esc(it.name)}${it.qty>1?' ×'+it.qty:''}${d?' ✅':''}</button>`});h+='</div>'});
   h+=`<button class="bigBtn" id="loadGo" ${all?'':'disabled'}>📦 Load up & go!</button>`;
@@ -1083,12 +1222,12 @@ function renderPick(){
   P.querySelectorAll('.pItem').forEach(b=>b.onclick=()=>{const o=order(b.dataset.o);const i=b.dataset.i;const now=!(o.picked&&o.picked[i]);
     Sync.set({[`orders/${o.id}/picked/${i}`]:now});if(now){sfx.pop();say(itemsOf(o)[i].name)}});
   const lg=$('#loadGo');if(lg)lg.onclick=()=>{const upd={[`runs/${r.id}/phase`]:'driving',[`runs/${r.id}/pos`]:0};ids.forEach(id=>upd[`orders/${id}/status`]='enroute');
-    Sync.set(upd);S.pos=0;S.gear='P';sfx.fanfare();toast(`${vehOf(r).e} All loaded! Tap D, then hold ${vehOf(r).gas}`);say('All loaded! Let\'s go!')};
+    Sync.set(upd);S.pos=0;S.gear='P';sfx.fanfare();toast(`${vehOf(r).e} All loaded! Tap D, then hold ${vehOf(r).gas}`);say(`${r.vehicle==='train'?'All aboard!':r.vehicle==='plane'?'Ready for takeoff!':r.vehicle==='boat'?'Anchors up!':'All loaded!'} First stop, ${nextStopName(r)}!`)};
 }
 
 /* ---------- PAYMENT ---------- */
 function moneyCounter(o,mode){
-  let given=[],keep=false,paid=false;
+  let given=(draftOf('d'+o.id).given||[]).slice(),keep=false,paid=false;
   const total=o.total;
   const s=openSheet(`<h2>${mode==='driver'?'💵 Collect the cash':'💵 Count your money'}</h2>
     <div class="payHead">${mode==='driver'?`${FACES[o.customer]||'🏠'} ${esc(o.customer)} · order #${o.num}`:`Order #${o.num}`}</div>
@@ -1104,7 +1243,7 @@ function moneyCounter(o,mode){
     <div class="btns">${mode==='driver'?'<button id="mOk" style="background:var(--cash)">✅ Got the money!</button>':''}<button class="alt" id="mClose">${mode==='driver'?'Not yet':'Close'}</button></div>`);
   const sum=()=>given.reduce((a,b)=>a+b,0);
   function upd(){
-    const g=sum(),chg=g-total;
+    const g=sum(),chg=g-total;setDraft('d'+o.id,given.length&&!paid?{given}:null);
     s.querySelector('#mGiven b').textContent=money(g);
     const cb=s.querySelector('#mChg');cb.classList.toggle('short',chg<0);cb.firstChild.textContent=chg<0?'Need':'Change';
     cb.querySelector('b').textContent=money(Math.abs(chg));
@@ -1125,7 +1264,7 @@ function moneyCounter(o,mode){
   s.querySelector('#mClose').onclick=closeSheet;
   const ok=s.querySelector('#mOk');
   if(ok)ok.onclick=()=>{
-    const g=sum();if(g<total||paid)return;paid=true;
+    const g=sum();if(g<total||paid)return;paid=true;setDraft('d'+o.id,null);
     const chg=g-total;const pay={given:g,total,change:keep?0:chg,tip:keep?chg:0,paidAt:Date.now(),receipt:'R'+rand(1000,9999),driver:ME.name};
     const next=completeStop(o,pay);
     s.querySelector('#mDone').innerHTML=`<div class="stamp">PAID ✅</div><p>${pay.change?`Give back <b>${money(pay.change)}</b> change`:'No change needed'}${pay.tip?` · <b>${money(pay.tip)}</b> tip 💛`:''}</p>`;
@@ -1150,15 +1289,38 @@ function requestPay(o){
 function driverWait(o){
   paySheetFor='w'+o.id;
   const s=openSheet(`<div class="bigE">📱💵</div><h2>Waiting for ${esc(o.customer)} to pay…</h2>
-    <p>${esc(o.customer)} owes <b>${money(o.total)}</b>.<br>They pay on their phone.</p><div class="waitDots">💵💵💵</div>
+    <p>${esc(o.customer)} owes <b>${money(o.total)}</b>.<br>${readyOf(o)?'Their money is already counted! ✅':'They pay on their phone.'}</p><div class="waitDots">💵💵💵</div>
     <div class="btns"><button id="wIn" class="alt">They're paying in person</button><button id="wOk">OK</button></div>`);
   s.querySelector('#wIn').onclick=()=>moneyCounter(o,'driver');s.querySelector('#wOk').onclick=closeSheet;
 }
+// Money counted ahead of time: saved on the order, so at the door it is one tap to hand over.
+const readyOf=o=>{const r=o&&o.ready;return r&&r.given>=o.total?r:null};
+const draftOf=k=>store.get('vds-drafts',{})[k]||{};   // half-counted money survives closing the sheet
+function setDraft(k,d){const m=store.get('vds-drafts',{});delete m[k];if(d)m[k]=d;const ks=Object.keys(m);ks.slice(0,Math.max(0,ks.length-12)).forEach(x=>delete m[x]);store.set('vds-drafts',m)}
+const pile=l=>`<div class="cashPile">${vals(l).map(b=>`<div class="bill">$${b}</div>`).join('')}</div>`;
+function handOver(o,s,p){ // p: {given,expect,tip,firstTry}
+  Sync.set({[`orders/${o.id}/txn`]:{stage:'paid',given:p.given,expect:p.expect,tip:p.tip,t:Date.now(),firstTry:!!p.firstTry}});setDraft(o.id,null);sfx.cash();
+  say(p.expect?`You paid ${p.given} dollars. Wait for ${p.expect} dollars change.`:'Paid! Thank you!');paySheetFor='c'+o.id;
+  s.innerHTML=`<div class="stamp">SENT ✅</div><h2>You paid ${money(p.given)}!</h2>
+    <p>${p.expect?`${esc(o.driver)} will give you <b>${money(p.expect)}</b> change.`:p.tip?`${esc(o.driver)} gets a ${money(p.tip)} tip 💛`:'Exactly right!'}</p>
+    <div class="waitDots">${p.expect?'🪙🪙🪙':'🎉🎉🎉'}</div><div class="btns"><button id="pOk">OK</button></div>`;
+  s.querySelector('#pOk').onclick=closeSheet;
+}
+function payReady(o,p){
+  paySheetFor='c'+o.id;
+  const s=openSheet(`<div class="bigE">🚪💵</div><h2>${esc(o.driver||'The driver')} is here!</h2><p>You owe <b>${money(o.total)}</b>. Your money is all counted! 🎉</p>${pile(p.bills)}
+    <p>${p.expect?`You get <b>${money(p.expect)}</b> change back.`:p.tip?`${esc(o.driver||'The driver')} keeps <b>${money(p.tip)}</b> as a tip 💛`:'Exactly right, no change.'}</p>
+    <button class="bigBtn" id="hGo">🤝 Hand over ${money(p.given)}</button><div class="btns"><button class="alt" id="hAgain">Count again</button><button class="alt" id="hLater">Not yet</button></div>`);
+  s.querySelector('#hGo').onclick=()=>handOver(o,s,p);s.querySelector('#hLater').onclick=closeSheet;
+  s.querySelector('#hAgain').onclick=()=>{closeSheet();customerPay(o,false,true)};
+}
 function billsHTML(list){return `<div class="bills">${list.map(b=>`<button class="bill" data-b="${b}">$${b}</button>`).join('')}</div>`}
-function customerPay(o){
-  if(paySheetFor==='c'+o.id)return;paySheetFor='c'+o.id;
-  let given=[],answer='',keep=false,tries=0;const total=o.total;
-  const s=openSheet(`<div class="bigE">🚪💵</div><h2>Pay ${esc(o.driver||'the driver')}!</h2><p>Your order is at the door. Pay with cash.</p>
+function customerPay(o,early,recount){ // early = counting ahead, before the driver asks
+  if(!early&&paySheetFor==='c'+o.id)return;
+  if(!early&&!recount&&readyOf(o)){payReady(o,readyOf(o));return}
+  paySheetFor=(early?'e':'c')+o.id;
+  const dr=draftOf(o.id);let given=(dr.given||[]).slice(),answer=dr.answer||'',keep=!!dr.keep,tries=0;const total=o.total;
+  const s=openSheet(`${early?`<div class="bigE">💵</div><h2>Get your money ready!</h2><p>Count it now and it will be waiting when the driver comes.</p>`:`<div class="bigE">🚪💵</div><h2>Pay ${esc(o.driver||'the driver')}!</h2><p>Your order is at the door. Pay with cash.</p>`}
     ${itemsReceipt(o)}
     <div class="moneyRow"><div class="mBox due">You owe<b>${money(total)}</b></div><div class="mBox" id="pGiven">You give<b>$0</b></div><div class="mBox chg" id="pChg">Change<b>?</b></div></div>
     <div class="stepLbl">1️⃣ Tap the money you hand over:</div>
@@ -1168,8 +1330,8 @@ function customerPay(o){
     <div id="pStep2" class="hidden"><div class="stepLbl">2️⃣ How much change should you get back?</div>
       <div class="ansBox" id="pAns">$?</div>
       <div class="keypad">${['1','2','3','4','5','6','7','8','9','⌫','0','C'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
-      <label class="keep"><input type="checkbox" id="pKeep"> Let ${esc(o.driver||'the driver')} keep the change as a tip 💛</label></div>
-    <div class="btns"><button id="pSend" style="background:var(--cash)">💸 Pay</button><button id="pLater" class="alt">Not yet</button></div>`);
+      <label class="keep"><input type="checkbox" id="pKeep" ${keep?'checked':''}> Let ${esc(o.driver||'the driver')} keep the change as a tip 💛</label></div>
+    <div class="btns"><button id="pSend" style="background:var(--cash)"></button><button id="pLater" class="alt">Not yet</button></div>`);
   const sum=()=>given.reduce((a,b)=>a+b,0);
   const msg=(t,cls)=>{const m=s.querySelector('#pMsg');m.textContent=t;m.className='payMsg'+(cls?' '+cls:'')};
   function upd(){
@@ -1185,7 +1347,7 @@ function customerPay(o){
     else{msg(keep?`${money(chg)} tip for ${o.driver} 💛`:'Now work out your change 👇','ok');ok=keep||answer!==''}
     s.querySelector('#pStep2').classList.toggle('hidden',!(chg>0&&extra===undefined));
     s.querySelector('#pAns').textContent=keep?'tip 💛':(answer?'$'+answer:'$?');
-    send.disabled=!ok;send.style.opacity=ok?1:.4;send.textContent=g?`💸 Pay ${money(g)}`:'💸 Pay';
+    send.disabled=!ok;send.style.opacity=ok?1:.4;send.textContent=early?'✅ My money is ready!':g?`💸 Pay ${money(g)}`:'💸 Pay';setDraft(o.id,given.length?{given,answer,keep}:null);
   }
   s.querySelectorAll('.bill').forEach(b=>b.onclick=()=>{given.push(+b.dataset.b);answer='';sfx.cash();upd()});
   s.querySelectorAll('.keypad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;tone(520,.05,'sine',.1);
@@ -1193,20 +1355,17 @@ function customerPay(o){
   s.querySelector('#pUndo').onclick=()=>{given.pop();answer='';upd()};
   s.querySelector('#pClear').onclick=()=>{given=[];answer='';upd()};
   s.querySelector('#pKeep').onchange=e=>{keep=e.target.checked;upd()};
-  s.querySelector('#pCalc').onclick=()=>{closeSheet();showTab('calc');toast('When you\'re ready, go to 📍 Track and tap 💵 Pay now!')};
+  s.querySelector('#pCalc').onclick=()=>{closeSheet();showTab('calc');toast(`Your money is saved! Go back to 📍 Track and tap 💵 ${early?'Count money':'Pay now'}`)};
   s.querySelector('#pLater').onclick=closeSheet;
   s.querySelector('#pSend').onclick=()=>{
     const g=sum(),chg=g-total;if(g<total)return;
     if(chg>0&&!keep&&+answer!==chg){tries++;answer='';const box=s.querySelector('.sheet')||s;s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
       tone(200,.25,'square',.08);msg(tries>=2?`Not quite! Hint: ${g} − ${total} = ${chg}`:'Hmm, not quite! Count again, or use the 🧮 Calculator','bad');
       say(tries>=2?`Not quite. ${g} minus ${total} is ${chg}`:'Not quite! Try again');upd();msg(tries>=2?`Not quite! Hint: ${g} − ${total} = ${chg}`:'Hmm, not quite! Count again, or use the 🧮 Calculator','bad');return}
-    const t={stage:'paid',given:g,expect:keep?0:chg,tip:keep?chg:0,t:Date.now(),firstTry:tries===0};
-    Sync.set({[`orders/${o.id}/txn`]:t});sfx.cash();
-    say(chg>0&&!keep?`Correct! You paid ${g} dollars. Wait for ${chg} dollars change.`:'Paid! Thank you!');
-    paySheetFor='c'+o.id;
-    s.innerHTML=`<div class="stamp">SENT ✅</div><h2>You paid ${money(g)}!</h2>
-      <p>${chg>0&&!keep?`${esc(o.driver)} will give you <b>${money(chg)}</b> change.`:keep?`${esc(o.driver)} gets a ${money(chg)} tip 💛`:'Exactly right!'}</p>
-      <div class="waitDots">${chg>0&&!keep?'🪙🪙🪙':'🎉🎉🎉'}</div><div class="btns"><button id="pOk">OK</button></div>`;
+    const p={given:g,bills:given.slice(),expect:keep?0:chg,tip:keep?chg:0,firstTry:tries===0};
+    if(!early||txnOf(order(o.id))==='request'){handOver(o,s,p);return}
+    Sync.set({[`orders/${o.id}/ready`]:p});sfx.cash();say('Your money is ready!');
+    s.innerHTML=`<div class="stamp">READY ✅</div>${pile(p.bills)}<h2>${money(g)} is ready!</h2><p>${p.expect?`You'll get <b>${money(p.expect)}</b> change back.`:p.tip?`<b>${money(p.tip)}</b> is a tip 💛`:'Exactly right!'}<br>When the driver comes, just hand it over.</p><div class="btns"><button id="pOk">OK</button></div>`;
     s.querySelector('#pOk').onclick=closeSheet;
   };
   upd();
@@ -1251,7 +1410,7 @@ function completeStop(o,pay){
   if(!stillUnpaid.length){upd[`runs/${r.id}/done`]=done;upd[`runs/${r.id}/at`]=false}
   const st=ME.stats;st.deliveries++;st.cash+=pay.total;st.tips+=pay.tip;if(pay.change>0)st.changes++;if(S.lights)st.night++;
   if(r.vehicle&&r.vehicle!=='truck')st['v'+r.vehicle]=(st['v'+r.vehicle]||0)+1;
-  if(done>=n){upd[`runs/${r.id}/phase`]='done';upd[`runs/${r.id}/ended`]=Date.now();st.runs++;const ids=runOrderIds(r);if(ids.length>=2)st.bigrun++;
+  if(done>=n){upd[`runs/${r.id}/phase`]='done';upd[`runs/${r.id}/ended`]=Date.now();upd[`runs/${r.id}/geo`]=null;st.runs++;const ids=runOrderIds(r);if(ids.length>=2)st.bigrun++;
     const pays=ids.map(id=>id===o.id?pay:((order(id)||{}).pay||{total:0,tip:0}));
     lastRunSummary={n:ids.length,stops:n,cash:pays.reduce((a,p)=>a+p.total,0),tips:pays.reduce((a,p)=>a+p.tip,0),v:vehOf(r)}}
   saveMe();Sync.set(upd);if(!stillUnpaid.length)S.atStop=false;sfx.cash();setTimeout(sfx.fanfare,300);checkBadges();
@@ -1262,7 +1421,7 @@ function completeStop(o,pay){
 }
 function dropPretend(){
   const r=myRun();if(!r||!S.atStop)return;const st=stopsOf(r)[r.done||0];if(!st||st.kind!=='pretend')return;
-  Sync.set({[`runs/${r.id}/done`]:(r.done||0)+1,[`runs/${r.id}/at`]:false});S.atStop=false;sfx.ding();toast(`📦 Dropped off ${st.pkg} at ${st.name}!`);
+  Sync.set({[`runs/${r.id}/done`]:(r.done||0)+1,[`runs/${r.id}/at`]:false});S.atStop=false;sfx.ding();toast(`📦 Dropped off ${st.pkg} at ${st.name}!`);say(`Next stop, ${nextStopName(myRun())}!`);
   Sync.inc({[dpath(ME.name,'drops')]:1});
 }
 function runSummary(){
@@ -1396,13 +1555,13 @@ function notices(){
   orders().forEach(o=>{
     const prev=seenStatus[o.id];const mineNow=o.customer===ME.name&&ME.role==='customer';const v=vehOf(o);
     if(mineNow&&prev&&prev!==o.status){
-      const t={picking:`🔎 ${o.driver} is picking out your stuff!`,enroute:`${v.e} Your order is on the way by ${v.name.toLowerCase()}!`,atdoor:`🚪 ${o.driver} is at your door! Have ${money(o.total)} ready!`}[o.status];
+      const t={picking:`🔎 ${o.driver} is picking out your stuff!`,enroute:`${v.e} Your order is on the way by ${v.name.toLowerCase()}!`,atdoor:`🚪 ${o.driver} is at your door! ${readyOf(o)?'Your money is ready!':`Have ${money(o.total)} ready!`}`}[o.status];
       if(t){toast(t);sfx.ding();say(t)}
     }
     seenStatus[o.id]=o.status;
     const tx=txnOf(o),ptx=seenTxn[o.id];seenTxn[o.id]=tx;
     if(tx!==ptx){
-      if(tx==='request'&&o.customer===ME.name){sfx.bell();say(`${o.driver} is at your door! Pay ${o.total} dollars.`);viewId=o.id;customerPay(o)}
+      if(tx==='request'&&o.customer===ME.name){sfx.bell();say(readyOf(o)?`${o.driver} is at your door! Hand over your money.`:`${o.driver} is at your door! Pay ${o.total} dollars.`);viewId=o.id;customerPay(o)}
       const mr=myRun();
       if(tx==='paid'&&mr&&o.runId===mr.id)driverChange(o);
     }
@@ -1528,7 +1687,7 @@ function renderDrive(dt){
   let nav;
   if(r&&r.phase==='picking')nav=`${v.hub} <b>AT ${esc(r.hub.name.toUpperCase())}</b><br>${stops.length} stops on this run · pick out the stuff first!`;
   else if(st){const M=measuredFor(r);const mi=milesLeft(M,S.pos,r.done||0);const left=stops.length-(r.done||0);
-    nav=`STOP ${(r.done||0)+1}/${stops.length}: <b>${esc(st.kind==='order'?'⭐ '+st.name:st.name)}</b> · ${S.atStop?'📍 here':(mi<10?mi.toFixed(1):Math.round(mi))+' mi'}<br>${st.kind==='order'?`Collect <b>${money(unpaidAt(st).reduce((a,o)=>a+o.total,0))}</b> cash`:`Drop off ${esc(st.pkg)}`} · ${left} stop${left===1?'':'s'} left`}
+    nav=`STOP ${(r.done||0)+1}/${stops.length}: <b>${esc(st.kind==='order'?'⭐ '+st.name:st.name)}</b> · ${S.atStop?'📍 here':(mi<10?mi.toFixed(1):Math.round(mi).toLocaleString())+' mi'}<br>${st.kind==='order'?`Collect <b>${money(unpaidAt(st).reduce((a,o)=>a+o.total,0))}</b> cash${unpaidAt(st).some(readyOf)?' · 💵 ready!':''}`:`Drop off ${esc(st.pkg)}`} · ${left} stop${left===1?'':'s'} left`}
   else nav='';
   setHTML($('#navScreen'),nav);
   let hint='';
@@ -1544,9 +1703,10 @@ function renderDrive(dt){
   if(S.atStop&&st){let lbl='📦 DROP OFF';if(st.kind==='order'){const o=unpaidAt(st)[0];const tx=txnOf(o);
     lbl=tx==='request'?`⏳ ${o.customer} is paying…`:tx==='paid'?'💵 GIVE CHANGE':o?`📦 DELIVER · ask ${o.customer} for ${money(o.total)}`:'📦 DELIVER!'}
     setText($('#deliverBtn'),lbl)}
-  $('#dmapWrap').classList.toggle('hidden',!r);$('#navScreen').classList.toggle('hidden',!r);
-  if(!r&&$('#dmapWrap').classList.contains('big')){$('#dmapWrap').classList.remove('big');$('#mapToggle').textContent='⤢'}
-  if(r){driveMap.show(r,-1);driveMap.frame(r,dt,r.phase==='driving'?S.pos:0)}
+  const vw=$('#view'),md=r?viewMode:'road';if(vw.dataset.mode!==md)vw.dataset.mode=md;
+  $('#navScreen').classList.toggle('hidden',!r);$('#viewPill').classList.toggle('hidden',!r);$$('#viewPill button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));
+  setText($('#mapFollow'),followOn?'🌎 Whole trip':`${v.e} Follow`);$('#cab').classList.toggle('night',S.lights);setText($('#sun'),S.lights?'🌙':'☀️');
+  if(r&&md!=='road'){driveMap.show(r,-1);driveMap.frame(r,dt,r.phase==='driving'?S.pos:0)}
 }
 function renderAsk(){
   const r=myRun();const B=$('#askBanner');let ask=null,ord=null;
